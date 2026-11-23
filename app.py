@@ -3,7 +3,7 @@ import csv, os, requests
 from datetime import datetime
 app = Flask(__name__)
 N = chr(10)
-W = 'https://wa.me/message/CFCJWLOZ7IWZK1'
+W = 'https://wa.me/message/R442XSCBNCJTA1'
 B = os.environ.get('BOT_TOKEN')
 C = os.environ.get('CHAT_ID')
 PIC = 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80'
