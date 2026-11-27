@@ -1,4 +1,9 @@
-from flask import Flask, request
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="64">
+    <tspan fill="#2457A0">Eco</tspan><tspan fill="#E22428">Cash</tspan>
+  </text>
+</svg>from flask import Flask, request
 import csv, os, requests
 from datetime import datetime
 app = Flask(__name__)
