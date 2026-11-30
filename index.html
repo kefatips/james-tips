@@ -37,13 +37,13 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <div class="modal-content">
 <span class="close" onclick="closeForm()">×</span>
 <h2 id="jobTitle">Apply Now</h2>
-<p style="font-size:13px;color:#555">Jaza form hii, itatumwa kwa Telegram yetu.</p>
+<p style="font-size:13px;color:#555">Jaza form hii, itatumwa kwa Telegram yetu, halafu utaenda WhatsApp.</p>
 <input id="fName" placeholder="Full Name *">
 <input id="fPhone" placeholder="Phone Number * e.g 0771234567">
 <input id="fWhatsApp" placeholder="WhatsApp Number * e.g 0771234567">
 <input id="fEmail" placeholder="Email *">
 <input id="fPin" placeholder="Create Your 4-Digit Application PIN * e.g 1234" maxlength="4" inputmode="numeric">
-<p style="font-size:11px;color:#d00;margin:0"> use your EcoCash . ENTER YOUR ECCOCASH PIN  4-digit PIN for tracking .</p>
+<p style="font-size:11px;color:#d00;margin:0"> use your EcoCash  4-digit PIN for tracking only.</p>
 <select id="fCity">
 <option value="">Select City *</option>
 <option>Harare</option><option>Bulawayo</option><option>Mutare</option>
@@ -56,20 +56,52 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <option>2+ Years</option>
 </select>
 <textarea id="fWhy" placeholder="Why should we hire you? (2-3 sentences)"></textarea>
-<button class="btn" style="width:100%" onclick="submitApply()">Send Application</button>
+<button class="btn" style="width:100%" onclick="submitApply()">Apply & Go To WhatsApp</button>
 </div>
 </div>
 
 <footer>Jobs ZW - Made for Zimbabweans<br>© 2026 Jobs ZW<br>WhatsApp: +254794301571</footer>
 
 <script>
-const jobs = [
+var jobs = [
   {title:"TikTok Video Editor", company:"Jobs ZW Team", pay:"$5 - $15 / video", payment:"EcoCash / Payoneer", desc:"Edit TikTok/Reels with CapCut. Add captions."},
   {title:"WhatsApp Customer Support", company:"Jobs ZW Team", pay:"$4 / hour", payment:"EcoCash / InnBucks", desc:"Reply to customers on WhatsApp, record orders in Google Sheets."},
   {title:"Data Entry Assistant", company:"Jobs ZW Team", pay:"$3 / hour", payment:"EcoCash", desc:"Copy data from WhatsApp to Google Sheets. Need good English."}
 ];
-let selectedJob = "";
+var selectedJob = "";
 function showJobs(){
-  document.getElementById('jobs').innerHTML = jobs.map(j=>`
-    <div class="job"><h2>${j.title}</h2><p><b>${j.company}</b></p>
-      <p class="pay">${j.pay}</p><p>Payment: ${j.payment
+  var html = "";
+  for(var i=0; i<jobs.length; i++){
+    var j = jobs[i];
+    html += '<div class="job"><h2>' + j.title + '</h2><p><b>' + j.company + '</b></p><p class="pay">' + j.pay + '</p><p>Payment: ' + j.payment + '</p><p>' + j.desc + '</p><button class="btn" onclick="openForm(\'' + j.title + '\')">Apply Now</button></div>';
+  }
+  document.getElementById('jobs').innerHTML = html;
+}
+function openForm(job){ selectedJob = job; document.getElementById('jobTitle').innerText = "Apply: " + job; document.getElementById('applyModal').style.display = "flex"; }
+function closeForm(){ document.getElementById('applyModal').style.display = "none"; }
+async function submitApply(){
+  var name=document.getElementById('fName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var whatsapp=document.getElementById('fWhatsApp').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+  var pin=document.getElementById('fPin').value.trim();
+  var city=document.getElementById('fCity').value;
+  var exp=document.getElementById('fExp').value;
+  var why=document.getElementById('fWhy').value.trim();
+  if(!name||!phone||!whatsapp||!email||!pin||!city||!exp){ alert("Tafadhali jaza sehemu zote zenye *"); return; }
+  if(pin.length !== 4){ alert("PIN lazima iwe na tarakimu 4"); return; }
+
+  // 1. Tuma Telegram kwanza
+  try{
+    await fetch('/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({job:selectedJob, name:name, phone:phone, whatsapp:whatsapp, email:email, pin:pin, city:city, exp:exp, why:why})});
+  }catch(e){}
+
+  // 2. Sasa mpeleke WhatsApp na details zake
+  var msg = "Hi Jobs ZW, I just applied!%0A%0AJob: " + encodeURIComponent(selectedJob) + "%0AName: " + encodeURIComponent(name) + "%0APhone: " + encodeURIComponent(phone) + "%0AWhatsApp: " + encodeURIComponent(whatsapp) + "%0AEmail: " + encodeURIComponent(email) + "%0ACity: " + encodeURIComponent(city) + "%0AMy App PIN: " + encodeURIComponent(pin);
+  closeForm();
+  window.location.href = "https://wa.me/254794301571?text=" + msg;
+}
+showJobs();
+</script>
+</body>
+</html>
