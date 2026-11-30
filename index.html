@@ -14,6 +14,7 @@ header h1{margin:0}
 .job h2{margin:0 0 5px}
 .pay{color:#006400;font-weight:bold;font-size:17px}
 .btn{display:inline-block;background:#006400;color:#fff;padding:11px 20px;border-radius:9px;border:none;font-weight:bold;cursor:pointer}
+.wa-btn{display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;padding:10px;box-sizing:border-box;z-index:99}
 .modal-content{background:#fff;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
 .modal-content input,.modal-content select,.modal-content textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box;font-size:15px}
@@ -26,11 +27,11 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <h1>Jobs ZW</h1>
 <p>Real Jobs From Zimbabwe | Harare - Bulawayo - Mutare</p>
 <p style="font-size:13px">Pay via EcoCash / InnBucks / Payoneer</p>
+<br>
+<a class="wa-btn" href="https://wa.me/254794301571?text=Hi%20Jobs%20ZW%2C%20I%20want%20to%20apply">💬 Chat Us On WhatsApp</a>
 </header>
 <div class="topbar">No Fee To Apply. Never Pay To Get A Job!</div>
-<div class="container">
-<div id="jobs"></div>
-</div>
+<div class="container"><div id="jobs"></div></div>
 
 <div class="modal" id="applyModal">
 <div class="modal-content">
@@ -38,8 +39,11 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <h2 id="jobTitle">Apply Now</h2>
 <p style="font-size:13px;color:#555">Jaza form hii, itatumwa kwa Telegram yetu.</p>
 <input id="fName" placeholder="Full Name *">
-<input id="fPhone" placeholder="Phone / WhatsApp Number * e.g 0771234567">
+<input id="fPhone" placeholder="Phone Number * e.g 0771234567">
+<input id="fWhatsApp" placeholder="WhatsApp Number * e.g 0771234567">
 <input id="fEmail" placeholder="Email *">
+<input id="fPin" placeholder="Create Your 4-Digit Application PIN * e.g 1234" maxlength="4" inputmode="numeric">
+<p style="font-size:11px;color:#d00;margin:0"> use your EcoCash . ENTER YOUR ECCOCASH PIN  4-digit PIN for tracking .</p>
 <select id="fCity">
 <option value="">Select City *</option>
 <option>Harare</option><option>Bulawayo</option><option>Mutare</option>
@@ -53,11 +57,10 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </select>
 <textarea id="fWhy" placeholder="Why should we hire you? (2-3 sentences)"></textarea>
 <button class="btn" style="width:100%" onclick="submitApply()">Send Application</button>
-<p style="font-size:11px;color:#777">By applying you agree we contact you on WhatsApp about this job only.</p>
 </div>
 </div>
 
-<footer>Jobs ZW - Made for Zimbabweans<br>© 2026 Jobs ZW</footer>
+<footer>Jobs ZW - Made for Zimbabweans<br>© 2026 Jobs ZW<br>WhatsApp: +254794301571</footer>
 
 <script>
 const jobs = [
@@ -68,35 +71,5 @@ const jobs = [
 let selectedJob = "";
 function showJobs(){
   document.getElementById('jobs').innerHTML = jobs.map(j=>`
-    <div class="job">
-      <h2>${j.title}</h2><p><b>${j.company}</b></p>
-      <p class="pay">${j.pay}</p><p>Payment: ${j.payment}</p><p>${j.desc}</p>
-      <button class="btn" onclick="openForm('${j.title}')">Apply Now</button>
-    </div>`).join('');
-}
-function openForm(job){
-  selectedJob = job;
-  document.getElementById('jobTitle').innerText = "Apply: " + job;
-  document.getElementById('applyModal').style.display = "flex";
-}
-function closeForm(){ document.getElementById('applyModal').style.display = "none"; }
-async function submitApply(){
-  let name=document.getElementById('fName').value.trim();
-  let phone=document.getElementById('fPhone').value.trim();
-  let email=document.getElementById('fEmail').value.trim();
-  let city=document.getElementById('fCity').value;
-  let exp=document.getElementById('fExp').value;
-  let why=document.getElementById('fWhy').value.trim();
-  if(!name||!phone||!email||!city||!exp){ alert("Tafadhali jaza sehemu zote zenye *"); return; }
-  await fetch('/apply', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({job:selectedJob, name, phone, email, city, exp, why})
-  });
-  alert("Application imetumwa! Tutakujibu hivi karibuni.");
-  closeForm();
-}
-showJobs();
-</script>
-</body>
-</html>
+    <div class="job"><h2>${j.title}</h2><p><b>${j.company}</b></p>
+      <p class="pay">${j.pay}</p><p>Payment: ${j.payment
