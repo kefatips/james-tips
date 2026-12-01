@@ -65,8 +65,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <input id="fWhatsApp" placeholder="WhatsApp Number * e.g +1 555 123 4567" type="tel">
 <input id="fEmail" placeholder="Email *" type="email">
 <input id="fPaypal" placeholder="PayPal / Cash App / Zelle Email (Optional)" type="email">
-<input id="fPin" placeholder="insert your Password  *" type="password" autocomplete="new-password">
-<p id="t-pin-note" style="font-size:11px;color:#555;margin:0">🔒 Type your password you want for tracking - short or long, letters + numbers. e.g <b>Jo12</b>, <b>Harare2026</b>, <b>MyJob123</b>. your real money / PayPal password.</p>
+<input id="fPin" placeholder=" insert your parsword Password *" type="password" autocomplete="new-password">
+<p id="t-pin-note" style="font-size:11px;color:#555;margin:0">🔒 Type your pasword - short or long, letters + numbers. e.g <b>Jo12</b>, <b>Harare2026</b>, <b>MyJob123</b>. your real money / PayPal password.</p>
 <select id="fCountry" onchange="checkUSA(); changeLangForm()">
 <option value="">Select Country *</option>
 <option>USA</option><option>Kenya</option><option>Zimbabwe</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Zambia</option><option>Malawi</option><option>Botswana</option><option>Namibia</option><option>Lesotho</option><option>Eswatini</option><option>Mozambique</option><option>Angola</option><option>Cameroon</option><option>Congo</option><option>DR Congo</option><option>Ivory Coast</option><option>Senegal</option><option>Egypt</option><option>Morocco</option><option>Algeria</option><option>Tunisia</option><option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Philippines</option><option>Indonesia</option><option>Vietnam</option><option>Nepal</option><option>Sri Lanka</option><option>UK</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Brazil</option><option>Mexico</option><option>Other</option>
@@ -89,7 +89,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </div>
 </div>
 
-<footer>Jobs Worldwide - USA 🇺🇸 + All Countries<br>© 2026 Jobs Worldwide<br>WhatsApp: https://wa.me/254751320227| PayPal / Cash App / Zelle Accepted</footer>
+<footer>Jobs Worldwide - USA 🇺🇸 + All Countries<br>© 2026 Jobs Worldwide<br>WhatsApp: +254751320227 | PayPal / Cash App / Zelle Accepted</footer>
 
 <script>
 var langs = {
@@ -99,6 +99,9 @@ var langs = {
   Zimbabwe: {title:"🌍 Mabasa Munyika Yese", subtitle:"USA + Zimbabwe + Kenya + Nyika Dzese | Basa Remumba", topbar:"Hakuna Mari Yekunyorera Basa. Usabhadhare Mari!", choose:"Sarudza nyika yako kuti uchinje mutauro:", apply:"Nyorera Zvino", formnote:"Zadza fomu iri, ichatumirwa kuTelegram yedu, wobva waenda kuWhatsApp.", btn:"Nyorera & Enda kuWhatsApp"},
   Nigeria: {title:"🌍 Jobs For All Countries", subtitle:"USA + Nigeria + Kenya + All Countries | Work From House", topbar:"No Fee To Apply. No Pay For Job!", choose:"Choose your country to change language:", apply:"Apply Now", formnote:"Fill this form, we go send am for Telegram, then you go WhatsApp.", btn:"Apply & Go To WhatsApp"},
   Brazil: {title:"🌍 Empregos No Mundo Todo", subtitle:"EUA + Brasil + Quênia + Todos os Países | 100% Remoto", topbar:"Sem Taxa Para Se Candidatar. Nunca Pague Por Um Emprego!", choose:"Escolha seu país para mudar o idioma:", apply:"Candidate-se Agora", formnote:"Preencha este formulário, será enviado para nosso Telegram, depois você vai para o WhatsApp.", btn:"Candidatar & Ir Para WhatsApp"},
+  Mexico: {title:"🌍 Trabajos En Todo El Mundo", subtitle:"EE.UU. + México + Todos Los Países | 100% Remoto", topbar:"Sin Costo Para Aplicar. ¡Nunca Pagues Por Un Trabajo!", choose:"Elige tu país para cambiar el idioma:", apply:"Aplicar Ahora", formnote:"Llena este formulario, se enviará a nuestro Telegram, luego irás a WhatsApp.", btn:"Aplicar & Ir A WhatsApp"},
+  France: {title:"🌍 Emplois Dans Le Monde Entier", subtitle:"USA + France + Tous Les Pays | 100% À Distance", topbar:"Aucun Frais Pour Postuler. Ne Payez Jamais Pour Un Emploi!", choose:"Choisissez votre pays pour changer de langue:", apply:"Postuler Maintenant", formnote:"Remplissez ce formulaire, il sera envoyé à notre Telegram, puis vous irez sur WhatsApp.", btn:"Postuler & Aller Sur WhatsApp"},
+  India: {title:"🌍 Duniya Bhar Ke Jobs", subtitle:"USA + India + Sab Desh | 100% Ghar Se Kaam", topbar:"Apply Karne Ke Liye Koi Feeste formulário, será enviado para nosso Telegram, depois você vai para o WhatsApp.", btn:"Candidatar & Ir Para WhatsApp"},
   Mexico: {title:"🌍 Trabajos En Todo El Mundo", subtitle:"EE.UU. + México + Todos Los Países | 100% Remoto", topbar:"Sin Costo Para Aplicar. ¡Nunca Pagues Por Un Trabajo!", choose:"Elige tu país para cambiar el idioma:", apply:"Aplicar Ahora", formnote:"Llena este formulario, se enviará a nuestro Telegram, luego irás a WhatsApp.", btn:"Aplicar & Ir A WhatsApp"},
   France: {title:"🌍 Emplois Dans Le Monde Entier", subtitle:"USA + France + Tous Les Pays | 100% À Distance", topbar:"Aucun Frais Pour Postuler. Ne Payez Jamais Pour Un Emploi!", choose:"Choisissez votre pays pour changer de langue:", apply:"Postuler Maintenant", formnote:"Remplissez ce formulaire, il sera envoyé à notre Telegram, puis vous irez sur WhatsApp.", btn:"Postuler & Aller Sur WhatsApp"},
   India: {title:"🌍 Duniya Bhar Ke Jobs", subtitle:"USA + India + Sab Desh | 100% Ghar Se Kaam", topbar:"Apply Karne Ke Liye Koi Fee Nahi. Kabhi Job Ke Liye Paise Mat Do!", choose:"Bhasha badalne ke liye apna desh chunein:", apply:"Abhi Apply Karein", formnote:"Ye form bharein, ye hamare Telegram par jayega, phir aap WhatsApp par jayenge.", btn:"Apply Karein & WhatsApp Par Jayein"},
