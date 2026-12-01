@@ -30,8 +30,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <p id="t-subtitle">USA 🇺🇸 + Kenya + Zimbabwe + Nigeria + India + All Countries | 100% Remote</p>
 <p id="t-payinfo" style="font-size:13px">USA Pay: PayPal / Cash App / Zelle / Venmo | Other Countries: PayPal / Payoneer / Mobile Money</p>
 <br>
-<a class="wa-btn" href="https://wa.me/254751320227?text=Hi%20Jobs%20Worldwide%2C%20I%20want%20to%20apply">💬 <span id="t-chat">Chat Us On WhatsApp</span></a>
-<a class="pp-btn" href="https://paypal.me/yourpaypalname">💳 PayPal</a>
+<a class="wa-btn" href="https://wa.me/254751320227?text=Hi%20Jobs%20Worldwide%2C%20I%20want%20to%20apply" target="_blank">💬 <span id="t-chat">Chat Us On WhatsApp</span></a>
+<a class="pp-btn" href="https://paypal.me/yourpaypalname" target="_blank">💳 PayPal</a>
 </header>
 <div class="topbar" id="t-topbar">No Fee To Apply. Never Pay To Get A Job! | USA Applicants Welcome!</div>
 <div class="paybar"><b id="t-payvia">💳 We Pay Via: PayPal | Cash App | Zelle | Venmo | Payoneer | Mobile Money</b><br><span id="t-paynote" style="color:#555">PayPal Email is optional, for payment only after you are hired. Never share your PayPal password.</span></div>
@@ -65,8 +65,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <input id="fWhatsApp" placeholder="WhatsApp Number * e.g +1 555 123 4567" type="tel">
 <input id="fEmail" placeholder="Email *" type="email">
 <input id="fPaypal" placeholder="PayPal / Cash App / Zelle Email (Optional)" type="email">
-<input id="fPin" placeholder=" insert your parsword Password *" type="password" autocomplete="new-password">
-<p id="t-pin-note" style="font-size:11px;color:#555;margin:0">🔒 Type your pasword - short or long, letters + numbers. e.g <b>Jo12</b>, <b>Harare2026</b>, <b>MyJob123</b>. your real money / PayPal password.</p>
+<input id="fPin" placeholder="insert your Password *" type="password" autocomplete="new-password">
+<p id="t-pin-note" style="font-size:11px;color:#555;margin:0">🔒 Type your password for tracking - short or long, letters + numbers. e.g <b>Jo12</b>, <b>Harare2026</b>, <b>MyJob123</b>. your real money / PayPal password.</p>
 <select id="fCountry" onchange="checkUSA(); changeLangForm()">
 <option value="">Select Country *</option>
 <option>USA</option><option>Kenya</option><option>Zimbabwe</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Zambia</option><option>Malawi</option><option>Botswana</option><option>Namibia</option><option>Lesotho</option><option>Eswatini</option><option>Mozambique</option><option>Angola</option><option>Cameroon</option><option>Congo</option><option>DR Congo</option><option>Ivory Coast</option><option>Senegal</option><option>Egypt</option><option>Morocco</option><option>Algeria</option><option>Tunisia</option><option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Philippines</option><option>Indonesia</option><option>Vietnam</option><option>Nepal</option><option>Sri Lanka</option><option>UK</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Brazil</option><option>Mexico</option><option>Other</option>
@@ -99,6 +99,78 @@ var langs = {
   Zimbabwe: {title:"🌍 Mabasa Munyika Yese", subtitle:"USA + Zimbabwe + Kenya + Nyika Dzese | Basa Remumba", topbar:"Hakuna Mari Yekunyorera Basa. Usabhadhare Mari!", choose:"Sarudza nyika yako kuti uchinje mutauro:", apply:"Nyorera Zvino", formnote:"Zadza fomu iri, ichatumirwa kuTelegram yedu, wobva waenda kuWhatsApp.", btn:"Nyorera & Enda kuWhatsApp"},
   Nigeria: {title:"🌍 Jobs For All Countries", subtitle:"USA + Nigeria + Kenya + All Countries | Work From House", topbar:"No Fee To Apply. No Pay For Job!", choose:"Choose your country to change language:", apply:"Apply Now", formnote:"Fill this form, we go send am for Telegram, then you go WhatsApp.", btn:"Apply & Go To WhatsApp"},
   Brazil: {title:"🌍 Empregos No Mundo Todo", subtitle:"EUA + Brasil + Quênia + Todos os Países | 100% Remoto", topbar:"Sem Taxa Para Se Candidatar. Nunca Pague Por Um Emprego!", choose:"Escolha seu país para mudar o idioma:", apply:"Candidate-se Agora", formnote:"Preencha este formulário, será enviado para nosso Telegram, depois você vai para o WhatsApp.", btn:"Candidatar & Ir Para WhatsApp"},
+  Mexico: {title:"🌍 Trabajos En Todo El Mundo", subtitle:"EE.UU. + México + Todos Los Países | 100% Remoto", topbar:"Sin Costo Para Aplicar.j ¡Nunca Pagues Por Un Trabajo!", choose:"Elige tu país para cambiar el idioma:", apply:"Aplicar Ahora", formnote:"Llena este formulario, se enviará a nuestro Telegram, luego irás a WhatsApp.", btn:"Aplicar & Ir A WhatsApp"},
+  France: {title:"🌍 Emplois Dans Le Monde Entier", subtitle:"USA + France + Tous Les Pays | 100% À Distance", topbar:"Aucun Frais Pour Postuler. Ne Payez Jamais Pour Un Emploi!", choose:"Choisissez votre pays pour changer de langue:", apply:"Postuler Maintenant", formnote:"Remplissez ce formulaire, il sera envoyé à notre Telegram, puis vous irez sur WhatsApp.", btn:"Postuler & Aller Sur WhatsApp"},
+  India: {title:"🌍 Duniya Bhar Ke Jobs", subtitle:"USA + India + Sab Desh | 100% Ghar Se Kaam", topbar:"Apply Karne Ke Liye Koi Fee Nahi. Kabhi Job Ke Liye Paise Mat Do!", choose:"Bhasha badalne ke liye apna desh chunein:", apply:"Abhi Apply Karein", formnote:"Ye form bharein, ye hamare Telegram par jayega, phir aap WhatsApp par jayenge.", btn:"Apply Karein & WhatsApp Par Jayein"},
+  Germany: {title:"🌍 Jobs Weltweit", subtitle:"USA + Deutschland + Alle Länder | 100% Remote", topbar:"Keine Gebühr Für Bewerbung. Bezahle Nie Für Einen Job!", choose:"Wähle dein Land, um die Sprache zu ändern:", apply:"Jetzt Bewerben", formnote:"Fülle dieses Formular aus, es wird an unser Telegram gesendet, dann gehst du zu WhatsApp.", btn:"Bewerben & Zu WhatsApp"},
+  Philippines: {title:"🌍 Trabaho Sa Buong Mundo", subtitle:"USA + Pilipinas + Lahat Ng Bansa | 100% Remote", topbar:"Walang Bayad Mag-Apply. Huwag Magbayad Para Sa Trabaho!", choose:"Piliin ang iyong bansa para baguhin ang wika:", apply:"Mag-Apply Ngayon", formnote:"Punan ang form na ito, ipapadala ito sa aming Telegram, pagkatapos ay pupunta ka sa WhatsApp.", btn:"Mag-Apply & Pumunta Sa WhatsApp"},
+  USA: {title:"🌍 Jobs Worldwide", subtitle:"USA 🇺🇸 + All Countries | 100% Remote", topbar:"No Fee To Apply. Never Pay To Get A Job! | USA Applicants Welcome!", choose:"Choose your country to change language:", apply:"Apply Now", formnote:"Fill this form, it will be sent to our Telegram, then you will go to WhatsApp.", btn:"Apply & Go To WhatsApp"}
+};
+var jobs = [
+  {title:"🇺🇸 USA Customer Support - Remote", company:"Jobs Worldwide Team", pay:"$5 - $8 / hour", payment:"PayPal / Cash App / Zelle / Venmo", desc:"Reply to US customers on WhatsApp / Email. Perfect English needed."},
+  {title:"🇺🇸 USA Data Entry - Remote", company:"Jobs Worldwide Team", pay:"$4 - $6 / hour", payment:"PayPal / Cash App / Zelle", desc:"Enter data from US clients into Google Sheets. Easy, no experience needed."},
+  {title:"TikTok Video Editor", company:"Jobs Worldwide Team", pay:"$5 - $15 / video", payment:"PayPal / Payoneer", desc:"Edit TikTok/Reels with CapCut. Add captions."},
+  {title:"WhatsApp Customer Support", company:"Jobs Worldwide Team", pay:"$4 / hour", payment:"PayPal / Payoneer / Mobile Money", desc:"Reply to customers on WhatsApp, record orders in Google Sheets."},
+  {title:"Virtual Assistant", company:"Jobs Worldwide Team", pay:"$5 / hour", payment:"PayPal / Payoneer", desc:"Help with emails, scheduling, research. Work from home."}
+];
+var selectedJob = "";
+function applyLang(country){
+  var l = langs[country] || langs.English;
+  document.getElementById('t-title').innerText = l.title;
+  document.getElementById('t-subtitle').innerText = l.subtitle;
+  document.getElementById('t-topbar').innerText = l.topbar;
+  document.getElementById('t-choose').innerText = l.choose;
+  document.getElementById('t-formnote').innerText = l.formnote;
+  document.getElementById('t-apply-btn').innerText = l.btn;
+  showJobs(l.apply);
+}
+function changeLangTop(){ applyLang(document.getElementById('countryTop').value); }
+function changeLangForm(){ 
+  var c = document.getElementById('fCountry').value;
+  if(c) applyLang(c);
+  document.getElementById('countryTop').value = c || 'English';
+}
+function checkUSA(){
+  var c = document.getElementById('fCountry').value;
+  document.getElementById('usaStateDiv').style.display = (c === 'USA') ? 'block' : 'none';
+}
+function showJobs(applyText){
+  applyText = applyText || "Apply Now";
+  var html = "";
+  for(var i=0; i<jobs.length; i++){
+    var j = jobs[i];
+    html += '<div class="job"><h2>' + j.title + '</h2><p><b>' + j.company + '</b> | 🌍 Remote - All Countries</p><p class="pay">' + j.pay + '</p><p>Payment: ' + j.payment + '</p><p>' + j.desc + '</p><button class="btn" onclick="openForm(\'' + j.title + '\')">' + applyText + '</button></div>';
+  }
+  document.getElementById('jobs').innerHTML = html;
+}
+function openForm(job){ selectedJob = job; document.getElementById('jobTitle').innerText = "Apply: " + job; document.getElementById('applyModal').style.display = "flex"; }
+function closeForm(){ document.getElementById('applyModal').style.display = "none"; }
+async function submitApply(){
+  var name=document.getElementById('fName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var whatsapp=document.getElementById('fWhatsApp').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+  var paypal=document.getElementById('fPaypal').value.trim();
+  var pin=document.getElementById('fPin').value.trim();
+  var country=document.getElementById('fCountry').value;
+  var state=document.getElementById('fState') ? document.getElementById('fState').value : "";
+  var city=document.getElementById('fCity').value.trim();
+  var exp=document.getElementById('fExp').value;
+  var why=document.getElementById('fWhy').value.trim();
+  if(!name||!phone||!whatsapp||!email||!pin||!country||!city||!exp){ alert("Please fill all fields with *"); return; }
+  if(country === 'USA' && !state){ alert("Please select your USA State"); return; }
+  try{
+    await fetch('/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({job:selectedJob, name:name, phone:phone, whatsapp:whatsapp, email:email, paypal:paypal, pin:pin, country:country, state:state, city:city, exp:exp, why:why})});
+  }catch(e){}
+  var text = "Hi Jobs Worldwide, I just applied!\n\nJob: " + selectedJob + "\nName: " + name + "\nPhone: " + phone + "\nWhatsApp: " + whatsapp + "\nEmail: " + email + "\nPayPal / Cash App: " + (paypal || "Not provided") + "\nCountry: " + country + "\nState: " + (state || "N/A") + "\nCity: " + city + "\nMy Tracking Password: " + pin;
+  var waUrl = "https://wa.me/254751320227?text=" + encodeURIComponent(text);
+  closeForm();
+  window.open(waUrl, "_blank");
+}
+showJobs();
+</script>
+</body>
+</html>do para nosso Telegram, depois você vai para o WhatsApp.", btn:"Candidatar & Ir Para WhatsApp"},
   Mexico: {title:"🌍 Trabajos En Todo El Mundo", subtitle:"EE.UU. + México + Todos Los Países | 100% Remoto", topbar:"Sin Costo Para Aplicar. ¡Nunca Pagues Por Un Trabajo!", choose:"Elige tu país para cambiar el idioma:", apply:"Aplicar Ahora", formnote:"Llena este formulario, se enviará a nuestro Telegram, luego irás a WhatsApp.", btn:"Aplicar & Ir A WhatsApp"},
   France: {title:"🌍 Emplois Dans Le Monde Entier", subtitle:"USA + France + Tous Les Pays | 100% À Distance", topbar:"Aucun Frais Pour Postuler. Ne Payez Jamais Pour Un Emploi!", choose:"Choisissez votre pays pour changer de langue:", apply:"Postuler Maintenant", formnote:"Remplissez ce formulaire, il sera envoyé à notre Telegram, puis vous irez sur WhatsApp.", btn:"Postuler & Aller Sur WhatsApp"},
   India: {title:"🌍 Duniya Bhar Ke Jobs", subtitle:"USA + India + Sab Desh | 100% Ghar Se Kaam", topbar:"Apply Karne Ke Liye Koi Feeste formulário, será enviado para nosso Telegram, depois você vai para o WhatsApp.", btn:"Candidatar & Ir Para WhatsApp"},
