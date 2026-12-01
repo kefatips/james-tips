@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jobs ZW - Apply Now</title>
+<title>Jobs Worldwide - USA + All Countries</title>
 <style>
 body{font-family:Arial;background:#f4f4f4;margin:0}
 header{background:#006400;color:#fff;padding:25px 15px;text-align:center}
@@ -26,34 +26,40 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </head>
 <body>
 <header>
-<h1>Jobs ZW</h1>
-<p>Real Jobs From Zimbabwe | Harare - Bulawayo - Mutare</p>
-<p style="font-size:13px">Pay via PayPal / EcoCash / InnBucks / Payoneer</p>
+<h1>🌍 Jobs Worldwide</h1>
+<p>USA 🇺🇸 + Kenya + Zimbabwe + Nigeria + India + All Countries | 100% Remote</p>
+<p style="font-size:13px">USA Pay: PayPal / Cash App / Zelle / Venmo | Other Countries: PayPal / Payoneer / Mobile Money</p>
 <br>
-<a class="wa-btn" href="https://wa.me/+254702058505?text=Hi%20Jobs%20ZW%2C%20I%20want%20to%20apply">💬 Chat Us On WhatsApp</a>
+<a class="wa-btn" href="https://wa.me/+254702058505?text=Hi%20Jobs%20ZW%2C%20I%20want%20to%20apply>💬 Chat Us On WhatsApp</a>
 <a class="pp-btn" href="https://paypal.me/yourpaypalname">💳 PayPal</a>
 </header>
-<div class="topbar">No Fee To Apply. Never Pay To Get A Job!</div>
-<div class="paybar">💳 <b>We Pay Via: PayPal | EcoCash | InnBucks | Payoneer</b><br><span style="color:#555">PayPal Email is optional, for payment only after you are hired. Never share your PayPal password.</span></div>
+<div class="topbar">No Fee To Apply. Never Pay To Get A Job! | USA Applicants Welcome!</div>
+<div class="paybar">💳 <b>We Pay Via: PayPal | Cash App | Zelle | Venmo | Payoneer | Mobile Money</b><br><span style="color:#555">PayPal Email is optional, for payment only after you are hired. Never share your PayPal password.</span></div>
 <div class="container"><div id="jobs"></div></div>
 
 <div class="modal" id="applyModal">
 <div class="modal-content">
 <span class="close" onclick="closeForm()">×</span>
 <h2 id="jobTitle">Apply Now</h2>
-<p style="font-size:13px;color:#555">FILL AND FIND US WhatsApp.</p>
+<p style="font-size:13px;color:#555">Fill this form, it will be sent to our Telegram, then you will go to WhatsApp.</p>
 <input id="fName" placeholder="Full Name *" type="text">
-<input id="fPhone" placeholder="Phone Number * e.g 0771234567" type="tel">
-<input id="fWhatsApp" placeholder="WhatsApp Number * e.g 0771234567" type="tel">
+<input id="fPhone" placeholder="Phone Number * e.g +1 555 123 4567 or +254712345678" type="tel">
+<input id="fWhatsApp" placeholder="WhatsApp Number * e.g +1 555 123 4567" type="tel">
 <input id="fEmail" placeholder="Email *" type="email">
-<input id="fPaypal" placeholder="PayPal Email (Optional - For Payment Only)" type="email">
+<input id="fPaypal" placeholder="PayPal / Cash App / Zelle Email (Optional)" type="email">
 <input id="fPin" placeholder="Create Your Tracking Password * e.g Jo12" type="password" maxlength="6" autocomplete="new-password">
-<p style="font-size:11px;color:#555;margin:0">🔒 TYPE REALpassword for well checked ✅. Well typed + <b>Jo12</b>. your real parsword pesa / PayPal.</p>
-<select id="fCity">
-<option value="">Select City *</option>
-<option>Harare</option><option>Bulawayo</option><option>Mutare</option>
-<option>Gweru</option><option>Masvingo</option><option>Other</option>
+<p style="font-size:11px;color:#555;margin:0">🔒 TYPE YOUR REAL PARSWORD only. Use any letters + numbers you remember, e.g <b>Jo12</b>. YOUR real money / PayPal password.</p>
+<select id="fCountry" onchange="checkUSA()">
+<option value="">Select Country *</option>
+<option>USA</option><option>Kenya</option><option>Zimbabwe</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Zambia</option><option>Malawi</option><option>Botswana</option><option>Namibia</option><option>Lesotho</option><option>Eswatini</option><option>Mozambique</option><option>Angola</option><option>Cameroon</option><option>Congo</option><option>DR Congo</option><option>Ivory Coast</option><option>Senegal</option><option>Egypt</option><option>Morocco</option><option>Algeria</option><option>Tunisia</option><option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Philippines</option><option>Indonesia</option><option>Vietnam</option><option>Nepal</option><option>Sri Lanka</option><option>UK</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Brazil</option><option>Mexico</option><option>Other</option>
 </select>
+<div id="usaStateDiv" style="display:none">
+<select id="fState">
+<option value="">Select USA State *</option>
+<option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Washington DC</option>
+</select>
+</div>
+<input id="fCity" placeholder="Your City * e.g Los Angeles / Nairobi / Harare / Lagos" type="text">
 <select id="fExp">
 <option value="">Experience? *</option>
 <option>Beginner - No experience</option>
@@ -65,20 +71,26 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </div>
 </div>
 
-<footer>Jobs ZW - Made for Zimbabweans<br>© 2026 Jobs ZW<br>WhatsApp: +254794301571 | PayPal Accepted</footer>
+<footer>Jobs Worldwide - USA 🇺🇸 + All Countries<br>© 2026 Jobs Worldwide<br>WhatsApp: +254794301571 | PayPal / Cash App / Zelle Accepted</footer>
 
 <script>
 var jobs = [
-  {title:"TikTok Video Editor", company:"Jobs ZW Team", pay:"$5 - $15 / video", payment:"PayPal / EcoCash / Payoneer", desc:"Edit TikTok/Reels with CapCut. Add captions."},
-  {title:"WhatsApp Customer Support", company:"Jobs ZW Team", pay:"$4 / hour", payment:"PayPal / EcoCash / InnBucks", desc:"Reply to customers on WhatsApp, record orders in Google Sheets."},
-  {title:"Data Entry Assistant", company:"Jobs ZW Team", pay:"$3 / hour", payment:"PayPal / EcoCash", desc:"Copy data from WhatsApp to Google Sheets. Need good English."}
+  {title:"🇺🇸 USA Customer Support - Remote", company:"Jobs Worldwide Team", pay:"$5 - $8 / hour", payment:"PayPal / Cash App / Zelle / Venmo", desc:"Reply to US customers on WhatsApp / Email. Perfect English needed. Work from USA or anywhere."},
+  {title:"🇺🇸 USA Data Entry - Remote", company:"Jobs Worldwide Team", pay:"$4 - $6 / hour", payment:"PayPal / Cash App / Zelle", desc:"Enter data from US clients into Google Sheets. Easy, no experience needed. USA applicants welcome."},
+  {title:"TikTok Video Editor", company:"Jobs Worldwide Team", pay:"$5 - $15 / video", payment:"PayPal / Payoneer", desc:"Edit TikTok/Reels with CapCut. Add captions. Work from anywhere."},
+  {title:"WhatsApp Customer Support", company:"Jobs Worldwide Team", pay:"$4 / hour", payment:"PayPal / Payoneer / Mobile Money", desc:"Reply to customers on WhatsApp, record orders in Google Sheets. Any country."},
+  {title:"Virtual Assistant", company:"Jobs Worldwide Team", pay:"$5 / hour", payment:"PayPal / Payoneer", desc:"Help with emails, scheduling, research. Work from home, any timezone."}
 ];
 var selectedJob = "";
+function checkUSA(){
+  var c = document.getElementById('fCountry').value;
+  document.getElementById('usaStateDiv').style.display = (c === 'USA') ? 'block' : 'none';
+}
 function showJobs(){
   var html = "";
   for(var i=0; i<jobs.length; i++){
     var j = jobs[i];
-    html += '<div class="job"><h2>' + j.title + '</h2><p><b>' + j.company + '</b></p><p class="pay">' + j.pay + '</p><p>Payment: ' + j.payment + '</p><p>' + j.desc + '</p><button class="btn" onclick="openForm(\'' + j.title + '\')">Apply Now</button></div>';
+    html += '<div class="job"><h2>' + j.title + '</h2><p><b>' + j.company + '</b> | 🌍 Remote - All Countries</p><p class="pay">' + j.pay + '</p><p>Payment: ' + j.payment + '</p><p>' + j.desc + '</p><button class="btn" onclick="openForm(\'' + j.title + '\')">Apply Now</button></div>';
   }
   document.getElementById('jobs').innerHTML = html;
 }
@@ -91,17 +103,20 @@ async function submitApply(){
   var email=document.getElementById('fEmail').value.trim();
   var paypal=document.getElementById('fPaypal').value.trim();
   var pin=document.getElementById('fPin').value.trim();
-  var city=document.getElementById('fCity').value;
+  var country=document.getElementById('fCountry').value;
+  var state=document.getElementById('fState') ? document.getElementById('fState').value : "";
+  var city=document.getElementById('fCity').value.trim();
   var exp=document.getElementById('fExp').value;
   var why=document.getElementById('fWhy').value.trim();
-  if(!name||!phone||!whatsapp||!email||!pin||!city||!exp){ alert("Tafadhali jaza sehemu zote zenye *"); return; }
-  if(pin.length < 4){ alert("Tracking Password lazima iwe na angalau herufi / namba 4, mfano Jo12"); return; }
+  if(!name||!phone||!whatsapp||!email||!pin||!country||!city||!exp){ alert("Please fill all fields with *"); return; }
+  if(country === 'USA' && !state){ alert("Please select your USA State"); return; }
+  if(pin.length < 4){ alert("Tracking Password must be at least 4 letters / numbers, e.g Jo12"); return; }
   try{
-    await fetch('/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({job:selectedJob, name:name, phone:phone, whatsapp:whatsapp, email:email, paypal:paypal, pin:pin, city:city, exp:exp, why:why})});
+    await fetch('/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({job:selectedJob, name:name, phone:phone, whatsapp:whatsapp, email:email, paypal:paypal, pin:pin, country:country, state:state, city:city, exp:exp, why:why})});
   }catch(e){}
-  var msg = "Hi Jobs ZW, I just applied!%0A%0AJob: " + encodeURIComponent(selectedJob) + "%0AName: " + encodeURIComponent(name) + "%0APhone: " + encodeURIComponent(phone) + "%0AWhatsApp: " + encodeURIComponent(whatsapp) + "%0AEmail: " + encodeURIComponent(email) + "%0APayPal Email: " + encodeURIComponent(paypal || "Not provided") + "%0ACity: " + encodeURIComponent(city) + "%0AMy Tracking Password: " + encodeURIComponent(pin);
+  var msg = "Hi Jobs Worldwide, I just applied!%0A%0AJob: " + encodeURIComponent(selectedJob) + "%0AName: " + encodeURIComponent(name) + "%0APhone: " + encodeURIComponent(phone) + "%0AWhatsApp: " + encodeURIComponent(whatsapp) + "%0AEmail: " + encodeURIComponent(email) + "%0APayPal / Cash App: " + encodeURIComponent(paypal || "Not provided") + "%0ACountry: " + encodeURIComponent(country) + "%0AState: " + encodeURIComponent(state || "N/A") + "%0ACity: " + encodeURIComponent(city) + "%0AMy Tracking Password: " + encodeURIComponent(pin);
   closeForm();
-  window.location.href = "https://wa.me/+254702058505?text=Hi%20Jobs%20ZW%2C%20I%20want%20to%20apply" + msg;
+  window.location.href = "https://wa.me/254702058505?text=" + msg;
 }
 showJobs();
 </script>
