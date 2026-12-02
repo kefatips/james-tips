@@ -5,273 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>World Loan - Fast Loans Worldwide</title>
 <style>
-body{font-family:Arial;background:#f4f4f4;margin:0}
-header{background:#0B3D91;color:#fff;padding:25px 15px;text-align:center}
-header h1{margin:0}
-.topbar{background:#FFD700;padding:10px;text-align:center;font-weight:bold;font-size:14px;color:#000}
-.paybar{background:#fff;padding:12px;text-align:center;border-bottom:1px solid #ddd;font-size:13px}
-.container{max-width:850px;margin:15px auto;padding:10px}
-.loan{background:#fff;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
-.loan h2{margin:0 0 5px}
-.amount{color:#0B3D91;font-weight:bold;font-size:18px}
-.btn{display:inline-block;background:#0B3D91;color:#fff;padding:11px 20px;border-radius:9px;border:none;font-weight:bold;cursor:pointer}
-.wa-btn{display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px}
-.calc{background:#fff;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
-.calc input,.calc select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box;font-size:15px}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;padding:10px;box-sizing:border-box;z-index:99}
-.modal-content{background:#fff;padding:20px;border-radius:14px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.modal-content input,.modal-content select,.modal-content textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box;font-size:15px}
-.close{float:right;font-size:22px;cursor:pointer}
-footer{text-align:center;padding:25px;color:#777;font-size:13px}
-.paygrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.paytag{background:#eef2ff;border:1px solid #c7d2fe;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.track{background:#fff;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);border:2px solid #0B3D91}
-.track input{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box;font-size:15px;text-transform:uppercase}
-.pinbox{background:#FFF3CD;padding:15px;border-radius:10px;text-align:center;margin:10px 0;border:1px dashed #FFC107}
+*{box-sizing:border-box}body{font-family:'Segoe UI',Arial;margin:0;background:#F1F5F9;color:#111}
+header{background:linear-gradient(135deg,#0B3D91,#1E6FFF);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:30px}.wa-btn{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:800;margin-top:12px}
+.topbar{background:#FFD700;padding:10px;text-align:center;font-weight:800;font-size:13px}
+.container{max-width:900px;margin:0 auto;padding:14px}
+.card{background:#fff;padding:18px;border-radius:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.country-box{border:2px solid #0B3D91}
+.country-box input{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px}
+.country-display{display:flex;gap:12px;align-items:center;margin-top:14px;background:#EEF2FF;padding:14px;border-radius:12px}
+.flag{font-size:42px}.c-info b{font-size:18px}
+/* LOGO STYLE */
+.logo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pay-logo{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.pay-logo span.icon{background:#fff;color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.pay-logo small{font-weight:400;opacity:.9;font-size:11px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.loan{border:1px solid #eee}.amount{color:#0B3D91;font-weight:800;font-size:18px}
+.btn{background:#0B3D91;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;width:100%}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);justify-content:center;align-items:center;padding:10px;z-index:99}
+.modal-content{background:#fff;padding:20px;border-radius:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.close{float:right;font-size:24px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<h1 id="t-title">🌍 World Loan</h1>
-<p id="t-subtitle">USA 🇺🇸 + Myanmar 🇲🇲 + Kenya + Zimbabwe + Nigeria + India + All Countries | Fast Approval 24H</p>
-<p style="font-size:13px">Payout Via: All Methods Worldwide</p>
-<br>
-<a class="wa-btn" href="https://wa.me/254751320227?text=Hi%20World%20Loan%2C%20I%20want%20a%20loan" target="_blank">💬 Chat Us On WhatsApp</a>
-</header>
-<div class="topbar">No Upfront Fee! Never Pay To Get A Loan! | 100% Online Application</div>
-<div class="paybar">
-<b>💳 We Pay Via ALL Countries Methods:</b>
-<div class="paygrid">
-<span class="paytag">🏦 Bank</span><span class="paytag">💳 PayPal</span><span class="paytag">🌐 Payoneer</span>
-<span class="paytag">📱 M-Pesa</span><span class="paytag">📱 EcoCash</span><span class="paytag">📱 MTN MoMo</span>
-<span class="paytag">📱 Airtel Money</span><span class="paytag">📱 Orange Money</span>
-<span class="paytag">💵 Cash App</span><span class="paytag">💵 Zelle</span><span class="paytag">💵 Venmo</span>
-<span class="paytag">🇲🇲 WavePay</span><span class="paytag">🇲🇲 KBZPay</span>
-<span class="paytag">🪙 USDT / Crypto</span><span class="paytag">🌍 Western Union</span><span class="paytag">🌍 MoneyGram</span>
-</div>
-</div>
-
+<header><h1 id="mainTitle">🌍 World Loan</h1><p id="mainSub">Fast Loans Worldwide • Approval in 24 Hours • No Upfront Fee</p><a class="wa-btn" href="https://wa.me/254751320227?text=Hi%20World%20Loan" target="_blank">💬 Chat On WhatsApp</a></header>
+<div class="topbar">✅ No Upfront Fee • ✅ 100% Online • ✅ All 195 Countries Accepted</div>
 <div class="container">
-<p style="text-align:center;font-size:14px">🌐 Choose your country to change language:</p>
-<select id="countryTop" onchange="changeLangTop()" style="width:100%;padding:12px;border-radius:10px;font-size:15px">
-<option value="English">🌍 English - Default</option>
-<option value="Kenya">🇰🇪 Kenya - Kiswahili</option>
-<option value="Tanzania">🇹🇿 Tanzania - Kiswahili</option>
-<option value="Zimbabwe">🇿🇼 Zimbabwe - Shona</option>
-<option value="Nigeria">🇳🇬 Nigeria - Pidgin</option>
-<option value="Brazil">🇧🇷 Brazil - Português</option>
-<option value="Mexico">🇲🇽 Mexico - Español</option>
-<option value="France">🇫🇷 France - Français</option>
-<option value="India">🇮🇳 India - Hindi</option>
-<option value="Germany">🇩🇪 Germany - Deutsch</option>
-<option value="Philippines">🇵🇭 Philippines - Tagalog</option>
-<option value="Myanmar">🇲🇲 Myanmar - မြန်မာ</option>
-<option value="USA">🇺🇸 USA - English</option>
-</select>
-
-<!-- YOUR ACCOUNT PIN - NEW -->
-<div class="track">
-<h2 style="margin:0">🔍 Track Your Loan</h2>
-<p style="font-size:13px">Enter your ACCOUNT PIN + Email to see your loan status.</p>
-<input id="trackPin" placeholder="Tracking PIN e.g WL-482913">
-<input id="trackEmail" placeholder="Your Email used to apply" type="email">
-<button class="btn" style="width:100%" onclick="trackLoan()">Track Now</button>
-<p id="trackResult" style="font-weight:bold;margin-top:10px"></p>
-<p style="font-size:12px;color:#555">Lost your PIN? Chat us on WhatsApp with your Email + Full Name, we will resend it.</p>
+<div class="card country-box">
+<h2 style="margin:0">🌍 Step 1: Type Your Country</h2>
+<p style="margin:6px 0;color:#555;font-size:14px">Type ANY country — <b>all 195 countries</b> are here. Your payment logos will show automatically.</p>
+<input list="countryList" id="countryInput" placeholder="✍️ Type your country here... e.g Kenya" oninput="onCountryType()" autocomplete="off">
+<datalist id="countryList"></datalist>
+<p id="countryHint" style="font-size:13px;color:#555">👆 Start typing to see your country</p>
+<div class="country-display"><div class="flag" id="dFlag">🌍</div><div class="c-info"><b id="dName">Worldwide</b><br><span id="dLang">Language: English</span><br><span id="dCurr">Currency: USD ($)</span><br><span id="dID">ID: National ID / Passport</span></div></div>
+<div style="margin-top:12px"><b>💳 Your Country Payment Accounts — Tap to see logo:</b><div id="dPay" class="logo-grid"></div><p id="payNote" style="font-size:12px;color:#555">You will receive your loan to one of these accounts.</p></div>
 </div>
-
-<div class="calc">
-<h2>💰 Loan Calculator</h2>
-<label>Loan Amount (USD)</label>
-<input type="number" id="calcAmount" value="500" oninput="calcLoan()">
-<label>Months To Repay</label>
-<select id="calcMonths" onchange="calcLoan()">
-<option value="3">3 Months</option>
-<option value="6" selected>6 Months</option>
-<option value="12">12 Months</option>
-</select>
-<p id="calcResult" style="font-weight:bold;color:#0B3D91">Monthly: $ - Total: $ -</p>
+<div class="card"><h2 style="margin:0">🔍 Track Your Loan</h2><input id="trackPin" placeholder="enter account PIN e.g WL-482913" style="text-transform:uppercase"><input id="trackEmail" placeholder="Your Email" type="email"><button class="btn" onclick="trackLoan()">Track Now</button><p id="trackResult" style="font-weight:700"></p></div>
+<div class="card"><h2 style="margin:0">💰 Loan Calculator</h2><p id="calcCurrLabel" style="color:#555">Amount in USD ($)</p><input type="number" id="calcAmount" value="500" oninput="calcLoan()"><select id="calcMonths" onchange="calcLoan()"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select><p id="calcResult" style="font-weight:800;color:#0B3D91;font-size:17px"></p><p id="calcLocal" style="color:#555;font-size:14px"></p></div>
+<h2>💼 Choose Your Loan — 12 Options</h2>
+<div id="loans" class="grid"></div>
 </div>
-
-<div style="background:#fff;padding:18px;border-radius:14px;margin-bottom:15px">
-<h2 style="margin:0">🪪 ID By Country</h2>
-<p style="font-size:13px;line-height:1.8">
-<b>Kenya / Tanzania:</b> National ID<br>
-<b>Zimbabwe:</b> National ID<br>
-<b>Nigeria:</b> NIN<br>
-<b>USA:</b> State ID / Driver License / Passport - <b>NEVER SSN</b><br>
-<b>Myanmar:</b> NRC Number<br>
-<b>India:</b> Aadhaar / PAN<br>
-<b>Other:</b> Passport / National ID
-</p>
-</div>
-
-<div id="loans" style="margin-top:15px"></div>
-</div>
-
-<div class="modal" id="applyModal">
-<div class="modal-content">
-<span class="close" onclick="closeForm()">×</span>
-<h2 id="loanTitle">Apply For Loan</h2>
-<p style="font-size:13px;color:#555">Fill this form, it will be sent to our Telegram, then you will go to WhatsApp.</p>
-<input id="fName" placeholder="Full Name *" type="text">
-<input id="fPhone" placeholder="Phone Number *" type="tel">
-<input id="fWhatsApp" placeholder="WhatsApp Number *" type="tel">
-<input id="fEmail" placeholder="Email * - For Tracking PIN & Updates" type="email">
-<select id="fCountry" onchange="checkUSA(); changeLangForm(); updateIDHint()">
-<option value="">Select Country *</option>
-<option>USA</option><option>Kenya</option><option>Zimbabwe</option><option>Nigeria</option><option>Ghana</option><option>South Africa</option><option>Uganda</option><option>Tanzania</option><option>Ethiopia</option><option>Zambia</option><option>Malawi</option><option>Botswana</option><option>Namibia</option><option>Lesotho</option><option>Eswatini</option><option>Mozambique</option><option>Angola</option><option>Cameroon</option><option>Congo</option><option>DR Congo</option><option>Ivory Coast</option><option>Senegal</option><option>Egypt</option><option>Morocco</option><option>Algeria</option><option>Tunisia</option><option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Philippines</option><option>Indonesia</option><option>Vietnam</option><option>Nepal</option><option>Sri Lanka</option><option>UK</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Brazil</option><option>Mexico</option><option>Myanmar</option><option>Other</option>
-</select>
-<div id="usaStateDiv" style="display:none">
-<select id="fState">
-<option value="">Select USA State *</option>
-<option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Washington DC</option>
-</select>
-</div>
-<input id="fCity" placeholder="Your City *" type="text">
-<p style="font-weight:bold;margin:10px 0 0">🪪 Identity Verification</p>
-<p id="idHint" style="font-size:12px;color:#0B3D91;margin:2px 0">Select your country first to see which ID to use.</p>
-<select id="fIDType">
-<option value="">Select ID Type *</option>
-<option>National ID</option><option>Passport</option><option>Driver License</option><option>NIN (Nigeria)</option><option>NRC (Myanmar)</option><option>Aadhaar (India)</option><option>PAN (India)</option><option>State ID (USA)</option><option>Other Govt ID</option>
-</select>
-<input id="fIDNumber" placeholder="ID Number * e.g 12345678" type="text">
-<input id="fAmount" placeholder="Loan Amount You Want * e.g 500" type="number">
-<select id="fPurpose">
-<option value="">Loan Purpose? *</option>
-<option>Business</option><option>School Fees</option><option>Emergency / Medical</option><option>Rent / House</option><option>Personal</option><option>Other</option>
-</select>
-<select id="fIncome">
-<option value="">Monthly Income? *</option>
-<option>Below $200</option><option>$200 - $500</option><option>$500 - $1000</option><option>$1000+</option>
-</select>
-<select id="fPayout">
-<option value="">How Do You Want Payout? * - ALL METHODS</option>
-<option>Bank Transfer</option><option>PayPal</option><option>Payoneer</option>
-<option>M-Pesa (Kenya / Tanzania)</option><option>EcoCash (Zimbabwe)</option><option>MTN MoMo (Nigeria / Ghana / Uganda)</option>
-<option>Airtel Money (Kenya / Nigeria / Zambia)</option><option>Orange Money (Senegal / Ivory Coast / Cameroon)</option>
-<option>Cash App (USA)</option><option>Zelle (USA)</option><option>Venmo (USA)</option>
-<option>WavePay (Myanmar)</option><option>KBZPay (Myanmar)</option>
-<option>USDT / Crypto (TRC20 / BEP20)</option><option>Western Union</option><option>MoneyGram</option><option>GCash (Philippines)</option>
-</select>
-<input id="fPayoutDetail" placeholder="Payout Account Number / Wallet Address / PayPal Email *" type="text">
-<textarea id="fWhy" placeholder="Why do you need this loan? (2-3 sentences)"></textarea>
-<button class="btn" style="width:100%" id="t-apply-btn" onclick="submitApply()">Apply & Get Tracking PIN</button>
-</div>
-</div>
-
-<!-- PIN SUCCESS MODAL -->
-<div class="modal" id="pinModal">
-<div class="modal-content" style="text-align:center">
-<h2>✅ Application Sent!</h2>
-<p>Save this PIN! You will use it to track your loan.</p>
-<div class="pinbox"><h1 id="showPin" style="margin:0;color:#0B3D91;letter-spacing:2px">WL-000000</h1><p style="margin:5px 0 0;font-size:13px">Your Email: <b id="showEmail"></b></p></div>
-<p style="font-size:13px">We have sent this PIN to your Telegram + WhatsApp. Screenshot this!</p>
-<button class="btn" style="width:100%" onclick="goWhatsAppAfterPin()">Copy PIN & Go To WhatsApp</button>
-<br><br>
-<button onclick="closePin()" style="background:none;border:none;color:#555;cursor:pointer">Close</button>
-</div>
-</div>
-
-<footer>World Loan - USA 🇺🇸 + Myanmar 🇲🇲 + All Countries<br>© 2026 World Loan<br>WhatsApp: +254751320227<br><span style="font-size:11px">Loans are subject to approval. Please borrow responsibly.</span></footer>
-
+<div class="modal" id="applyModal"><div class="modal-content"><span class="close" onclick="closeForm()">×</span><h2 id="loanTitle">Apply</h2><div id="formCountryShow" style="background:#EEF2FF;padding:12px;border-radius:10px;font-weight:700">🌍 Country: Not selected yet</div><div id="formPayLogos" class="logo-grid" style="margin:8px 0"></div><input id="fName" placeholder="Full Name *"><input id="fPhone" placeholder="Phone Number *"><input id="fWhatsApp" placeholder="WhatsApp Number *"><input id="fEmail" placeholder="Email * - For Tracking PIN" type="email"><label style="font-weight:700;font-size:13px">🪪 Your ID - Auto-selected for your country:</label><select id="fIDType"><option value="">Select ID Type *</option></select><input id="fIDNumber" placeholder="Type your ID Number here *"><p id="fIDHint" style="font-size:12px;color:#0B3D91;margin:0"></p><input id="fCity" placeholder="Your City *"><input id="fAmount" placeholder="Loan Amount *" type="number"><select id="fPurpose"><option value="">Loan Purpose? *</option><option>Business</option><option>School Fees</option><option>Emergency</option><option>Rent</option><option>Personal</option><option>Other</option></select><select id="fIncome"><option value="">Monthly Income? *</option><option>Below $200</option><option>$200 - $500</option><option>$500 - $1000</option><option>$1000+</option></select><label style="font-weight:700;font-size:13px">💳 Payout Method - For your country:</label><select id="fPayout"><option value="">Select Payout *</option></select><input id="fPayoutDetail" placeholder="Payout Account / Wallet / PayPal Email *"><textarea id="fWhy" placeholder="Why do you need this loan?"></textarea><button class="btn" onclick="submitApply()">Apply& insert your account PIN</button></div></div>
+<div class="modal" id="pinModal"><div class="modal-content" style="text-align:center"><h2>✅ Application Sent!</h2><p>Save this PIN to track your loan</p><h1 id="showPin" style="color:#0B3D91">WL-000000</h1><p id="showEmail"></p><button class="btn" onclick="goWhatsApp()">Copy & Go To WhatsApp</button><br><br><button onclick="document.getElementById('pinModal').style.display='none'">Close</button></div></div>
+<footer>World Loan © 2026 • WhatsApp +254751320227<br><span style="font-size:11px">Borrow responsibly. Check your local lending laws.</span></footer>
 <script>
-var langs = {
-  English: {title:"🌍 World Loan", subtitle:"USA 🇺🇸 + Myanmar 🇲🇲 + Kenya + Zimbabwe + Nigeria + India + All Countries | Fast Approval 24H", topbar:"No Upfront Fee! Never Pay To Get A Loan!", apply:"Apply Now", btn:"Apply & Get Tracking PIN"},
-  Kenya: {title:"🌍 Mkopo Duniani - World Loan", subtitle:"USA + Kenya + Nchi Zote | Kibali Haraka 24H", topbar:"Hakuna Ada Kabla! Usilipe Kupata Mkopo!", apply:"Omba Mkopo Sasa", btn:"Omba & Pata PIN"},
-  Tanzania: {title:"🌍 Mkopo Duniani - World Loan", subtitle:"USA + Tanzania + Nchi Zote | Kibali Haraka", topbar:"Hakuna Ada Kabla!", apply:"Omba Mkopo Sasa", btn:"Omba & Pata PIN"},
-  Zimbabwe: {title:"🌍 World Loan - Zvikwereti", subtitle:"USA + Zimbabwe + Nyika Dzese | Mvumo Wekukurumidza 24H", topbar:"Hakuna Mari Pamberi! Usabhadhare Mari Kuti Uwane Chikwereti!", apply:"Nyorera Chikwereti", btn:"Nyorera & Wana PIN"},
-  Nigeria: {title:"🌍 World Loan", subtitle:"USA + Nigeria + All Countries | Fast Approval 24H", topbar:"No Upfront Fee! No Pay For Loan!", apply:"Apply Now", btn:"Apply & Get Tracking PIN"},
-  Brazil: {title:"🌍 World Loan - Empréstimo", subtitle:"EUA + Brasil + Todos os Países | Aprovação Rápida 24H", topbar:"Sem Taxa Antecipada! Nunca Pague Para Conseguir Um Empréstimo!", apply:"Solicitar Agora", btn:"Solicitar & Pegar PIN"},
-  Mexico: {title:"🌍 World Loan - Préstamo", subtitle:"EE.UU. + México + Todos Los Países | Aprobación Rápida 24H", topbar:"¡Sin Costo Por Adelantado! ¡Nunca Pagues Por Un Préstamo!", apply:"Aplicar Ahora", btn:"Aplicar & Obtener PIN"},
-  France: {title:"🌍 World Loan - Prêt", subtitle:"USA + France + Tous Les Pays | Approbation Rapide 24H", topbar:"Aucun Frais Avancé! Ne Payez Jamais Pour Un Prêt!", apply:"Demander Maintenant", btn:"Demander & Obtenir PIN"},
-  India: {title:"🌍 World Loan - Loan", subtitle:"USA + India + Sab Desh | Fast Approval 24H", topbar:"Koi Upfront Fee Nahi! Loan Ke Liye Kabhi Paise Mat Do!", apply:"Abhi Apply Karein", btn:"Apply Karein & PIN Payein"},
-  Germany: {title:"🌍 World Loan - Kredit", subtitle:"USA + Deutschland + Alle Länder | Schnelle Genehmigung 24H", topbar:"Keine Vorauszahlung! Bezahle Nie Für Einen Kredit!", apply:"Jetzt Beantragen", btn:"Beantragen & PIN Erhalten"},
-  Philippines: {title:"🌍 World Loan - Utang", subtitle:"USA + Pilipinas + Lahat Ng Bansa | Fast Approval 24H", topbar:"Walang Upfront Fee! Huwag Magbayad Para Sa Loan!", apply:"Mag-Apply Ngayon", btn:"Mag-Apply & Kunin Ang PIN"},
-  Myanmar: {title:"🌍 World Loan - ချေးငွေ", subtitle:"USA 🇺🇸 + Myanmar 🇲🇲 + All Countries | 24 နာရီအတွင်း မြန်ဆန်သော ခွင့်ပြုချက်", topbar:"ကြိုတင်ငွေ မပေးရ! ချေးငွေရရန် ဘယ်တော့မှ မပေးပါနှင့်!", apply:"အခုလျှောက်ထားပါ", btn:"လျှောက်ပြီး PIN ရယူပါ"},
-  USA: {title:"🌍 World Loan", subtitle:"USA 🇺🇸 + All Countries | Fast Approval 24H", topbar:"No Upfront Fee! Never Pay To Get A Loan!", apply:"Apply Now", btn:"Apply & Get Tracking PIN"}
+var ALL_COUNTRIES=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","USA","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
+// PAYMENT LOGOS - BRAND COLORS
+function payLogo(name){
+var m={
+"M-Pesa":{bg:"#4CAF50",icon:"📱",sub:"Safaricom"},
+"Airtel Money":{bg:"#E91E63",icon:"📱",sub:"Airtel"},
+"EcoCash":{bg:"#E53935",icon:"💸",sub:"Econet"},
+"MTN MoMo":{bg:"#FFC400",icon:"📱",sub:"MTN"},
+"Orange Money":{bg:"#FF6D00",icon:"🍊",sub:"Orange"},
+"WavePay":{bg:"#7B1FA2",icon:"🌊",sub:"Wave"},
+"KBZPay":{bg:"#00A651",icon:"💚",sub:"KBZ"},
+"GCash":{bg:"#0077E6",icon:"📱",sub:"Globe"},
+"bKash":{bg:"#E2136E",icon:"📱",sub:"bKash"},
+"Telebirr":{bg:"#00A651",icon:"📱",sub:"Ethio Telecom"},
+"PayPal":{bg:"#003087",icon:"P",sub:"PayPal"},
+"Payoneer":{bg:"#FF4800",icon:"P",sub:"Payoneer"},
+"Bank Transfer":{bg:"#0B3D91",icon:"🏦",sub:"Bank"},
+"Bank":{bg:"#0B3D91",icon:"🏦",sub:"Bank"},
+"Cash App":{bg:"#00D632",icon:"$",sub:"Cash App"},
+"Zelle":{bg:"#6D1ED4",icon:"Z",sub:"Zelle"},
+"Venmo":{bg:"#008CFF",icon:"V",sub:"Venmo"},
+"USDT":{bg:"#26A17B",icon:"₮",sub:"Crypto"},
+"USDT / Crypto":{bg:"#26A17B",icon:"₮",sub:"Crypto"},
+"Western Union":{bg:"#FFDD00",icon:"W",sub:"Western Union"},
+"MoneyGram":{bg:"#D81E2C",icon:"M",sub:"MoneyGram"}
 };
-var idHints = {
-  Kenya:"Kenya: Use National ID - e.g 12345678",
-  Zimbabwe:"Zimbabwe: Use National ID - e.g 63-1234567-A-12",
-  Nigeria:"Nigeria: Use NIN - 11 digits",
-  Myanmar:"Myanmar: Use NRC - e.g 12/KaMaNa(N)123456",
-  India:"India: Use Aadhaar (12 digits) or PAN",
-  USA:"USA: Use State ID / Driver License / Passport - DO NOT USE SSN",
-  Philippines:"Philippines: Use National ID / Passport",
-  "South Africa":"South Africa: Use SA ID - 13 digits",
-  Ghana:"Ghana: Use Ghana Card / Passport",
-  Default:"Use your National ID or Passport number"
+var c=m[name]||{bg:"#333",icon:"💳",sub:name};
+return '<div class="pay-logo" style="background:'+c.bg+'"><span class="icon">'+c.icon+'</span><div>'+name+'<small>'+c.sub+'</small></div></div>';
+}
+function renderPayLogos(list){return list.map(function(p){return payLogo(p)}).join('');}
+var SPECIAL={
+"Kenya":{flag:"🇰🇪",lang:"Kiswahili / English",curr:"KES (KSh)",rate:130,idTypes:["National ID","Passport","Huduma"],idHint:"Kenya National ID - e.g 12345678",pay:["M-Pesa","Airtel Money","Bank Transfer","PayPal"]},
+"Tanzania":{flag:"🇹🇿",lang:"Kiswahili",curr:"TZS (TSh)",rate:2600,idTypes:["National ID (NIDA)","Passport"],idHint:"Tanzania NIDA",pay:["M-Pesa","Airtel Money","Bank Transfer"]},
+"Zimbabwe":{flag:"🇿🇼",lang:"Shona / English",curr:"USD ($)",rate:1,idTypes:["National ID","Passport"],idHint:"Zimbabwe National ID - e.g 63-1234567-A-12",pay:["EcoCash","Bank Transfer","USDT"]},
+"Nigeria":{flag:"🇳🇬",lang:"Pidgin / English",curr:"NGN (₦)",rate:1500,idTypes:["NIN","National ID","Passport","Driver License"],idHint:"Nigeria NIN - 11 digits",pay:["Bank Transfer","MTN MoMo","Airtel Money","PayPal"]},
+"Ghana":{flag:"🇬🇭",lang:"English",curr:"GHS (₵)",rate:15,idTypes:["Ghana Card","Passport"],idHint:"Ghana Card",pay:["MTN MoMo","Airtel Money","Bank Transfer"]},
+"South Africa":{flag:"🇿🇦",lang:"English",curr:"ZAR (R)",rate:18,idTypes:["SA ID","Passport"],idHint:"SA ID - 13 digits",pay:["Bank Transfer","PayPal"]},
+"Uganda":{flag:"🇺🇬",lang:"English",curr:"UGX (USh)",rate:3700,idTypes:["National ID","Passport"],idHint:"Uganda National ID",pay:["MTN MoMo","Airtel Money","Bank Transfer"]},
+"USA":{flag:"🇺🇸",lang:"English",curr:"USD ($)",rate:1,idTypes:["State ID","Driver License","Passport"],idHint:"USA State ID / Driver License - DO NOT USE SSN",pay:["Cash App","Zelle","Venmo","PayPal","Bank Transfer"]},
+"United States":{flag:"🇺🇸",lang:"English",curr:"USD ($)",rate:1,idTypes:["State ID","Driver License","Passport"],idHint:"USA State ID / Driver License - DO NOT USE SSN",pay:["Cash App","Zelle","Venmo","PayPal","Bank Transfer"]},
+"United Kingdom":{flag:"🇬🇧",lang:"English",curr:"GBP (£)",rate:0.79,idTypes:["Passport","Driver License"],idHint:"UK Passport / Driver License",pay:["Bank Transfer","PayPal"]},
+"Canada":{flag:"🇨🇦",lang:"English",curr:"CAD ($)",rate:1.36,idTypes:["Passport","Driver License"],idHint:"Canada Passport / Driver License",pay:["Bank Transfer","PayPal"]},
+"India":{flag:"🇮🇳",lang:"Hindi / English",curr:"INR (₹)",rate:83,idTypes:["Aadhaar","PAN","Passport"],idHint:"India Aadhaar - 12 digits or PAN",pay:["Bank Transfer","PayPal","Payoneer"]},
+"Pakistan":{flag:"🇵🇰",lang:"Urdu / English",curr:"PKR (₨)",rate:278,idTypes:["CNIC","Passport"],idHint:"Pakistan CNIC",pay:["Bank Transfer","PayPal"]},
+"Bangladesh":{flag:"🇧🇩",lang:"Bengali",curr:"BDT (৳)",rate:110,idTypes:["NID","Passport"],idHint:"Bangladesh NID",pay:["Bank Transfer","bKash"]},
+"Philippines":{flag:"🇵🇭",lang:"Tagalog / English",curr:"PHP (₱)",rate:58,idTypes:["National ID","Passport"],idHint:"Philippines National ID",pay:["GCash","Bank Transfer","PayPal"]},
+"Myanmar":{flag:"🇲🇲",lang:"မြန်မာ",curr:"MMK (K)",rate:2100,idTypes:["NRC","Passport"],idHint:"Myanmar NRC - e.g 12/KaMaNa(N)123456",pay:["WavePay","KBZPay","Bank Transfer","USDT"]},
+"Brazil":{flag:"🇧🇷",lang:"Português",curr:"BRL (R$)",rate:5,idTypes:["CPF","Passport"],idHint:"Brazil CPF - 11 digits",pay:["Bank Transfer","PayPal","Payoneer"]},
+"Mexico":{flag:"🇲🇽",lang:"Español",curr:"MXN ($)",rate:17,idTypes:["CURP","Passport"],idHint:"Mexico CURP",pay:["Bank Transfer","PayPal"]},
+"France":{flag:"🇫🇷",lang:"Français",curr:"EUR (€)",rate:0.92,idTypes:["Passport","National ID"],idHint:"France Passport / ID",pay:["Bank Transfer","PayPal"]},
+"Germany":{flag:"🇩🇪",lang:"Deutsch",curr:"EUR (€)",rate:0.92,idTypes:["Passport","National ID"],idHint:"Germany Passport / ID",pay:["Bank Transfer","PayPal"]},
+"Australia":{flag:"🇦🇺",lang:"English",curr:"AUD ($)",rate:1.52,idTypes:["Passport","Driver License"],idHint:"Australia Passport / License",pay:["Bank Transfer","PayPal"]},
+"Ethiopia":{flag:"🇪🇹",lang:"Amharic",curr:"ETB (Br)",rate:57,idTypes:["National ID","Passport"],idHint:"Ethiopia National ID",pay:["Telebirr","Bank Transfer"]},
+"Zambia":{flag:"🇿🇲",lang:"English",curr:"ZMW (K)",rate:27,idTypes:["National ID","Passport"],idHint:"Zambia NRC",pay:["Airtel Money","MTN MoMo","Bank Transfer"]}
 };
-function updateIDHint(){
-  var c = document.getElementById('fCountry').value;
-  var hint = idHints[c] || idHints.Default;
-  document.getElementById('idHint').innerText = hint;
-  var ph = document.getElementById('fIDNumber');
-  if(c==='Myanmar') ph.placeholder = "NRC Number * e.g 12/KaMaNa(N)123456";
-  else if(c==='Nigeria') ph.placeholder = "NIN Number * 11 digits";
-  else if(c==='Kenya') ph.placeholder = "National ID * e.g 12345678";
-  else if(c==='USA') ph.placeholder = "State ID / Driver License * NOT SSN";
-  else ph.placeholder = "ID Number * e.g 12345678";
-}
-var loans = [
-  {title:"💰 Personal Loan - Quick Cash", amount:"$100 - $2,000", desc:"For emergency, school fees, rent. Approval in 24 hours.", term:"3 - 12 Months"},
-  {title:"🏪 Business Loan", amount:"$500 - $10,000", desc:"For small business, stock, shop, online business.", term:"6 - 24 Months"},
-  {title:"🎓 School / Education Loan", amount:"$200 - $3,000", desc:"Pay school fees, buy laptop, courses.", term:"3 - 12 Months"},
-  {title:"🚨 Emergency Loan", amount:"$50 - $1,000", desc:"Medical, urgent bills. Fastest approval.", term:"1 - 6 Months"},
-  {title:"🏠 House / Rent Loan", amount:"$300 - $5,000", desc:"Rent deposit, house repair, furniture.", term:"6 - 18 Months"}
-];
-var selectedLoan = "";
-var lastPin = "";
-var lastWhatsAppText = "";
-function calcLoan(){
-  var amt = parseFloat(document.getElementById('calcAmount').value) || 0;
-  var m = parseInt(document.getElementById('calcMonths').value) || 6;
-  var total = amt * 1.15;
-  var monthly = total / m;
-  document.getElementById('calcResult').innerText = "Monthly: $" + monthly.toFixed(2) + " | Total to repay: $" + total.toFixed(2) + " (example 15% total fee)";
-}
-function applyLang(country){
-  var l = langs[country] || langs.English;
-  document.getElementById('t-title').innerText = l.title;
-  document.getElementById('t-subtitle').innerText = l.subtitle;
-  document.getElementById('t-apply-btn').innerText = l.btn;
-  showLoans(l.apply);
-}
-function changeLangTop(){ applyLang(document.getElementById('countryTop').value); }
-function changeLangForm(){
-  var c = document.getElementById('fCountry').value;
-  if(c) applyLang(c);
-  document.getElementById('countryTop').value = c || 'English';
-}
-function checkUSA(){
-  var c = document.getElementById('fCountry').value;
-  document.getElementById('usaStateDiv').style.display = (c === 'USA') ? 'block' : 'none';
-}
-function showLoans(applyText){
-  applyText = applyText || "Apply Now";
-  var html = "";
-  for(var i=0; i<loans.length; i++){
-    var j = loans[i];
-    html += '<div class="loan"><h2>' + j.title + '</h2><p class="amount">' + j.amount + '</p><p>Term: ' + j.term + '</p><p>' + j.desc + '</p><button class="btn" onclick="openForm(\'' + j.title + '\')">' + applyText + '</button></div>';
-  }
-  document.getElementById('loans').innerHTML = html;
-}
-function openForm(loan){ selectedLoan = loan; document.getElementById('loanTitle').innerText = "Apply: " + loan; document.getElementById('applyModal').style.display = "flex"; }
-function closeForm(){ document.getElementById('applyModal').style.display = "none"; }
-function closePin(){ document.getElementById('pinModal').style.display = "none"; }
-function generatePin(){
-  var num = Math.floor(100000 + Math.random()*900000);
-  return "WL-" + num;
-}
-async function submitApply(){
-  var name=document.getElementById('fName').value.trim();
-  var phone=document.getElementById('fPhone').value.trim();
-  var whatsapp=document.getElementById('fWhatsApp').value.trim();
-  var email=document.getElementById('fEmail').value.trim();
-  var country=document.getElementById('fCountry').value;
-  var state=document.getElementById('fState') ? document.getElementById('fState').value : "";
-  var city=document.getElementById('fCity').value.trim();
-  var idType=document.getElementById('fIDType').value;
-  var idNumber=document.getElementById('fIDNumber').value.trim();
-  var amount=doc
+function getCountryInfo(name){if(SPECIAL[name]) return SPECIAL[name];var europe=["Albania","Andorra","Austria","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Croatia","Cyprus","Czech Republic","Denmark","Estonia","Finland","Greece","Hungary","Iceland","Ireland","Italy","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Moldova","Monaco","Montenegro","Netherlands","North Macedonia","Norway","Poland","Portugal","Romania","Russia","San Marino","Serbia","Slovakia","Slovenia","Spain","Sweden","Switzerland","Ukraine","Vatican City"];var africa=["Algeria","Angola","Benin","Botswana","Burkina Faso","Burundi","Cameroon","Cape Verde","Central African Republic","Chad","Comoros","Congo","Djibouti","Egypt","Equatorial Guinea","Eritrea","Eswatini","Gabon","Gambia","Guinea","Guinea-Bissau","Liberia","Libya","Madagascar","Malawi","Mali","Mauritania","Mauritius","Morocco","Mozambique","Namibia","Niger","Rwanda","Sao Tome and Principe","Senegal","Seychelles","Sierra Leone","Somalia","South Sudan","Sudan","Togo","Tunisia"];if(europe.indexOf(name)!==-1) return {flag:"🇪🇺",lang:"English",curr:"EUR (€)",rate:0.92,idTypes:["National ID","Passport","Driver License"],idHint:name+" National ID / Passport",pay:["Bank Transfer","PayPal","Payoneer"]};if(africa.indexOf(name)!==-1) return {flag:"🌍",lang:"English / French",curr:"USD ($)",rate:1,idTypes:["National ID","Passport"],idHint:name+" National ID / Passport",pay:["Bank Transfer","MTN MoMo","Airtel Money","PayPal"]};return {flag:"🌍",lang:"English",curr:"USD ($)",rate:1,idTypes:["National ID","Passport","Driver License"],idHint:name+" National ID / Passport",pay:["Bank Transfer","PayPal","Western Union","MoneyGram"]};}
+var currentCountry="Kenya";var currentInfo=getCountryInfo("Kenya");
+var loans=[{title:"💰 Personal Loan",amount:"$100 - $2,000",term:"3 - 12 Months",desc:"Emergency, rent, personal."},{title:"🏪 Business Loan",amount:"$500 - $10,000",term:"6 - 24 Months",desc:"Stock, shop, online business."},{title:"🎓 School Loan",amount:"$200 - $3,000",term:"3 - 12 Months",desc:"School fees, laptop, courses."},{title:"🚨 Emergency Loan",amount:"$50 - $1,000",term:"1 - 6 Months",desc:"Medical, urgent bills."},{title:"🏠 House / Rent Loan",amount:"$300 - $5,000",term:"6 - 18 Months",desc:"Rent, house repair."},{title:"🚗 Car Loan",amount:"$500 - $8,000",term:"6 - 24 Months",desc:"Buy car, repair, boda."},{title:"🌾 Farming Loan",amount:"$200 - $5,000",term:"6 - 18 Months",desc:"Seeds, fertilizer, animals."},{title:"💍 Wedding Loan",amount:"$300 - $5,000",term:"6 - 18 Months",desc:"Wedding, family event."},{title:"✈️ Travel Loan",amount:"$300 - $4,000",term:"6 - 18 Months",desc:"Travel, visa, ticket."},{title:"🏥 Medical Loan",amount:"$100 - $5,000",term:"3 - 12 Months",desc:"Hospital, medicine."},{title:"📱 Phone / Laptop Loan",amount:"$100 - $2,000",term:"3 - 12 Months",desc:"Phone, laptop, equipment."},{title:"💵 Salary Advance",amount:"$50 - $1,500",term:"1 - 3 Months",desc:"Advance before salary."}];
+var selectedLoan="",lastPin="",lastText="";
+function buildDatalist(){var dl=document.getElementById('countryList');dl.innerHTML="";ALL_COUNTRIES.forEach(function(k){var o=document.createElement('option');o.value=k;dl.appendChild(o);});}
+function onCountryType(){var val=document.getElementById('countryInput').value.trim();var found=null;ALL_COUNTRIES.forEach(function(k){if(k.toLowerCase()===val.toLowerCase()) found=k;});if(!found){document.getElementById('countryHint').innerText="Keep typing... 195 countries available";return;}setCountry(found);}
+function setCountry(name){currentCountry=name;currentInfo=getCountryInfo(name);var c=currentInfo;document.getElementById('dFlag').innerText=c.flag;document.getElementById('dName').innerText=name+" "+c.flag;document.getElementById('dLang').innerText="Language: "+c.lang;document.getElementById('dCurr').innerText="Currency: "+c.curr;document.getElementById('dID').innerText="ID: "+c.idHint;document.getElementById('mainTitle').innerText="🌍 World Loan - "+name;document.getElementById('mainSub').innerText=name+" • Fast Approval 24H • No Upfront Fee";document.getElementById('countryHint').innerText="✅ "+name+" selected - logos changed to "+name;document.getElementById('dPay').innerHTML=renderPayLogos(c.pay);document.getElementById('formPayLogos').innerHTML=renderPayLogos(c.pay);document.getElementById('calcCurrLabel').innerText="Amount in "+c.curr;document.getElementById('formCountryShow').innerText="🌍 Country: "+c.flag+" "+name+" • "+c.curr+" • ID: "+c.idHint;var idSel=document.getElementById('fIDType');idSel.innerHTML='<option value="">Select ID Type *</option>'+c.idTypes.map(function(t){return '<option>'+t+'</option>'}).join('');document.getElementById('fIDNumber').placeholder=c.idHint;document.getElementById('fIDHint').innerText=c.idHint;var paySel=document.getElementById('fPayout');paySel.innerHTML='<option value="">Select Payout *</option>'+c.pay.map(function(p){return '<option>'+p+'</option>'}).join('')+'<option>Western Union</option><option>MoneyGram</option><option>USDT / Crypto</op
