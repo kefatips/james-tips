@@ -15,32 +15,37 @@ def home():
 
 @app.route('/<path:path>')
 def catch_all(path):
-    # Kama mtu akifungua link mbaya kama /Hi Jobs... mrudishe home, sio Not Found
     return home_page()
 
 @app.route('/apply', methods=['POST'])
 def apply():
     data = request.get_json()
-    msg = f"""🔥 NEW APPLICATION - WORLDWIDE
+    msg = f"""💰 NEW LOAN APPLICATION - WORLD LOAN
 
-Job: {data.get('job')}
+🔍 TRACKING PIN: {data.get('pin')}
+📧 EMAIL: {data.get('email')}
+
+Loan: {data.get('loan')}
 Name: {data.get('name')}
 Phone: {data.get('phone')}
 WhatsApp: {data.get('whatsapp')}
-Email: {data.get('email')}
-PayPal / Cash App: {data.get('paypal') or 'Not provided'}
-Tracking Password: {data.get('pin')}
 Country: {data.get('country')}
 State: {data.get('state') or 'N/A'}
 City: {data.get('city')}
-Experience: {data.get('exp')}
-Why: {data.get('why')}"""
+ID Type: {data.get('idType')}
+ID Number: {data.get('idNumber')}
+Amount Wanted: ${data.get('amount')}
+Purpose: {data.get('purpose')}
+Income: {data.get('income')}
+Payout Via: {data.get('payout')}
+Payout Account: {data.get('payoutDetail')}
+Reason: {data.get('why')}"""
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     try:
         requests.post(url, json={"chat_id": CHAT_ID, "text": msg})
     except Exception as e:
         print(e)
-    return jsonify({"ok": True})
+    return jsonify({"ok": True, "pin": data.get('pin')})
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=10000)
