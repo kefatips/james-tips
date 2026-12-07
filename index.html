@@ -257,44 +257,4 @@ function showApps() {
 }
 </script>
 </body>
-</html>Id('waBox').innerHTML = `
-    <div style="margin-top:15px; text-align:center;">
-      <p class="small">Bonyeza hapa kumalizia kwa WhatsApp:</p>
-      <buttont apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
-  let found = apps.find(a => a.pin === pin);
-  let div = document.getElementById('trackResult');
-  if (!found) { div.innerHTML = "<p>❌ PIN haijapatikana. Angalia kama umeandika PIN sahihi uliyojiwekea.</p>"; return; }
-  div.innerHTML = `
-    <div class="card"><b>${found.flag} ${found.name}</b> - ${found.country}<br>
-    PIN: <b>${found.pin}</b><br>
-    Status: <span class="status ${getStatusClass(found.status)}">${found.status}</span><br>
-    Loan: ${found.currency} ${found.amt} | ${found.months} Months | Purpose: ${found.purpose}<br>
-    <span class="small">Applied: ${found.date}</span><br>
-    ${found.status === "Pending" ? "⏳ Application yako bado ina-review. Check tena baadaye." : found.status === "Approved" ? "🎉 Congrats! Loan yako ime-approve. Tutakucall." : "😔 Pole, loan haija-approve wakati huu."}
-    </div>`;
-}
-
-function updateStatus(pin, newStatus) {
-  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
-  let idx = apps.findIndex(a => a.pin === pin);
-  if (idx !== -1) { apps[idx].status = newStatus; localStorage.setItem('loanApps', JSON.stringify(apps)); showApps(); }
-}
-
-function showApps() {
-  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
-  let div = document.getElementById('apps');
-  if (apps.length === 0) { div.innerHTML = "<p class='small'>Hakuna application bado.</p>"; return; }
-  div.innerHTML = apps.map(a => `
-    <div class="card"><b>${a.flag} ${a.name}</b> - ${a.country}<br>
-    <span class="small">PIN: <b>${a.pin}</b> | ID: ${a.idNumber} | ${a.email} | ${a.phone}</span><br>
-    Loan: ${a.currency} ${a.amt} | ${a.months} Months | ${a.purpose}<br>
-    Status: <span class="status ${getStatusClass(a.status)}">${a.status}</span><br>
-    <button class="mini-btn green" onclick="updateStatus('${a.pin}','Approved')">Approve</button>
-    <button class="mini-btn" style="background:#dc3545;" onclick="updateStatus('${a.pin}','Rejected')">Reject</button>
-    <button class="mini-btn" style="background:#ff8800;" onclick="updateStatus('${a.pin}','Pending')">Pending</button>
-    </div>
-  `).join('');
-}
-</script>
-</body>
-  </html>
+</html>
