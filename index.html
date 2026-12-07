@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Global Loan App</title>
+<title>Global Loan App - All Countries</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { font-family: Arial; background: #f2f2f2; padding: 15px; margin: 0; }
-.box { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+.box { background: white; max-width: 520px; margin: auto; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
 input, select { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
 button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
 button.green { background: #28a745; }
@@ -15,10 +15,10 @@ button.wa { background: #25D366; }
 .card { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-top: 10px; border-left: 4px solid #007bff; }
 .small { font-size: 13px; color: #555; }
 .flex { display: flex; gap: 8px; }
-.flex select { width: 35%; }
-.flex input { width: 65%; }
+.flex select { width: 38%; }
+.flex input { width: 62%; }
 .center { text-align: center; }
-#countryLogo { font-size: 65px; line-height: 1; }
+#countryLogo { font-size: 60px; line-height: 1; }
 label { font-size: 13px; font-weight: bold; }
 .pin-box { background: #fff3cd; border: 2px dashed #ff8800; padding: 15px; border-radius: 10px; text-align: center; margin-top: 12px; }
 .pin-big { font-size: 26px; font-weight: bold; letter-spacing: 4px; color: #d35400; }
@@ -27,6 +27,7 @@ label { font-size: 13px; font-weight: bold; }
 .approved { background: #28a745; }
 .rejected { background: #dc3545; }
 .mini-btn { width: auto; padding: 6px 10px; font-size: 12px; margin: 3px 2px; }
+.live { background: #e8f5e9; border: 1px solid #28a745; padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: bold; text-align: center; }
 </style>
 </head>
 <body>
@@ -34,28 +35,18 @@ label { font-size: 13px; font-weight: bold; }
 <div class="box center">
 <div style="font-size:40px;">💰</div>
 <h2>Global Loan App</h2>
-<p class="small">Loan for all countries</p>
-<div id="countryLogo">🇰🇪</div>
-<h3 id="countryTitle">Kenya Loan</h3>
-<p class="small" id="countryInfo">Country: Kenya | Currency: KSh | Code: +254</p>
-<label>Chagua Nchi Yako</label>
-<select id="country" onchange="changeCountry()">
-  <option value="Kenya|KSh|+254">🇰🇪 Kenya - KSh</option>
-  <option value="Nigeria|₦|+234">🇳🇬 Nigeria - ₦</option>
-  <option value="Uganda|UGX|+256">🇺🇬 Uganda - UGX</option>
-  <option value="Tanzania|TSh|+255">🇹🇿 Tanzania - TSh</option>
-  <option value="Ghana|GH₵|+233">🇬🇭 Ghana - GH₵</option>
-  <option value="South Africa|R|+27">🇿🇦 South Africa - R</option>
-  <option value="USA|$|+1">🇺🇸 USA - $</option>
-  <option value="UK|£|+44">🇬🇧 UK - £</option>
-  <option value="India|₹|+91">🇮🇳 India - ₹</option>
-  <option value="Philippines|₱|+63">🇵🇭 Philippines - ₱</option>
-</select>
+<p class="small">Fast Loans For All Countries</p>
+<div id="countryLogo">🌍</div>
+<h3 id="countryTitle">Select Your Country</h3>
+<p class="small" id="countryInfo">Country: - | Currency: - | Code: -</p>
+<label>Select Your Country</label>
+<select id="country"></select>
+<div id="liveBox" class="live">👆 Select your country - everything will change instantly</div>
 </div>
 
 <div class="box">
-<h2>Loan Calculator</h2>
-<input type="number" id="amount" placeholder="Loan Amount">
+<h2>Loan Calculator - <span id="calcCurrency">KES</span></h2>
+<input type="number" id="amount" placeholder="Loan Amount in KES">
 <input type="number" id="rate" placeholder="Interest % per year e.g 12">
 <input type="number" id="months" placeholder="Months e.g 12">
 <button onclick="calculate()">Calculate</button>
@@ -63,7 +54,7 @@ label { font-size: 13px; font-weight: bold; }
 </div>
 
 <div class="box">
-<h2>Apply For Loan - Full Form</h2>
+<h2>Apply For Loan - <span id="applyCountry">Kenya</span></h2>
 <label>Full Name *</label>
 <input type="text" id="name" placeholder="e.g John Kamau">
 <label>ID / Passport Number *</label>
@@ -72,42 +63,31 @@ label { font-size: 13px; font-weight: bold; }
 <input type="email" id="email" placeholder="e.g john@gmail.com">
 <label>Phone Number *</label>
 <div class="flex">
-  <select id="phoneCode">
-    <option value="+254">+254 🇰🇪</option>
-    <option value="+234">+234 🇳🇬</option>
-    <option value="+256">+256 🇺🇬</option>
-    <option value="+255">+255 🇹🇿</option>
-    <option value="+233">+233 🇬🇭</option>
-    <option value="+27">+27 🇿🇦</option>
-    <option value="+1">+1 🇺🇸</option>
-    <option value="+44">+44 🇬🇧</option>
-    <option value="+91">+91 🇮🇳</option>
-    <option value="+63">+63 🇵🇭</option>
-  </select>
+  <select id="phoneCode"></select>
   <input type="text" id="phone" placeholder="Phone Number">
 </div>
 <label>Date of Birth *</label>
 <input type="date" id="dob">
 <label>Gender</label>
-<select id="gender"><option value="">Chagua Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
+<select id="gender"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
 <label>Employment Status *</label>
-<select id="employment"><option value="">Chagua</option><option value="Employed">Employed</option><option value="Self Employed / Business">Self Employed / Business</option><option value="Student">Student</option><option value="Unemployed">Unemployed</option></select>
+<select id="employment"><option value="">Select</option><option value="Employed">Employed</option><option value="Self Employed / Business">Self Employed / Business</option><option value="Student">Student</option><option value="Unemployed">Unemployed</option></select>
 <label>Monthly Income *</label>
-<input type="number" id="income" placeholder="Monthly Income">
+<input type="number" id="income" placeholder="Monthly Income in KES">
 <label>Loan Amount You Want *</label>
-<input type="number" id="applyAmount" placeholder="Amount">
+<input type="number" id="applyAmount" placeholder="Amount in KES">
 <label>Repayment Period *</label>
-<select id="applyMonths"><option value="">Chagua Months</option><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
+<select id="applyMonths"><option value="">Select Months</option><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option><option value="36">36 Months</option></select>
 <label>Purpose of Loan *</label>
-<select id="purpose"><option value="">Chagua Purpose</option><option value="Business">Business</option><option value="School Fees">School Fees</option><option value="Medical">Medical</option><option value="Rent / Housing">Rent / Housing</option><option value="Emergency">Emergency</option><option value="Other">Other</option></select>
+<select id="purpose"><option value="">Select Purpose</option><option value="Business">Business</option><option value="School Fees">School Fees</option><option value="Medical">Medical</option><option value="Rent / Housing">Rent / Housing</option><option value="Emergency">Emergency</option><option value="Other">Other</option></select>
 <label>Next of Kin Name</label>
 <input type="text" id="kinName" placeholder="Next of Kin Name">
 <label>Next of Kin Phone</label>
 <input type="text" id="kinPhone" placeholder="Next of Kin Phone">
-<label>ENTER YOUR ACCOUNT PIN (4 digits) *</label>
-<input type="password" id="userPin" placeholder="Weka PIN yako e.g 4829" maxlength="6">
-<p class="small">Kumbuka hii PIN. Utaitumia ku-track loan yako.</p>
-<label><input type="checkbox" id="agree" style="width:auto;"> Nimekubali Terms & Conditions</label>
+<label>ENTER Your ACCOUNT PIN (4 digits) *</label>
+<input type="password" id="userPin" placeholder="ENTER YOUR ACCOUNT PIN e.g 4829" maxlength="6">
+<p class="small">Remember this PIN. You will use it to track your loan.</p>
+<label><input type="checkbox" id="agree" style="width:auto;"> I agree to the Terms & Conditions</label>
 <button class="green" onclick="applyLoan()">Submit Application</button>
 <div id="applyMsg"></div>
 <div id="pinResult"></div>
@@ -116,8 +96,8 @@ label { font-size: 13px; font-weight: bold; }
 
 <div class="box">
 <h2>🔍 Track Your Loan</h2>
-<p class="small">Ingiza PIN uliyojiwekea uki-apply</p>
-<input type="password" id="trackPin" placeholder="Weka PIN yako e.g 4829" maxlength="6">
+<p class="small">Enter the PIN you cTYPED when applying</p>
+<input type="password" id="trackPin" placeholder="Enter your PIN e.g 4829" maxlength="6">
 <button class="orange" onclick="trackLoan()">Track Application</button>
 <div id="trackResult"></div>
 </div>
@@ -129,26 +109,84 @@ label { font-size: 13px; font-weight: bold; }
 </div>
 
 <script>
-let currency = "KSh";
-let countryName = "Kenya";
-let flags = { "Kenya": "🇰🇪", "Nigeria": "🇳🇬", "Uganda": "🇺🇬", "Tanzania": "🇹🇿", "Ghana": "🇬🇭", "South Africa": "🇿🇦", "USA": "🇺🇸", "UK": "🇬🇧", "India": "🇮🇳", "Philippines": "🇵🇭" };
-let lastApp = null;
 const WA_LINK = "https://wa.me/message/CFCJWLOZ7IWZK1";
+const countries = [
+["Afghanistan","AFN","+93"],["Albania","ALL","+355"],["Algeria","DZD","+213"],["Andorra","EUR","+376"],["Angola","AOA","+244"],["Antigua and Barbuda","XCD","+1268"],["Argentina","ARS","+54"],["Armenia","AMD","+374"],["Australia","AUD","+61"],["Austria","EUR","+43"],["Azerbaijan","AZN","+994"],
+["Bahamas","BSD","+1242"],["Bahrain","BHD","+973"],["Bangladesh","BDT","+880"],["Barbados","BBD","+1246"],["Belarus","BYN","+375"],["Belgium","EUR","+32"],["Belize","BZD","+501"],["Benin","XOF","+229"],["Bhutan","BTN","+975"],["Bolivia","BOB","+591"],["Bosnia and Herzegovina","BAM","+387"],["Botswana","BWP","+267"],["Brazil","BRL","+55"],["Brunei","BND","+673"],["Bulgaria","BGN","+359"],["Burkina Faso","XOF","+226"],["Burundi","BIF","+257"],
+["Cambodia","KHR","+855"],["Cameroon","XAF","+237"],["Canada","CAD","+1"],["Cape Verde","CVE","+238"],["Central African Republic","XAF","+236"],["Chad","XAF","+235"],["Chile","CLP","+56"],["China","CNY","+86"],["Colombia","COP","+57"],["Comoros","KMF","+269"],["Congo","XAF","+242"],["Costa Rica","CRC","+506"],["Croatia","EUR","+385"],["Cuba","CUP","+53"],["Cyprus","EUR","+357"],["Czech Republic","CZK","+420"],
+["Denmark","DKK","+45"],["Djibouti","DJF","+253"],["Dominica","XCD","+1767"],["Dominican Republic","DOP","+1809"],
+["Ecuador","USD","+593"],["Egypt","EGP","+20"],["El Salvador","USD","+503"],["Equatorial Guinea","XAF","+240"],["Eritrea","ERN","+291"],["Estonia","EUR","+372"],["Eswatini","SZL","+268"],["Ethiopia","ETB","+251"],
+["Fiji","FJD","+679"],["Finland","EUR","+358"],["France","EUR","+33"],
+["Gabon","XAF","+241"],["Gambia","GMD","+220"],["Georgia","GEL","+995"],["Germany","EUR","+49"],["Ghana","GHS","+233"],["Greece","EUR","+30"],["Grenada","XCD","+1473"],["Guatemala","GTQ","+502"],["Guinea","GNF","+224"],["Guinea-Bissau","XOF","+245"],["Guyana","GYD","+592"],
+["Haiti","HTG","+509"],["Honduras","HNL","+504"],["Hungary","HUF","+36"],
+["Iceland","ISK","+354"],["India","INR","+91"],["Indonesia","IDR","+62"],["Iran","IRR","+98"],["Iraq","IQD","+964"],["Ireland","EUR","+353"],["Israel","ILS","+972"],["Italy","EUR","+39"],["Ivory Coast","XOF","+225"],
+["Jamaica","JMD","+1876"],["Japan","JPY","+81"],["Jordan","JOD","+962"],
+["Kazakhstan","KZT","+7"],["Kenya","KES","+254"],["Kiribati","AUD","+686"],["Kuwait","KWD","+965"],["Kyrgyzstan","KGS","+996"],
+["Laos","LAK","+856"],["Latvia","EUR","+371"],["Lebanon","LBP","+961"],["Lesotho","LSL","+266"],["Liberia","LRD","+231"],["Libya","LYD","+218"],["Liechtenstein","CHF","+423"],["Lithuania","EUR","+370"],["Luxembourg","EUR","+352"],
+["Madagascar","MGA","+261"],["Malawi","MWK","+265"],["Malaysia","MYR","+60"],["Maldives","MVR","+960"],["Mali","XOF","+223"],["Malta","EUR","+356"],["Mauritania","MRU","+222"],["Mauritius","MUR","+230"],["Mexico","MXN","+52"],["Moldova","MDL","+373"],["Monaco","EUR","+377"],["Mongolia","MNT","+976"],["Montenegro","EUR","+382"],["Morocco","MAD","+212"],["Mozambique","MZN","+258"],["Myanmar","MMK","+95"],
+["Namibia","NAD","+264"],["Nauru","AUD","+674"],["Nepal","NPR","+977"],["Netherlands","EUR","+31"],["New Zealand","NZD","+64"],["Nicaragua","NIO","+505"],["Niger","XOF","+227"],["Nigeria","NGN","+234"],["North Korea","KPW","+850"],["North Macedonia","MKD","+389"],["Norway","NOK","+47"],
+["Oman","OMR","+968"],
+["Pakistan","PKR","+92"],["Palau","USD","+680"],["Panama","PAB","+507"],["Papua New Guinea","PGK","+675"],["Paraguay","PYG","+595"],["Peru","PEN","+51"],["Philippines","PHP","+63"],["Poland","PLN","+48"],["Portugal","EUR","+351"],
+["Qatar","QAR","+974"],
+["Romania","RON","+40"],["Russia","RUB","+7"],["Rwanda","RWF","+250"],
+["Saint Kitts and Nevis","XCD","+1869"],["Saint Lucia","XCD","+1758"],["Saint Vincent","XCD","+1784"],["Samoa","WST","+685"],["San Marino","EUR","+378"],["Sao Tome and Principe","STD","+239"],["Saudi Arabia","SAR","+966"],["Senegal","XOF","+221"],["Serbia","RSD","+381"],["Seychelles","SCR","+248"],["Sierra Leone","SLL","+232"],["Singapore","SGD","+65"],["Slovakia","EUR","+421"],["Slovenia","EUR","+386"],["Solomon Islands","SBD","+677"],["Somalia","SOS","+252"],["South Africa","ZAR","+27"],["South Korea","KRW","+82"],["South Sudan","SSP","+211"],["Spain","EUR","+34"],["Sri Lanka","LKR","+94"],["Sudan","SDG","+249"],["Suriname","SRD","+597"],["Sweden","SEK","+46"],["Switzerland","CHF","+41"],["Syria","SYP","+963"],
+["Taiwan","TWD","+886"],["Tajikistan","TJS","+992"],["Tanzania","TZS","+255"],["Thailand","THB","+66"],["Togo","XOF","+228"],["Tonga","TOP","+676"],["Trinidad and Tobago","TTD","+1868"],["Tunisia","TND","+216"],["Turkey","TRY","+90"],["Turkmenistan","TMT","+993"],["Tuvalu","AUD","+688"],
+["Uganda","UGX","+256"],["Ukraine","UAH","+380"],["United Arab Emirates","AED","+971"],["United Kingdom","GBP","+44"],["United States","USD","+1"],["Uruguay","UYU","+598"],["Uzbekistan","UZS","+998"],
+["Vanuatu","VUV","+678"],["Vatican City","EUR","+379"],["Venezuela","VES","+58"],["Vietnam","VND","+84"],
+["Yemen","YER","+967"],
+["Zambia","ZMW","+260"],["Zimbabwe","ZWL","+263"]
+];
+
+let currency = "KES";
+let countryName = "Kenya";
+let lastApp = null;
+
+let countrySel = document.getElementById('country');
+let phoneSel = document.getElementById('phoneCode');
+countries.forEach(c => {
+  let o1 = document.createElement('option'); o1.value = c.join('|'); o1.text = c[0] + " - " + c[1]; countrySel.add(o1);
+  let o2 = document.createElement('option'); o2.value = c[2]; o2.text = c[2] + " " + c[0]; phoneSel.add(o2);
+});
+countrySel.value = "Kenya|KES|+254";
+phoneSel.value = "+254";
+
+// THIS MAKES IT CHANGE IMMEDIATELY - no button needed
+countrySel.addEventListener('change', changeCountry);
+countrySel.addEventListener('input', changeCountry);
+changeCountry();
 
 function changeCountry() {
   let val = document.getElementById('country').value.split('|');
   countryName = val[0]; currency = val[1]; let code = val[2];
+
+  // 1. Header changes instantly
   document.getElementById('countryInfo').innerText = `Country: ${countryName} | Currency: ${currency} | Code: ${code}`;
   document.getElementById('countryTitle').innerText = countryName + " Loan";
-  document.getElementById('countryLogo').innerText = flags[countryName];
+
+  // 2. Live banner changes instantly
+  document.getElementById('liveBox').innerText = `✅ You selected ${countryName} — Currency: ${currency} | Phone Code: ${code}`;
+
+  // 3. Phone code changes instantly
   document.getElementById('phoneCode').value = code;
+
+  // 4. Calculator + Form headings change instantly
+  document.getElementById('calcCurrency').innerText = currency;
+  document.getElementById('applyCountry').innerText = countryName;
+
+  // 5. Placeholders change instantly
+  document.getElementById('amount').placeholder = `Loan Amount in ${currency}`;
+  document.getElementById('income').placeholder = `Monthly Income in ${currency}`;
+  document.getElementById('applyAmount').placeholder = `Amount in ${currency}`;
+
+  // 6. If user already typed amount, recalculate instantly
+  if (document.getElementById('amount').value) calculate();
 }
 
 function calculate() {
   let P = parseFloat(document.getElementById('amount').value);
   let annualRate = parseFloat(document.getElementById('rate').value);
   let n = parseFloat(document.getElementById('months').value);
-  if (!P || !annualRate || !n) { document.getElementById('result').innerText = "Jaza zote kwanza bro"; return; }
+  if (!P || !annualRate || !n) { document.getElementById('result').innerText = "Please fill all fields"; return; }
   let r = annualRate / 100 / 12;
   let monthly = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   let total = monthly * n;
@@ -172,32 +210,54 @@ function applyLoan() {
     kinName: document.getElementById('kinName').value.trim(),
     kinPhone: document.getElementById('kinPhone').value.trim(),
     agree: document.getElementById('agree').checked,
-    country: countryName, currency, flag: flags[countryName],
+    country: countryName, currency,
     date: new Date().toLocaleString(),
-    pin: pin,
-    status: "Pending"
+    pin: pin, status: "Pending"
   };
   if (!data.name || !data.idNumber || !data.email || !data.phone || !data.dob || !data.employment || !data.income || !data.amt || !data.months || !data.purpose) {
-    document.getElementById('applyMsg').innerText = "❌ Jaza sehemu zote zenye * bro"; return;
+    document.getElementById('applyMsg').innerText = "❌ Please fill all required fields"; return;
   }
-  if (!pin || pin.length < 4) { document.getElementById('applyMsg').innerText = "❌ Weka Tracking PIN ya angalau 4 digits"; return; }
-  if (!data.agree) { document.getElementById('applyMsg').innerText = "❌ Tick Terms & Conditions kwanza"; return; }
-
+  if (!pin || pin.length < 4) { document.getElementById('applyMsg').innerText = "❌ Create a Tracking PIN of at least 4 digits"; return; }
+  if (!data.agree) { document.getElementById('applyMsg').innerText = "❌ Please tick Terms & Conditions"; return; }
   let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
-  apps.push(data);
-  localStorage.setItem('loanApps', JSON.stringify(apps));
-  lastApp = data;
+  apps.push(data); localStorage.setItem('loanApps', JSON.stringify(apps)); lastApp = data;
+  document.getElementById('applyMsg').innerText = `✅ Thank you ${data.name}! Application submitted.`;
+  document.getElementById('pinResult').innerHTML = `<div class="pin-box"><div>Your Tracking PIN</div><div class="pin-big">${data.pin}</div><div class="small">Keep this PIN safe. Use it to track your loan.</div></div>`;
+  document.getElementById('waBox').innerHTML = `<div style="margin-top:15px; text-align:center;"><p class="small">Click to finish on WhatsApp:</p><button class="wa" onclick="goWhatsApp()">💬 Send to WhatsApp</button></div>`;
+  setTimeout(() => { window.open(WA_LINK, '_blank'); }, 1000);
+}
 
-  document.getElementById('applyMsg').innerText = `✅ Asante ${data.name}! Application imetumwa.`;
-  document.getElementById('pinResult').innerHTML = `
-    <div class="pin-box">
-      <div>Your Tracking PIN</div>
-      <div class="pin-big">${data.pin}</div>
-      <div class="small">Usipoteze hii PIN. Utaitumia ku-track loan yako.</div>
-    </div>`;
+function goWhatsApp() {
+  window.open(WA_LINK, '_blank');
+  if (lastApp) alert("Copy this message and send on WhatsApp:\n\nHello, I just applied for a loan.\nName: " + lastApp.name + "\nCountry: " + lastApp.country + "\nLoan: " + lastApp.currency + " " + lastApp.amt + "\nTracking PIN: " + lastApp.pin);
+}
 
-  // WhatsApp box - mtu abonyeze kuenda kwa WhatsApp yako
-  document.getElementById('waBox').innerHTML = `
+function getStatusClass(s) { if (s === "Approved") return "approved"; if (s === "Rejected") return "rejected"; return "pending"; }
+
+function trackLoan() {
+  let pin = document.getElementById('trackPin').value.trim();
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let found = apps.find(a => a.pin === pin);
+  let div = document.getElementById('trackResult');
+  if (!found) { div.innerHTML = "<p>❌ PIN not found. Please check the PIN you TYPED.</p>"; return; }
+  div.innerHTML = `<div class="card"><b>${found.name}</b> - ${found.country}<br>PIN: <b>${found.pin}</b><br>Status: <span class="status ${getStatusClass(found.status)}">${found.status}</span><br>Loan: ${found.currency} ${found.amt} | ${found.months} Months | Purpose: ${found.purpose}<br><span class="small">Applied: ${found.date}</span><br>${found.status === "Pending" ? "⏳ Your application is still under review. Check again later." : found.status === "Approved" ? "🎉 Congratulations! Your loan is approved. We will call you." : "😔 Sorry, your loan was not approved at this time."}</div>`;
+}
+
+function updateStatus(pin, newStatus) {
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let idx = apps.findIndex(a => a.pin === pin);
+  if (idx !== -1) { apps[idx].status = newStatus; localStorage.setItem('loanApps', JSON.stringify(apps)); showApps(); }
+}
+
+function showApps() {
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let div = document.getElementById('apps');
+  if (apps.length === 0) { div.innerHTML = "<p class='small'>No applications yet.</p>"; return; }
+  div.innerHTML = apps.map(a => `<div class="card"><b>${a.name}</b> - ${a.country}<br><span class="small">PIN: <b>${a.pin}</b> | ID: ${a.idNumber} | ${a.email} | ${a.phone}</span><br>Loan: ${a.currency} ${a.amt} | ${a.months} Months | ${a.purpose}<br>Status: <span class="status ${getStatusClass(a.status)}">${a.status}</span><br><button class="mini-btn green" onclick="updateStatus('${a.pin}','Approved')">Approve</button><button class="mini-btn" style="background:#dc3545;" onclick="updateStatus('${a.pin}','Rejected')">Reject</button><button class="mini-btn" style="background:#ff8800;" onclick="updateStatus('${a.pin}','Pending')">Pending</button></div>`).join('');
+}
+</script>
+</body>
+</html>Id('waBox').innerHTML = `
     <div style="margin-top:15px; text-align:center;">
       <p class="small">Bonyeza hapa kumalizia kwa WhatsApp:</p>
       <buttont apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
