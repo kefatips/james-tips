@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Global Loan App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; background: #f2f2f2; padding: 15px; margin: 0; }
+.box { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+input, select { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+button.green { background: #28a745; }
+button.orange { background: #ff8800; }
+#result { margin-top: 12px; font-weight: bold; }
+.card { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-top: 10px; border-left: 4px solid #007bff; }
+.small { font-size: 13px; color: #555; }
+.flex { display: flex; gap: 8px; }
+.flex select { width: 35%; }
+.flex input { width: 65%; }
+.center { text-align: center; }
+#countryLogo { font-size: 65px; line-height: 1; }
+label { font-size: 13px; font-weight: bold; }
+.pin-box { background: #fff3cd; border: 2px dashed #ff8800; padding: 15px; border-radius: 10px; text-align: center; margin-top: 12px; }
+.pin-big { font-size: 26px; font-weight: bold; letter-spacing: 4px; color: #d35400; }
+.status { display: inline-block; padding: 4px 10px; border-radius: 20px; color: white; font-size: 13px; }
+.pending { background: #ff8800; }
+.approved { background: #28a745; }
+.rejected { background: #dc3545; }
+.mini-btn { width: auto; padding: 6px 10px; font-size: 12px; margin: 3px 2px; }
+</style>
+</head>
+<body>
+
+<div class="box center">
+<div style="font-size:40px;">💰</div>
+<h2>Global Loan App</h2>
+<p class="small">Loan for all countries</p>
+<div id="countryLogo">🇰🇪</div>
+<h3 id="countryTitle">Kenya Loan</h3>
+<p class="small" id="countryInfo">Country: Kenya | Currency: KSh | Code: +254</p>
+<label>Chagua Nchi Yako</label>
+<select id="country" onchange="changeCountry()">
+  <option value="Kenya|KSh|+254">🇰🇪 Kenya - KSh</option>
+  <option value="Nigeria|₦|+234">🇳🇬 Nigeria - ₦</option>
+  <option value="Uganda|UGX|+256">🇺🇬 Uganda - UGX</option>
+  <option value="Tanzania|TSh|+255">🇹🇿 Tanzania - TSh</option>
+  <option value="Ghana|GH₵|+233">🇬🇭 Ghana - GH₵</option>
+  <option value="South Africa|R|+27">🇿🇦 South Africa - R</option>
+  <option value="USA|$|+1">🇺🇸 USA - $</option>
+  <option value="UK|£|+44">🇬🇧 UK - £</option>
+  <option value="India|₹|+91">🇮🇳 India - ₹</option>
+  <option value="Philippines|₱|+63">🇵🇭 Philippines - ₱</option>
+</select>
+</div>
+
+<div class="box">
+<h2>Loan Calculator</h2>
+<input type="number" id="amount" placeholder="Loan Amount">
+<input type="number" id="rate" placeholder="Interest % per year e.g 12">
+<input type="number" id="months" placeholder="Months e.g 12">
+<button onclick="calculate()">Calculate</button>
+<div id="result"></div>
+</div>
+
+<div class="box">
+<h2>Apply For Loan - Full Form</h2>
+<label>Full Name *</label>
+<input type="text" id="name" placeholder="e.g John Kamau">
+<label>ID / Passport Number *</label>
+<input type="text" id="idNumber" placeholder="e.g 12345678">
+<label>Email Address *</label>
+<input type="email" id="email" placeholder="e.g john@gmail.com">
+<label>Phone Number *</label>
+<div class="flex">
+  <select id="phoneCode">
+    <option value="+254">+254 🇰🇪</option>
+    <option value="+234">+234 🇳🇬</option>
+    <option value="+256">+256 🇺🇬</option>
+    <option value="+255">+255 🇹🇿</option>
+    <option value="+233">+233 🇬🇭</option>
+    <option value="+27">+27 🇿🇦</option>
+    <option value="+1">+1 🇺🇸</option>
+    <option value="+44">+44 🇬🇧</option>
+    <option value="+91">+91 🇮🇳</option>
+    <option value="+63">+63 🇵🇭</option>
+  </select>
+  <input type="text" id="phone" placeholder="Phone Number">
+</div>
+<label>Date of Birth *</label>
+<input type="date" id="dob">
+<label>Gender</label>
+<select id="gender"><option value="">Chagua Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
+<label>Employment Status *</label>
+<select id="employment"><option value="">Chagua</option><option value="Employed">Employed</option><option value="Self Employed / Business">Self Employed / Business</option><option value="Student">Student</option><option value="Unemployed">Unemployed</option></select>
+<label>Monthly Income *</label>
+<input type="number" id="income" placeholder="Monthly Income">
+<label>Loan Amount You Want *</label>
+<input type="number" id="applyAmount" placeholder="Amount">
+<label>Repayment Period *</label>
+<select id="applyMonths"><option value="">Chagua Months</option><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
+<label>Purpose of Loan *</label>
+<select id="purpose"><option value="">Chagua Purpose</option><option value="Business">Business</option><option value="School Fees">School Fees</option><option value="Medical">Medical</option><option value="Rent / Housing">Rent / Housing</option><option value="Emergency">Emergency</option><option value="Other">Other</option></select>
+<label>Next of Kin Name</label>
+<input type="text" id="kinName" placeholder="Next of Kin Name">
+<label>Next of Kin Phone</label>
+<input type="text" id="kinPhone" placeholder="Next of Kin Phone">
+
+<label>Create Your Tracking PIN (4 digits) *</label>
+<input type="password" id="userPin" placeholder="Weka PIN yako e.g 4829" maxlength="6">
+<p class="small">Kumbuka hii PIN. Utaitumia ku-track loan yako.</p>
+
+<label><input type="checkbox" id="agree" style="width:auto;"> Nimekubali Terms & Conditions</label>
+<button class="green" onclick="applyLoan()">Submit Application</button>
+<div id="applyMsg"></div>
+<div id="pinResult"></div>
+</div>
+
+<div class="box">
+<h2>🔍 Track Your Loan</h2>
+<p class="small">Ingiza PIN uliyojiwekea uki-apply</p>
+<input type="password" id="trackPin" placeholder="Weka PIN yako e.g 4829" maxlength="6">
+<button class="orange" onclick="trackLoan()">Track Application</button>
+<div id="trackResult"></div>
+</div>
+
+<div class="box">
+<h2>Applications (Admin)</h2>
+<button onclick="showApps()">Show Applications</button>
+<div id="apps"></div>
+</div>
+
+<script>
+let currency = "KSh";
+let countryName = "Kenya";
+let flags = { "Kenya": "🇰🇪", "Nigeria": "🇳🇬", "Uganda": "🇺🇬", "Tanzania": "🇹🇿", "Ghana": "🇬🇭", "South Africa": "🇿🇦", "USA": "🇺🇸", "UK": "🇬🇧", "India": "🇮🇳", "Philippines": "🇵🇭" };
+
+function changeCountry() {
+  let val = document.getElementById('country').value.split('|');
+  countryName = val[0]; currency = val[1]; let code = val[2];
+  document.getElementById('countryInfo').innerText = `Country: ${countryName} | Currency: ${currency} | Code: ${code}`;
+  document.getElementById('countryTitle').innerText = countryName + " Loan";
+  document.getElementById('countryLogo').innerText = flags[countryName];
+  document.getElementById('phoneCode').value = code;
+}
+
+function calculate() {
+  let P = parseFloat(document.getElementById('amount').value);
+  let annualRate = parseFloat(document.getElementById('rate').value);
+  let n = parseFloat(document.getElementById('months').value);
+  if (!P || !annualRate || !n) { document.getElementById('result').innerText = "Jaza zote kwanza bro"; return; }
+  let r = annualRate / 100 / 12;
+  let monthly = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  let total = monthly * n;
+  document.getElementById('result').innerHTML = `Monthly: ${currency} ${monthly.toFixed(2)}<br>Total to Pay: ${currency} ${total.toFixed(2)}`;
+}
+
+function applyLoan() {
+  let pin = document.getElementById('userPin').value.trim();
+  let data = {
+    name: document.getElementById('name').value.trim(),
+    idNumber: document.getElementById('idNumber').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phoneCode').value + document.getElementById('phone').value.trim(),
+    dob: document.getElementById('dob').value,
+    gender: document.getElementById('gender').value,
+    employment: document.getElementById('employment').value,
+    income: document.getElementById('income').value,
+    amt: document.getElementById('applyAmount').value,
+    months: document.getElementById('applyMonths').value,
+    purpose: document.getElementById('purpose').value,
+    kinName: document.getElementById('kinName').value.trim(),
+    kinPhone: document.getElementById('kinPhone').value.trim(),
+    agree: document.getElementById('agree').checked,
+    country: countryName, currency, flag: flags[countryName],
+    date: new Date().toLocaleString(),
+    pin: pin,
+    status: "Pending"
+  };
+  if (!data.name || !data.idNumber || !data.email || !data.phone || !data.dob || !data.employment || !data.income || !data.amt || !data.months || !data.purpose) {
+    document.getElementById('applyMsg').innerText = "❌ Jaza sehemu zote zenye * bro"; return;
+  }
+  if (!pin || pin.length < 4) { document.getElementById('applyMsg').innerText = "❌ Weka Tracking PIN ya angalau 4 digits"; return; }
+  if (!data.agree) { document.getElementById('applyMsg').innerText = "❌ Tick Terms & Conditions kwanza"; return; }
+
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  apps.push(data);
+  localStorage.setItem('loanApps', JSON.stringify(apps));
+
+  document.getElementById('applyMsg').innerText = `✅ Asante ${data.name}! Application imetumwa.`;
+  document.getElementById('pinResult').innerHTML = `
+    <div class="pin-box">
+      <div>Your Tracking PIN</div>
+      <div class="pin-big">${data.pin}</div>
+      <div class="small">Usipoteze hii PIN. Utaitumia ku-track loan yako.</div>
+    </div>`;
+}
+
+function getStatusClass(s) {
+  if (s === "Approved") return "approved";
+  if (s === "Rejected") return "rejected";
+  return "pending";
+}
+
+function trackLoan() {
+  let pin = document.getElementById('trackPin').value.trim();
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let found = apps.find(a => a.pin === pin);
+  let div = document.getElementById('trackResult');
+  if (!found) { div.innerHTML = "<p>❌ PIN haijapatikana. Angalia kama umeandika PIN sahihi uliyojiwekea.</p>"; return; }
+  div.innerHTML = `
+    <div class="card"><b>${found.flag} ${found.name}</b> - ${found.country}<br>
+    PIN: <b>${found.pin}</b><br>
+    Status: <span class="status ${getStatusClass(found.status)}">${found.status}</span><br>
+    Loan: ${found.currency} ${found.amt} | ${found.months} Months | Purpose: ${found.purpose}<br>
+    <span class="small">Applied: ${found.date}</span><br>
+    ${found.status === "Pending" ? "⏳ Application yako bado ina-review. Check tena baadaye." : found.status === "Approved" ? "🎉 Congrats! Loan yako ime-approve. Tutakucall." : "😔 Pole, loan haija-approve wakati huu."}
+    </div>`;
+}
+
+function updateStatus(pin, newStatus) {
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let idx = apps.findIndex(a => a.pin === pin);
+  if (idx !== -1) { apps[idx].status = newStatus; localStorage.setItem('loanApps', JSON.stringify(apps)); showApps(); }
+}
+
+function showApps() {
+  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  let div = document.getElementById('apps');
+  if (apps.length === 0) { div.innerHTML = "<p class='small'>Hakuna application bado.</p>"; return; }
+  div.innerHTML = apps.map(a => `
+    <div class="card"><b>${a.flag} ${a.name}</b> - ${a.country}<br>
+    <span class="small">PIN: <b>${a.pin}</b> | ID: ${a.idNumber} | ${a.email} | ${a.phone}</span><br>
+    Loan: ${a.currency} ${a.amt} | ${a.months} Months | ${a.purpose}<br>
+    Status: <span class="status ${getStatusClass(a.status)}">${a.status}</span><br>
+    <button class="mini-btn green" onclick="updateStatus('${a.pin}','Approved')">Approve</button>
+    <button class="mini-btn" style="background:#dc3545;" onclick="updateStatus('${a.pin}','Rejected')">Reject</button>
+    <button class="mini-btn" style="background:#ff8800;" onclick="updateStatus('${a.pin}','Pending')">Pending</button>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+  </html>
