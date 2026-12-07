@@ -10,6 +10,7 @@ input, select { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; b
 button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
 button.green { background: #28a745; }
 button.orange { background: #ff8800; }
+button.wa { background: #25D366; }
 #result { margin-top: 12px; font-weight: bold; }
 .card { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-top: 10px; border-left: 4px solid #007bff; }
 .small { font-size: 13px; color: #555; }
@@ -103,15 +104,14 @@ label { font-size: 13px; font-weight: bold; }
 <input type="text" id="kinName" placeholder="Next of Kin Name">
 <label>Next of Kin Phone</label>
 <input type="text" id="kinPhone" placeholder="Next of Kin Phone">
-
-<label>Create Your Tracking PIN (4 digits) *</label>
+<label>ENTER YOUR ACCOUNT PIN (4 digits) *</label>
 <input type="password" id="userPin" placeholder="Weka PIN yako e.g 4829" maxlength="6">
 <p class="small">Kumbuka hii PIN. Utaitumia ku-track loan yako.</p>
-
 <label><input type="checkbox" id="agree" style="width:auto;"> Nimekubali Terms & Conditions</label>
 <button class="green" onclick="applyLoan()">Submit Application</button>
 <div id="applyMsg"></div>
 <div id="pinResult"></div>
+<div id="waBox"></div>
 </div>
 
 <div class="box">
@@ -132,6 +132,8 @@ label { font-size: 13px; font-weight: bold; }
 let currency = "KSh";
 let countryName = "Kenya";
 let flags = { "Kenya": "🇰🇪", "Nigeria": "🇳🇬", "Uganda": "🇺🇬", "Tanzania": "🇹🇿", "Ghana": "🇬🇭", "South Africa": "🇿🇦", "USA": "🇺🇸", "UK": "🇬🇧", "India": "🇮🇳", "Philippines": "🇵🇭" };
+let lastApp = null;
+const WA_LINK = "https://wa.me/message/CFCJWLOZ7IWZK1";
 
 function changeCountry() {
   let val = document.getElementById('country').value.split('|');
@@ -184,6 +186,7 @@ function applyLoan() {
   let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
   apps.push(data);
   localStorage.setItem('loanApps', JSON.stringify(apps));
+  lastApp = data;
 
   document.getElementById('applyMsg').innerText = `✅ Asante ${data.name}! Application imetumwa.`;
   document.getElementById('pinResult').innerHTML = `
@@ -192,17 +195,12 @@ function applyLoan() {
       <div class="pin-big">${data.pin}</div>
       <div class="small">Usipoteze hii PIN. Utaitumia ku-track loan yako.</div>
     </div>`;
-}
 
-function getStatusClass(s) {
-  if (s === "Approved") return "approved";
-  if (s === "Rejected") return "rejected";
-  return "pending";
-}
-
-function trackLoan() {
-  let pin = document.getElementById('trackPin').value.trim();
-  let apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
+  // WhatsApp box - mtu abonyeze kuenda kwa WhatsApp yako
+  document.getElementById('waBox').innerHTML = `
+    <div style="margin-top:15px; text-align:center;">
+      <p class="small">Bonyeza hapa kumalizia kwa WhatsApp:</p>
+      <buttont apps = JSON.parse(localStorage.getItem('loanApps') || '[]');
   let found = apps.find(a => a.pin === pin);
   let div = document.getElementById('trackResult');
   if (!found) { div.innerHTML = "<p>❌ PIN haijapatikana. Angalia kama umeandika PIN sahihi uliyojiwekea.</p>"; return; }
