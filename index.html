@@ -76,13 +76,45 @@ select,input{width:100%;padding:12px;border-radius:8px;margin:5px 0;box-sizing:b
 <button type="button" id="b-vip" class="vip-btn" onclick="showTab('vip')">👑 VIP</button>
 </div>
 
-<div class="content" id="tab-live">
-<img class="banner-img" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&q=80">
-<div class="fav-box">❤️ My Favourite Team<br><select id="favTeam" onchange="saveFav()"><option value="">Pick Your Team</option><option>Arsenal</option><option>Man City</option><option>Man United</option><option>Liverpool</option><option>Chelsea</option><option>Real Madrid</option><option>Barcelona</option><option>Bayern Munich</option><option>PSG</option><option>Al Nassr</option><option>Gor Mahia</option><option>Tusker</option></select><div id="favShow" style="font-size:12px;">Not picked yet</div></div>
-<div style="background:white;color:black;padding:12px;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;"><span>🔔 Goal Alerts for My Team</span><button type="button" id="alertBtn" class="small-btn" onclick="toggleAlert()" style="background:#dc2626;color:white;font-weight:bold;padding:8px 14px;">OFF</button></div>
-<select id="league"><option value="eng.1">England - Premier League</option><option value="esp.1">Spain - La Liga</option><option value="ita.1">Italy - Serie A</option><option value="ger.1">Germany - Bundesliga</option><option value="fra.1">France - Ligue 1</option><option value="uefa.champions">Champions League</option><option value="sau.1">Saudi - Pro League</option><option value="usa.1">USA - MLS</option><option value="bra.1">Brazil - Serie A</option></select>
-<button type="button" class="btn" onclick="loadScores()">🔄 Refresh Live Scores</button>
-<div id="scores"><p style="text-align:center;">Loading...</p></div>
+<div class="content" id="tab-vip" style="display:none;">
+<div style="background:#f59e0b;color:black;padding:20px;border-radius:14px;text-align:center;">
+<h2 style="margin:0;">👑 WORLD SCORES VIP</h2>
+<p>More analysis • Early predictions</p>
+</div>
+
+<div style="background:white;color:black;padding:16px;border-radius:14px;margin:10px 0;text-align:center;">
+<div>📅 DAILY VIP</div>
+<div style="font-size:28px;font-weight:bold;">100 KES</div>
+<p>Today's full list</p>
+<a href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20DAILY%20VIP%20100KES" style="display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">💬 Buy Daily - 100 KES</a>
+</div>
+
+<div style="background:#fffbeb;color:black;padding:16px;border-radius:14px;margin:10px 0;text-align:center;border:2px solid #f59e0b;">
+<div>🔥 MOST POPULAR</div>
+<div>📅 WEEKLY VIP</div>
+<div style="font-size:28px;font-weight:bold;">300 KES</div>
+<p>7 days full access</p>
+<a href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20WEEKLY%20VIP%20300KES" style="display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">💬 Buy Weekly - 300 KES</a>
+</div>
+
+<div style="background:white;color:black;padding:16px;border-radius:14px;margin:10px 0;text-align:center;">
+<div>👑 MONTHLY VIP</div>
+<div style="font-size:28px;font-weight:bold;">800 KES</div>
+<p>30 days full access</p>
+<a href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20MONTHLY%20VIP%20800KES" style="display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">💬 Buy Monthly - 800 KES</a>
+</div>
+
+<div style="background:white;color:black;padding:14px;border-radius:12px;text-align:center;">
+<h3>How to Pay:</h3>
+<p>Send M-Pesa to:<br>
+<b style="font-size:22px;color:#16a34a;">0712345678</b><br>
+<span style="font-size:12px;">REPLACE with YOUR number!</span><br>
+Then send screenshot on WhatsApp</p>
+</div>
+
+<div style="background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-size:12px;text-align:center;">
+⚠️ VIP is for analysis only. No prediction is 100% sure. We do NOT sell fixed matches. 18+
+</div>
 </div>
 
 <div class="content" id="tab-fixtures" style="display:none;">
