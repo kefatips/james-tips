@@ -17,7 +17,6 @@ body { font-family: Arial; background: #0f172a; color: white; margin: 0; padding
 select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; box-sizing: border-box; border:1px solid #ddd; }
 .btn { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; margin: 6px 0; font-size: 15px; }
 .btn-green { background:#16a34a; }
-.btn-grey { background:#64748b; }
 .match { background: white; color: black; padding: 12px; border-radius: 12px; margin: 8px 0; }
 .match-top { display: flex; justify-content: space-between; align-items: center; }
 .team { width: 35%; text-align: center; font-weight: bold; font-size: 13px; }
@@ -47,21 +46,22 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN - EMAIL, NUMBER, PASSWORD - NO SKIP -->
 <div id="loginScreen" style="position:fixed; top:0; left:0; right:0; bottom:0; background:#0f172a; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px;">
   <div style="background:white; color:black; width:100%; max-width:380px; padding:22px; border-radius:16px; text-align:center;">
     <div style="font-size:40px;">🌍</div>
     <h2 style="margin:5px 0;">WORLD SCORES</h2>
-    <p style="font-size:12px; color:#16a34a; font-weight:bold;">VERSION 5 - FIXED LOGIN ✅</p>
-    <p style="font-size:13px; color:#666; margin:0 0 10px 0;">Fill 3 boxes, tap GREEN button</p>
-    <input type="text" id="userName" placeholder="Your Name e.g. James" style="background:#f1f5f9;">
-    <input type="email" id="userEmail" placeholder="Email e.g. james@gmail.com" style="background:#f1f5f9;">
-    <input type="password" id="userPass" placeholder="Password e.g. 1234" style="background:#f1f5f9;">
+    <p style="font-size:12px; color:#16a34a; font-weight:bold;">VERSION 7 - EMAIL + NUMBER + PASSWORD ✅</p>
+    <p style="font-size:13px; color:#666; margin:0 0 10px 0;">Create account to enter. No account, no entry.</p>
+
+    <input type="email" id="userEmail" placeholder="📧 Email e.g. james@gmail.com" style="background:#f1f5f9;">
+    <input type="tel" id="userNumber" placeholder="📱 Phone Number e.g. 0712345678" style="background:#f1f5f9;">
+    <input type="password" id="userPass" placeholder="🔒 Password e.g. 1234" style="background:#f1f5f9;">
     <p id="authMsg" style="color:red; font-size:13px; min-height:18px;"></p>
+
     <button type="button" class="btn btn-green" onclick="doCreate()">✅ CREATE ACCOUNT - NEW USER</button>
     <button type="button" class="btn" onclick="doLogin()">🔓 LOGIN - I HAVE ACCOUNT</button>
-    <button type="button" class="btn btn-grey" onclick="continueGuest()">👀 SKIP - ENTER WITHOUT ACCOUNT</button>
-    <p style="font-size:11px; color:#999; margin-top:10px;">Free to use • 18+ only</p>
+    <p style="font-size:11px; color:#999; margin-top:10px;">Free to use • 18+ only • You must create account first</p>
   </div>
 </div>
 
@@ -96,26 +96,27 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 
 <script>
 function doCreate(){
-  var name = document.getElementById('userName').value.trim();
   var email = document.getElementById('userEmail').value.trim().toLowerCase();
+  var number = document.getElementById('userNumber').value.trim();
   var pass = document.getElementById('userPass').value;
   var msg = document.getElementById('authMsg');
-  if(!name){ msg.innerText = "⚠️ Type your Name first"; return; }
   if(!email || email.indexOf('@') === -1){ msg.innerText = "⚠️ Type valid Email with @"; return; }
+  if(!number || number.length < 9){ msg.innerText = "⚠️ Type valid Phone Number e.g. 0712345678"; return; }
   if(!pass || pass.length < 4){ msg.innerText = "⚠️ Password must be 4+ characters"; return; }
   msg.innerText = "";
   try{
     var users = {};
     try{ users = JSON.parse(localStorage.getItem('ws_users') || '{}'); }catch(e){ users = {}; }
-    users[email] = { name: name, pass: pass };
+    users[email] = { number: number, pass: pass };
     try{ localStorage.setItem('ws_users', JSON.stringify(users)); }catch(e){}
     try{ localStorage.setItem('ws_logged_in', email); }catch(e){}
   }catch(e){}
-  alert("Welcome " + name + "! Account created!");
-  showMainApp(name, email);
+  alert("Welcome! Account created for " + number);
+  showMainApp(number, email);
 }
 function doLogin(){
   var email = document.getElementById('userEmail').value.trim().toLowerCase();
+  var number = document.getElementById('userNumber').value.trim();
   var pass = document.getElementById('userPass').value;
   var msg = document.getElementById('authMsg');
   if(!email || !pass){ msg.innerText = "⚠️ Type Email and Password first"; return; }
@@ -123,25 +124,22 @@ function doLogin(){
   try{ users = JSON.parse(localStorage.getItem('ws_users') || '{}'); }catch(e){ users = {}; }
   if(!users[email]){ msg.innerText = "No account with this email. Tap GREEN CREATE ACCOUNT first."; return; }
   if(users[email].pass !== pass){ msg.innerText = "Wrong password"; return; }
+  if(number && users[email].number && users[email].number !== number){ msg.innerText = "Number does not match this email"; return; }
   try{ localStorage.setItem('ws_logged_in', email); }catch(e){}
-  alert("Welcome back " + users[email].name);
-  showMainApp(users[email].name, email);
-}
-function continueGuest(){
-  alert("Welcome Guest! Entering...");
-  showMainApp('Guest', 'guest');
+  alert("Welcome back " + users[email].number);
+  showMainApp(users[email].number, email);
 }
 function doLogout(){
   if(confirm('Logout?')){ try{ localStorage.removeItem('ws_logged_in'); }catch(e){} document.getElementById('mainApp').style.display='none'; document.getElementById('loginScreen').style.display='flex'; }
 }
-function showMainApp(name, email){
+function showMainApp(number, email){
   var login = document.getElementById('loginScreen');
   var main = document.getElementById('mainApp');
   if(!login || !main){ alert("Page not loaded, refresh"); return; }
   login.style.display = 'none';
   main.style.display = 'block';
   var w = document.getElementById('welcomeUser');
-  if(w) w.innerText = '👋 Welcome, ' + name;
+  if(w) w.innerText = '👋 Welcome, ' + number;
   showTab('live');
   loadScores();
 }
