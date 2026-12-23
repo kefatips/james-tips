@@ -2,146 +2,1034 @@
 <html>
 <head>
 <title>World Scores</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#0f172a;color:white;margin:0}
-.header{background:linear-gradient(90deg,#16a34a,#2563eb);padding:16px;text-align:center}
-.top-bar{display:flex;justify-content:space-between;background:#1e293b;padding:8px 12px;font-size:12px}
-.top-bar button{background:#dc2626;color:white;border:none;padding:6px 12px;border-radius:20px;font-weight:bold}
-.tabs{display:flex;background:#1e293b;overflow-x:auto}
-.tabs button{flex:1;min-width:85px;padding:12px 5px;background:#1e293b;color:white;border:none;font-weight:bold;font-size:12px;white-space:nowrap}
-.tabs button.active{background:#2563eb}
-.tabs button.vip-btn{background:#f59e0b;color:black}
-.content{padding:12px;padding-bottom:120px}
-select,input{width:100%;padding:12px;border-radius:8px;margin:5px 0;box-sizing:border-box;border:1px solid #ddd}
-.btn{width:100%;padding:14px;background:#2563eb;color:white;border:none;border-radius:8px;font-weight:bold;margin:6px 0;font-size:15px}
-.btn-green{background:#16a34a}
-.match{background:white;color:black;padding:12px;border-radius:12px;margin:8px 0}
-.match-top{display:flex;justify-content:space-between;align-items:center}
-.team{width:35%;text-align:center;font-weight:bold;font-size:13px}
-.score{font-size:20px;font-weight:bold;background:#0f172a;color:white;padding:5px 10px;border-radius:8px}
-.small-btn{background:#e2e8f0;border:none;padding:6px 10px;border-radius:20px;font-size:11px;margin:3px}
-.table-row{display:flex;justify-content:space-between;background:white;color:black;padding:10px;border-radius:8px;margin:4px 0}
-.card{background:white;color:black;padding:14px;border-radius:12px;margin:10px 0}
-.pred-pick{background:#dcfce7;border:1px solid #16a34a;padding:10px;border-radius:8px;text-align:center;font-weight:bold;color:#166534}
-.warn{background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-size:12px;text-align:center;margin-top:10px}
-.ad-box{background:#facc15;color:black;text-align:center;padding:12px;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
-.wa-float{position:fixed;bottom:70px;right:15px;background:#25D366;color:white;padding:12px 16px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:999}
-.banner{background:linear-gradient(90deg,#16a34a,#2563eb);padding:20px;border-radius:12px;text-align:center;font-size:36px;margin:10px 0}
-.banner span{font-size:14px;font-weight:bold;display:block;margin-top:5px}
-.quiz-opt{background:white;color:black;padding:14px;border-radius:10px;margin:8px 0;font-weight:bold;width:100%;border:2px solid #e2e8f0;text-align:left}
-.quiz-opt.selected{border-color:#16a34a;background:#dcfce7}
-.vip-plan{background:white;color:black;padding:16px;border-radius:14px;margin:10px 0;text-align:center;border:2px solid #e2e8f0}
-.vip-plan.hot{border-color:#f59e0b;background:#fffbeb}
-.vip-price{font-size:28px;font-weight:bold}
-.vip-btn{display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0}
+.header{
+background:#16a34a;
+padding:16px;
+text-align:center}
+.top-bar{
+display:flex;
+justify-content:space-between;
+background:#1e293b;
+padding:8px 12px;
+font-size:12px}
+.top-bar button{
+background:#dc2626;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:20px}
+.tabs{
+display:flex;
+background:#1e293b;
+overflow-x:auto}
+.tabs button{
+flex:1;
+min-width:85px;
+padding:12px 5px;
+background:#1e293b;
+color:white;
+border:none;
+font-weight:bold;
+font-size:12px}
+.tabs button.active{
+background:#2563eb}
+.tabs button.vip-btn{
+background:#f59e0b;
+color:black}
+.content{
+padding:12px;
+padding-bottom:120px}
+select,input{
+width:100%;
+padding:12px;
+border-radius:8px;
+margin:5px 0;
+box-sizing:border-box}
+.btn{
+width:100%;
+padding:14px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:bold;
+margin:6px 0}
+.btn-green{
+background:#16a34a}
+.match{
+background:white;
+color:black;
+padding:12px;
+border-radius:12px;
+margin:8px 0}
+.match-top{
+display:flex;
+justify-content:space-between}
+.team{
+width:35%;
+text-align:center;
+font-weight:bold;
+font-size:13px}
+.score{
+font-size:20px;
+font-weight:bold;
+background:#0f172a;
+color:white;
+padding:5px 10px;
+border-radius:8px}
+.small-btn{
+background:#e2e8f0;
+border:none;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px}
+.card{
+background:white;
+color:black;
+padding:14px;
+border-radius:12px;
+margin:10px 0}
+.pred-pick{
+background:#dcfce7;
+padding:10px;
+border-radius:8px;
+text-align:center;
+font-weight:bold;
+color:#166534}
+.warn{
+background:#fef3c7;
+color:#92400e;
+padding:12px;
+border-radius:10px;
+font-size:12px;
+text-align:center}
+.ad-box{
+background:#facc15;
+color:black;
+text-align:center;
+padding:12px;
+font-weight:bold;
+position:fixed;
+bottom:0;
+left:0;
+right:0}
+.wa-float{
+position:fixed;
+bottom:70px;
+right:15px;
+background:#25D366;
+color:white;
+padding:12px 16px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold}
+.banner{
+background:linear-gradient(
+90deg,#16a34a,#2563eb);
+padding:20px;
+border-radius:12px;
+text-align:center;
+font-size:36px}
+.quiz-opt{
+background:white;
+color:black;
+padding:14px;
+border-radius:10px;
+margin:8px 0;
+font-weight:bold;
+width:100%;
+text-align:left}
+.vip-plan{
+background:white;
+color:black;
+padding:16px;
+border-radius:14px;
+margin:10px 0;
+text-align:center}
+.vip-plan.hot{
+border:2px solid #f59e0b;
+background:#fffbeb}
+.vip-price{
+font-size:28px;
+font-weight:bold}
+.vip-btn{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold}
 </style>
 </head>
 <body>
-<div id="loginScreen" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#0f172a;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;">
-<div style="background:white;color:black;width:100%;max-width:380px;padding:22px;border-radius:16px;text-align:center;">
-<div style="font-size:40px;">🌍⚽</div><h2>WORLD SCORES</h2>
-<p style="font-size:12px;color:#16a34a;font-weight:bold;">VERSION 14 - AUTO DAILY PREDICTIONS ✅</p>
-<input type="email" id="userEmail" placeholder="📧 Email" style="background:#f1f5f9;">
-<input type="tel" id="userNumber" placeholder="📱 Number e.g. 0712345678" style="background:#f1f5f9;">
-<input type="password" id="userPass" placeholder="🔒 Password" style="background:#f1f5f9;">
-<p id="authMsg" style="color:red;font-size:14px;font-weight:bold;min-height:20px;"></p>
-<button type="button" class="btn btn-green" onclick="doCreate()">✅ CREATE ACCOUNT</button>
-<button type="button" class="btn" onclick="doLogin()">🔓 LOGIN</button>
+<div id="loginScreen"
+style="position:fixed;top:0;
+left:0;right:0;bottom:0;
+background:#0f172a;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;">
+<div style="background:white;
+color:black;width:100%;
+max-width:380px;
+padding:22px;
+border-radius:16px;
+text-align:center;">
+<div style="font-size:40px;">
+🌍⚽</div>
+<h2>WORLD SCORES</h2>
+<p style="font-size:12px;
+color:#16a34a;
+font-weight:bold;">
+VERSION 15 - SHORT LINES ✅
+</p>
+<input type="email"
+id="userEmail"
+placeholder="📧 Email">
+<input type="tel"
+id="userNumber"
+placeholder="📱 Number">
+<input type="password"
+id="userPass"
+placeholder="🔒 Password">
+<p id="authMsg"
+style="color:red;
+font-size:14px;
+font-weight:bold;">
+</p>
+<button type="button"
+class="btn btn-green"
+onclick="doCreate()">
+✅ CREATE ACCOUNT
+</button>
+<button type="button"
+class="btn"
+onclick="doLogin()">
+🔓 LOGIN
+</button>
 </div></div>
-<div id="mainApp" style="display:none;">
-<div class="header"><h1>🌍 WORLD SCORES</h1></div>
-<div class="top-bar"><span id="welcomeUser">👋 Welcome</span><button type="button" onclick="doLogout()">Logout</button></div>
+<div id="mainApp"
+style="display:none;">
+<div class="header">
+<h1>🌍 WORLD SCORES</h1>
+</div>
+<div class="top-bar">
+<span id="welcomeUser">
+👋 Welcome</span>
+<button type="button"
+onclick="doLogout()">
+Logout</button>
+</div>
 <div class="tabs">
-<button type="button" id="b-live" class="active" onclick="showTab('live')">LIVE</button>
-<button type="button" id="b-fixtures" onclick="showTab('fixtures')">📅 FIXTURES</button>
-<button type="button" id="b-pred" onclick="showTab('pred')">PREDICTIONS</button>
-<button type="button" id="b-table" onclick="showTab('table')">TABLE</button>
-<button type="button" id="b-search" onclick="showTab('search')">🔍 SEARCH</button>
-<button type="button" id="b-quiz" onclick="showTab('quiz')">🏆 QUIZ</button>
-<button type="button" id="b-profile" onclick="showTab('profile')">👤 PROFILE</button>
-<button type="button" id="b-news" onclick="showTab('news')">NEWS</button>
-<button type="button" id="b-vip" class="vip-btn" onclick="showTab('vip')">👑 VIP</button>
+<button type="button"
+id="b-live"
+class="active"
+onclick="showTab('live')">
+LIVE</button>
+<button type="button"
+id="b-fixtures"
+onclick="showTab('fixtures')">
+📅 FIXTURES</button>
+<button type="button"
+id="b-pred"
+onclick="showTab('pred')">
+PREDICTIONS</button>
+<button type="button"
+id="b-table"
+onclick="showTab('table')">
+TABLE</button>
+<button type="button"
+id="b-search"
+onclick="showTab('search')">
+🔍 SEARCH</button>
+<button type="button"
+id="b-quiz"
+onclick="showTab('quiz')">
+🏆 QUIZ</button>
+<button type="button"
+id="b-profile"
+onclick="showTab('profile')">
+👤 PROFILE</button>
+<button type="button"
+id="b-news"
+onclick="showTab('news')">
+NEWS</button>
+<button type="button"
+id="b-vip"
+class="vip-btn"
+onclick="showTab('vip')">
+👑 VIP</button>
 </div>
-<div class="content" id="tab-live">
-<div class="banner">⚽ 🏆 🌍<span>WORLD SCORES - LIVE FOOTBALL</span></div>
-<div style="background:#dbeafe;color:#1e40af;padding:12px;border-radius:12px;text-align:center;font-weight:bold;">❤️ My Team<br><select id="favTeam" onchange="saveFav()"><option value="">Pick Team</option><option>Arsenal</option><option>Man City</option><option>Liverpool</option><option>Chelsea</option><option>Real Madrid</option><option>Gor Mahia</option></select><div id="favShow">Not picked</div></div>
-<div style="background:white;color:black;padding:12px;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;"><span>🔔 Goal Alerts</span><button type="button" id="alertBtn" class="small-btn" onclick="toggleAlert()" style="background:#dc2626;color:white;font-weight:bold;">OFF</button></div>
-<select id="league"><option value="eng.1">England</option><option value="esp.1">Spain</option><option value="ita.1">Italy</option><option value="ger.1">Germany</option><option value="fra.1">France</option><option value="uefa.champions">Champions League</option><option value="sau.1">Saudi</option><option value="usa.1">USA</option></select>
-<button type="button" class="btn" onclick="loadScores()">🔄 Refresh Live Scores</button>
-<div id="scores">Loading...</div>
-<div class="card" style="text-align:center;"><b>No live game?</b><br><span style="font-size:13px;">Check Fixtures for tomorrow</span><br><button type="button" class="small-btn" onclick="showTab('fixtures')" style="background:#2563eb;color:white;font-weight:bold;">📅 Go to Fixtures</button></div>
+<div class="content"
+id="tab-live">
+<div class="banner">
+⚽ 🏆 🌍<br>
+<span style="font-size:14px;
+font-weight:bold;">
+LIVE FOOTBALL
+</span></div>
+<div style="background:#dbeafe;
+color:#1e40af;
+padding:12px;
+border-radius:12px;
+text-align:center;
+font-weight:bold;">
+❤️ My Team<br>
+<select id="favTeam"
+onchange="saveFav()">
+<option value="">
+Pick Team</option>
+<option>Arsenal</option>
+<option>Man City</option>
+<option>Liverpool</option>
+<option>Chelsea</option>
+<option>Real Madrid</option>
+<option>Gor Mahia</option>
+</select>
+<div id="favShow">
+Not picked</div></div>
+<div style="background:white;
+color:black;
+padding:12px;
+border-radius:10px;
+margin:10px 0;
+display:flex;
+justify-content:space-between;">
+<span>🔔 Goal Alerts</span>
+<button type="button"
+id="alertBtn"
+class="small-btn"
+onclick="toggleAlert()"
+style="background:#dc2626;
+color:white;">
+OFF</button></div>
+<select id="league">
+<option value="eng.1">
+England</option>
+<option value="esp.1">
+Spain</option>
+<option value="ita.1">
+Italy</option>
+<option value="ger.1">
+Germany</option>
+<option value="fra.1">
+France</option>
+<option value="uefa.champions">
+Champions League</option>
+<option value="sau.1">
+Saudi</option>
+<option value="usa.1">
+USA</option>
+</select>
+<button type="button"
+class="btn"
+onclick="loadScores()">
+🔄 Refresh Live Scores
+</button>
+<div id="scores">
+Loading...</div>
+<div class="card"
+style="text-align:center;">
+<b>No live game?</b><br>
+Check Fixtures<br>
+<button type="button"
+class="small-btn"
+onclick="showTab('fixtures')"
+style="background:#2563eb;
+color:white;">
+📅 Go to Fixtures
+</button></div>
 </div>
-<div class="content" id="tab-fixtures" style="display:none;"><h3 style="text-align:center;">📅 Fixtures</h3><select id="fixLeague" onchange="loadFixtures()"><option value="eng.1">England</option><option value="esp.1">Spain</option><option value="ita.1">Italy</option><option value="ger.1">Germany</option></select><button type="button" class="btn" onclick="loadFixtures()">🔄 Load Fixtures</button><div id="fixturesDiv">Tap Load</div></div>
-<div class="content" id="tab-pred" style="display:none;"><h3 style="text-align:center;">🔥 Predictions</h3><div id="predDate" style="text-align:center;background:#2563eb;padding:10px;border-radius:10px;font-weight:bold;">Loading...</div><div id="predList"></div><div class="warn">Want FULL list? Join VIP 👑 <button type="button" class="small-btn" onclick="showTab('vip')" style="background:#f59e0b;font-weight:bold;">See VIP Prices</button></div></div>
-<div class="content" id="tab-table" style="display:none;"><h3 style="text-align:center;">📊 Table</h3><select id="tableLeague" onchange="loadTable()"><option value="eng.1">England</option><option value="esp.1">Spain</option><option value="ita.1">Italy</option></select><button type="button" class="btn" onclick="loadTable()">🔄 Load Table</button><div id="tableDiv"></div></div>
-<div class="content" id="tab-search" style="display:none;"><h3 style="text-align:center;">🔍 Search</h3><input type="text" id="searchInput" placeholder="Type team e.g. Arsenal" oninput="doSearch()"><button type="button" class="btn" onclick="doSearch()">🔍 Search</button><div id="searchDiv">Type a team</div></div>
-<div class="content" id="tab-quiz" style="display:none;"><h3 style="text-align:center;">🏆 Quiz</h3><div style="background:white;color:black;padding:14px;border-radius:12px;"><b>Arsenal vs Man City</b><button type="button" class="quiz-opt" id="q1" onclick="voteQuiz('q1','Arsenal Win')">🔴 Arsenal Win</button><button type="button" class="quiz-opt" id="q2" onclick="voteQuiz('q2','Draw')">🤝 Draw</button><button type="button" class="quiz-opt" id="q3" onclick="voteQuiz('q3','Man City Win')">🔵 Man City Win</button><div id="quizResult" style="display:none;background:#dcfce7;padding:12px;border-radius:8px;margin-top:10px;text-align:center;font-weight:bold;"></div><p style="text-align:center;">Votes: <span id="voteCount">128</span></p></div></div>
-<div class="content" id="tab-profile" style="display:none;"><h3 style="text-align:center;">👤 Profile</h3><div style="text-align:center;font-size:50px;">👤</div><div class="card"><p><b>Email:</b> <span id="profEmail">-</span></p><p><b>Number:</b> <span id="profNumber">-</span></p><p><b>Team:</b> <span id="profTeam">Not picked</span></p><p><b>VIP:</b> FREE</p></div><button type="button" class="btn" style="background:#f59e0b;color:black;" onclick="showTab('vip')">👑 Upgrade to VIP</button><button type="button" class="btn" style="background:#dc2626;" onclick="doLogout()">🚪 Logout</button></div>
-<div class="content" id="tab-news" style="display:none;"><h3 style="text-align:center;">📰 News</h3><div class="card"><div style="font-size:30px;text-align:center;">📰⚽</div><h4>Saka injured, to miss 2 weeks</h4><p>Arsenal winger injured in training.</p></div><div class="card"><div style="font-size:30px;text-align:center;">🇸🇦⚽</div><h4>Ronaldo scores again</h4><p>Ronaldo continues scoring run.</p></div></div>
-<div class="content" id="tab-vip" style="display:none;">
-<div style="background:#f59e0b;color:black;padding:20px;border-radius:14px;text-align:center;"><h2 style="margin:0;">👑 VIP</h2><p>More analysis • Early predictions</p></div>
-<div class="card"><p>✅ Early predictions<br>✅ Full analysis<br>✅ 5-7 games daily<br>✅ VIP WhatsApp Group</p></div>
-<div class="vip-plan"><div>📅 DAILY VIP</div><div class="vip-price">100 KES</div><p>Today's full list</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20DAILY%20VIP%20100KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="vip-plan hot"><div>🔥 MOST POPULAR</div><div>📅 WEEKLY VIP</div><div class="vip-price">300 KES</div><p>7 days full access</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20WEEKLY%20VIP%20300KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="vip-plan"><div>👑 MONTHLY VIP</div><div class="vip-price">800 KES</div><p>30 days full access</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20MONTHLY%20VIP%20800KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="card" style="text-align:center;"><h3>How to Buy:</h3><p>1. Tap a plan<br>2. Chat us on WhatsApp<br>3. We tell you how to pay<br>4. We add you to VIP Group</p></div>
-<div class="warn">⚠️ VIP is for analysis only. No prediction is 100% sure. We do NOT sell fixed matches. 18+</div>
+<div class="content"
+id="tab-fixtures"
+style="display:none;">
+<h3 style="text-align:center;">
+📅 Fixtures</h3>
+<select id="fixLeague"
+onchange="loadFixtures()">
+<option value="eng.1">
+England</option>
+<option value="esp.1">
+Spain</option>
+<option value="ita.1">
+Italy</option>
+<option value="ger.1">
+Germany</option>
+</select>
+<button type="button"
+class="btn"
+onclick="loadFixtures()">
+🔄 Load Fixtures
+</button>
+<div id="fixturesDiv">
+Tap Load</div></div>
+<div class="content"
+id="tab-pred"
+style="display:none;">
+<h3 style="text-align:center;">
+🔥 Predictions</h3>
+<div id="predDate"
+style="text-align:center;
+background:#2563eb;
+padding:10px;
+border-radius:10px;
+font-weight:bold;">
+Loading...</div>
+<div id="predList"></div>
+<div class="warn">
+Want FULL list? Join VIP 👑
+<button type="button"
+class="small-btn"
+onclick="showTab('vip')"
+style="background:#f59e0b;">
+See VIP Prices
+</button></div></div>
+<div class="content"
+id="tab-table"
+style="display:none;">
+<h3 style="text-align:center;">
+📊 Table</h3>
+<select id="tableLeague"
+onchange="loadTable()">
+<option value="eng.1">
+England</option>
+<option value="esp.1">
+Spain</option>
+<option value="ita.1">
+Italy</option>
+</select>
+<button type="button"
+class="btn"
+onclick="loadTable()">
+🔄 Load Table
+</button>
+<div id="tableDiv"></div></div>
+<div class="content"
+id="tab-search"
+style="display:none;">
+<h3 style="text-align:center;">
+🔍 Search</h3>
+<input type="text"
+id="searchInput"
+placeholder="Type team">
+<button type="button"
+class="btn"
+onclick="doSearch()">
+🔍 Search
+</button>
+<div id="searchDiv">
+Type a team</div></div>
+<div class="content"
+id="tab-quiz"
+style="display:none;">
+<h3 style="text-align:center;">
+🏆 Quiz</h3>
+<div style="background:white;
+color:black;
+padding:14px;
+border-radius:12px;">
+<b>Arsenal vs Man City</b>
+<button type="button"
+class="quiz-opt"
+id="q1"
+onclick="voteQuiz('q1','Arsenal Win')">
+🔴 Arsenal Win</button>
+<button type="button"
+class="quiz-opt"
+id="q2"
+onclick="voteQuiz('q2','Draw')">
+🤝 Draw</button>
+<button type="button"
+class="quiz-opt"
+id="q3"
+onclick="voteQuiz('q3','Man City Win')">
+🔵 Man City Win</button>
+<div id="quizResult"
+style="display:none;
+background:#dcfce7;
+padding:12px;
+border-radius:8px;
+margin-top:10px;
+text-align:center;">
 </div>
-<a class="wa-float" href="https://wa.me/message/CFCJWLOZ7IWZK1">💬 WhatsApp</a>
-<div class="ad-box">AD SPACE | World Scores</div>
+<p style="text-align:center;">
+Votes:
+<span id="voteCount">128</span>
+</p></div></div>
+<div class="content"
+id="tab-profile"
+style="display:none;">
+<h3 style="text-align:center;">
+👤 Profile</h3>
+<div style="text-align:center;
+font-size:50px;">👤</div>
+<div class="card">
+<p><b>Email:</b>
+<span id="profEmail">-</span></p>
+<p><b>Number:</b>
+<span id="profNumber">-</span></p>
+<p><b>Team:</b>
+<span id="profTeam">-</span></p>
+<p><b>VIP:</b> FREE</p>
+</div>
+<button type="button"
+class="btn"
+style="background:#f59e0b;
+color:black;"
+onclick="showTab('vip')">
+👑 Upgrade to VIP
+</button>
+<button type="button"
+class="btn"
+style="background:#dc2626;"
+onclick="doLogout()">
+🚪 Logout</button></div>
+<div class="content"
+id="tab-news"
+style="display:none;">
+<h3 style="text-align:center;">
+📰 News</h3>
+<div class="card">
+<div style="font-size:30px;
+text-align:center;">
+📰⚽</div>
+<h4>Saka injured</h4>
+<p>Arsenal winger injured.</p>
+</div></div>
+<div class="content"
+id="tab-vip"
+style="display:none;">
+<div style="background:#f59e0b;
+color:black;
+padding:20px;
+border-radius:14px;
+text-align:center;">
+<h2 style="margin:0;">
+👑 VIP</h2>
+<p>More analysis</p>
+</div>
+<div class="card">
+<p>✅ Early predictions<br>
+✅ Full analysis<br>
+✅ 5-7 games daily<br>
+✅ VIP WhatsApp Group</p>
+</div>
+<div class="vip-plan">
+<div>📅 DAILY VIP</div>
+<div class="vip-price">
+100 KES</div>
+<p>Today's full list</p>
+<a class="vip-btn"
+href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20DAILY%20VIP">
+💬 Chat on WhatsApp
+</a></div>
+<div class="vip-plan hot">
+<div>🔥 MOST POPULAR</div>
+<div>📅 WEEKLY VIP</div>
+<div class="vip-price">
+300 KES</div>
+<p>7 days access</p>
+<a class="vip-btn"
+href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20WEEKLY%20VIP">
+💬 Chat on WhatsApp
+</a></div>
+<div class="vip-plan">
+<div>👑 MONTHLY VIP</div>
+<div class="vip-price">
+800 KES</div>
+<p>30 days access</p>
+<a class="vip-btn"
+href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20MONTHLY%20VIP">
+💬 Chat on WhatsApp
+</a></div>
+<div class="card"
+style="text-align:center;">
+<h3>How to Buy:</h3>
+<p>1. Tap a plan<br>
+2. Chat on WhatsApp<br>
+3. We tell you how to pay<br>
+4. We add you to VIP</p>
+</div>
+<div class="warn">
+⚠️ VIP is for analysis only.
+No prediction is 100% sure.
+We do NOT sell fixed matches.
+18+</div>
+</div>
+<a class="wa-float"
+href="https://wa.me/message/CFCJWLOZ7IWZK1">
+💬 WhatsApp</a>
+<div class="ad-box">
+AD SPACE | World Scores
+</div>
 </div>
 <script>
-var curEmail="",curNumber="",alertOn=false,totalVotes=128;
-var allPreds=[
-[{m:"Arsenal vs Chelsea",p:"Arsenal Win + Over 1.5",c:"🔴"},{m:"Man City vs Brentford",p:"Man City Win",c:"🔵"},{m:"Real Madrid vs Getafe",p:"Real Madrid Win + Over 2.5",c:"⚪"}],
-[{m:"Liverpool vs Newcastle",p:"Liverpool Win",c:"🔴"},{m:"Barcelona vs Sevilla",p:"Barcelona Win + BTTS",c:"🔵"},{m:"Gor Mahia vs Tusker",p:"Over 1.5 Goals",c:"🟢"}],
-[{m:"Chelsea vs Tottenham",p:"BTTS - Both Score",c:"🔵"},{m:"Inter vs Juventus",p:"Under 3.5 Goals",c:"⚫"},{m:"PSG vs Marseille",p:"PSG Win",c:"🔵"}],
-[{m:"Man United vs Aston Villa",p:"Over 2.5 Goals",c:"🔴"},{m:"Bayern vs Dortmund",p:"Bayern Win + Over 2.5",c:"🔴"},{m:"Al Nassr vs Al Hilal",p:"BTTS",c:"🟡"}],
-[{m:"Arsenal vs Tottenham",p:"Arsenal Win",c:"🔴"},{m:"AC Milan vs Roma",p:"Over 1.5 Goals",c:"🔴"},{m:"Ajax vs PSV",p:"BTTS",c:"🔴"}],
-[{m:"Man City vs Liverpool",p:"Over 2.5 Goals",c:"🔵"},{m:"Atletico vs Real Madrid",p:"BTTS",c:"🔴"},{m:"Chelsea vs Arsenal",p:"Over 1.5 Goals",c:"🔵"}],
-[{m:"Tottenham vs Man United",p:"BTTS",c:"⚪"},{m:"Napoli vs Inter",p:"Over 1.5 Goals",c:"🔵"},{m:"Gor Mahia vs AFC Leopards",p:"Gor Mahia Win",c:"🟢"}]
+var curEmail = "";
+var curNumber = "";
+var alertOn = false;
+var totalVotes = 128;
+var allPreds = [
+[
+{m:"Arsenal vs Chelsea",
+p:"Arsenal Win + Over 1.5",
+c:"🔴"},
+{m:"Man City vs Brentford",
+p:"Man City Win",
+c:"🔵"},
+{m:"Real Madrid vs Getafe",
+p:"Real Madrid Win",
+c:"⚪"}
+],
+[
+{m:"Liverpool vs Newcastle",
+p:"Liverpool Win",
+c:"🔴"},
+{m:"Barcelona vs Sevilla",
+p:"Barcelona Win + BTTS",
+c:"🔵"},
+{m:"Gor Mahia vs Tusker",
+p:"Over 1.5 Goals",
+c:"🟢"}
+],
+[
+{m:"Chelsea vs Tottenham",
+p:"BTTS",
+c:"🔵"},
+{m:"Inter vs Juventus",
+p:"Under 3.5 Goals",
+c:"⚫"},
+{m:"PSG vs Marseille",
+p:"PSG Win",
+c:"🔵"}
+],
+[
+{m:"Man United vs Villa",
+p:"Over 2.5 Goals",
+c:"🔴"},
+{m:"Bayern vs Dortmund",
+p:"Bayern Win",
+c:"🔴"},
+{m:"Al Nassr vs Al Hilal",
+p:"BTTS",
+c:"🟡"}
+],
+[
+{m:"Arsenal vs Tottenham",
+p:"Arsenal Win",
+c:"🔴"},
+{m:"AC Milan vs Roma",
+p:"Over 1.5 Goals",
+c:"🔴"},
+{m:"Ajax vs PSV",
+p:"BTTS",
+c:"🔴"}
+],
+[
+{m:"Man City vs Liverpool",
+p:"Over 2.5 Goals",
+c:"🔵"},
+{m:"Atletico vs Real Madrid",
+p:"BTTS",
+c:"🔴"},
+{m:"Chelsea vs Arsenal",
+p:"Over 1.5 Goals",
+c:"🔵"}
+],
+[
+{m:"Tottenham vs Man United",
+p:"BTTS",
+c:"⚪"},
+{m:"Napoli vs Inter",
+p:"Over 1.5 Goals",
+c:"🔵"},
+{m:"Gor Mahia vs Leopards",
+p:"Gor Mahia Win",
+c:"🟢"}
+]
 ];
-function loadPreds(){var today=new Date();var day=today.getDay();var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];var list=allPreds[day];var d=document.getElementById('predDate');if(d)d.innerText="📅 Today: "+names[day]+" - "+today.toDateString();var pl=document.getElementById('predList');if(pl)pl.innerHTML=list.map(function(x){return '<div class="card"><div style="font-size:30px;text-align:center;">'+x.c+'</div><b>'+x.m+'</b><div class="pred-pick">'+x.p+'</div></div>';}).join('');}
-function doCreate(){var e=document.getElementById('userEmail').value.trim().toLowerCase();var n=document.getElementById('userNumber').value.trim();var p=document.getElementById('userPass').value;var m=document.getElementById('authMsg');if(!e||e.indexOf('@')===-1){m.innerText="⚠️ Valid Email";return;}if(!n||n.length<9){m.innerText="⚠️ Valid Number";return;}if(!p||p.length<4){m.innerText="⚠️ Password 4+";return;}m.style.color="green";m.innerText="✅ Creating...";try{var u=JSON.parse(localStorage.getItem('ws_users')||'{}');u[e]={number:n,pass:p};localStorage.setItem('ws_users',JSON.stringify(u));localStorage.setItem('ws_logged_in',e);}catch(err){}curEmail=e;curNumber=n;setTimeout(function(){showMainApp(n,e);},300);}
-function doLogin(){var e=document.getElementById('userEmail').value.trim().toLowerCase();var n=document.getElementById('userNumber').value.trim();var p=document.getElementById('userPass').value;var m=document.getElementById('authMsg');if(!e||!p){m.innerText="⚠️ Type Email and Password";return;}var u={};try{u=JSON.parse(localStorage.getItem('ws_users')||'{}');}catch(err){}if(!u[e]){m.innerText="No account. Tap GREEN CREATE first.";return;}if(u[e].pass!==p){m.innerText="Wrong password";return;}if(n&&u[e].number&&u[e].number!==n){m.innerText="Number does not match";return;}curEmail=e;curNumber=u[e].number;setTimeout(function(){showMainApp(u[e].number,e);},300);}
-function doLogout(){if(confirm('Logout?')){try{localStorage.removeItem('ws_logged_in');}catch(err){}document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';}}
-function showMainApp(n,e){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('welcomeUser').innerText='👋 Welcome, '+n;updateProfile();showTab('live');loadScores();loadPreds();}
-function updateProfile(){document.getElementById('profEmail').innerText=curEmail||'-';document.getElementById('profNumber').innerText=curNumber||'-';var f="";try{f=localStorage.getItem('favTeam')||"";}catch(err){}document.getElementById('profTeam').innerText=f||'Not picked';}
-function showTab(t){['live','fixtures','pred','table','search','quiz','profile','news','vip'].forEach(function(x){var el=document.getElementById('tab-'+x);if(el)el.style.display=x===t?'block':'none';var b=document.getElementById('b-'+x);if(b)b.className=x===t?'active':(x==='vip'?'vip-btn':'');});if(t==='table')loadTable();if(t==='fixtures')loadFixtures();if(t==='profile')updateProfile();if(t==='pred')loadPreds();}
-function saveFav(){var v=document.getElementById('favTeam').value;try{localStorage.setItem('favTeam',v);}catch(err){}document.getElementById('favShow').innerText='Your team: '+v;updateProfile();}
-function toggleAlert(){alertOn=!alertOn;var b=document.getElementById('alertBtn');b.innerText=alertOn?'ON ✅':'OFF';b.style.background=alertOn?'#16a34a':'#dc2626';}
-async function loadScores(){var c=document.getElementById('league').value;var d=document.getElementById('scores');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/scoreboard');var j=await r.json();if(!j.events||j.events.length===0){d.innerHTML="<div style='background:white;color:black;padding:14px;border-radius:12px;text-align:center;'><b>No live games now.</b><br>Last results:<br>Arsenal 2-1 Chelsea - FT<br>Man City 3-0 Brentford - FT<br>Real Madrid 2-0 Getafe - FT</div>";return;}d.innerHTML=j.events.map(function(ev){var comp=ev.competitions[0];var h=comp.competitors.find(function(x){return x.homeAway==='home';});var a=comp.competitors.find(function(x){return x.homeAway==='away';});var hs=h.score!=null?h.score:'0';var as=a.score!=null?a.score:'0';var st=comp.status.displayClock||comp.status.type.detail||'VS';return '<div class="match"><div class="match-top"><div class="team">⚽<br>'+h.team.displayName+'</div><div style="text-align:center;"><div class="score">'+hs+' - '+as+'</div><div>'+st+'</div></div><div class="team">⚽<br>'+a.team.displayName+'</div></div></div>';}).join('');}catch(err){d.innerHTML="<div style='background:white;color:black;padding:14px;border-radius:12px;text-align:center;'><b>Last results:</b><br>Arsenal 2-1 Chelsea - FT<br>Man City 3-0 Brentford - FT</div>";}}
-async function loadFixtures(){var c=document.getElementById('fixLeague').value;var d=document.getElementById('fixturesDiv');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/schedule');var j=await r.json();var evs=j.events||[];if(evs.length===0){d.innerHTML="No fixtures";return;}d.innerHTML=evs.slice(0,10).map(function(ev){var comp=ev.competitions[0];var h=comp.competitors.find(function(x){return x.homeAway==='home';});var a=comp.competitors.find(function(x){return x.homeAway==='away';});var dt=new Date(ev.date).toLocaleString();return '<div class="match"><div style="text-align:center;font-size:12px;">'+dt+'</div><div class="match-top"><div class="team">'+h.team.displayName+'</div><div class="score" style="background:#2563eb;">VS</div><div class="team">'+a.team.displayName+'</div></div></div>';}).join('');}catch(err){d.innerHTML="Demo: Arsenal vs Man City - Sun 19:00";}}
-async function loadTable(){var c=document.getElementById('tableLeague').value;var d=document.getElementById('tableDiv');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/standings');var j=await r.json();var en=j.children&&j.children[0]?j.children[0].standings.entries:null;if(!en){d.innerHTML="Table not available";return;}d.innerHTML=en.map(function(e,i){var s={};e.stats.forEach(function(x){s[x.name]=x.displayValue;});return '<div class="table-row"><b>'+(i+1)+'</b><span>'+e.team.displayName+'</span><span>Pts: <b>'+(s.points||'-')+'</b></span></div>';}).join('');}catch(err){d.innerHTML="Could not load table.";}}
-function doSearch(){var q=document.getElementById('searchInput').value.trim().toLowerCase();var d=document.getElementById('searchDiv');if(!q){d.innerHTML="Type a team";return;}var db=[{name:"Arsenal",next:"Arsenal vs Man City - Sun 19:00",last:"Arsenal 2-1 Chelsea"},{name:"Man City",next:"Man City vs Brentford",last:"Man City 3-0 Brentford"},{name:"Gor Mahia",next:"Gor Mahia vs Tusker",last:"Gor Mahia 1-0 Tusker"},{name:"Real Madrid",next:"Real Madrid vs Getafe",last:"Real Madrid 2-0 Getafe"}];var f=db.filter(function(t){return t.name.toLowerCase().indexOf(q)!==-1;});if(f.length===0){d.innerHTML="No team for "+q;return;}d.innerHTML=f.map(function(t){return '<div style="background:white;color:black;padding:14pxom/photo-1508098682722-e99c43a406b2?w=800&q=80" style="width:100%;height:140px;object-fit:cover;"><div style="padding:12px;"><h4>Saka injured</h4><p>Arsenal winger injured.</p></div></div></div>
-<div class="content" id="tab-vip" style="display:none;">
-<div style="background:#f59e0b;color:black;padding:20px;border-radius:14px;text-align:center;"><h2 style="margin:0;">👑 WORLD SCORES VIP</h2><p>More analysis • Early predictions • Direct chat</p></div>
-<div class="card"><p>✅ Early predictions - night before<br>✅ Full analysis<br>✅ 5-7 games daily<br>✅ VIP WhatsApp Group</p></div>
-<div class="vip-plan"><div>📅 DAILY VIP</div><div class="vip-price">100 KES</div><p>Today's full list</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20DAILY%20VIP%20100KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="vip-plan hot"><div>🔥 MOST POPULAR</div><div>📅 WEEKLY VIP</div><div class="vip-price">300 KES</div><p>7 days full access</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20WEEKLY%20VIP%20300KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="vip-plan"><div>👑 MONTHLY VIP</div><div class="vip-price">800 KES</div><p>30 days full access</p><a class="vip-btn" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20I%20want%20MONTHLY%20VIP%20800KES">💬 Chat on WhatsApp to Buy</a></div>
-<div class="card" style="text-align:center;"><h3>How to Buy:</h3><p>1. Tap a plan above<br>2. Chat us on WhatsApp<br>3. We tell you how to pay<br>4. We add you to VIP Group</p></div>
-<div class="warn">⚠️ VIP is for analysis only. No prediction is 100% sure. We do NOT sell fixed matches. 18+</div>
-</div>
-<a class="wa-float" href="https://wa.me/message/CFCJWLOZ7IWZK1">💬 WhatsApp</a>
-<div class="ad-box">AD SPACE | World Scores</div>
-</div>
-<script>
-var curEmail="",curNumber="",alertOn=false,totalVotes=128;
-function doCreate(){var e=document.getElementById('userEmail').value.trim().toLowerCase();var n=document.getElementById('userNumber').value.trim();var p=document.getElementById('userPass').value;var m=document.getElementById('authMsg');if(!e||e.indexOf('@')===-1){m.innerText="⚠️ Valid Email";return;}if(!n||n.length<9){m.innerText="⚠️ Valid Number";return;}if(!p||p.length<4){m.innerText="⚠️ Password 4+";return;}m.style.color="green";m.innerText="✅ Creating...";try{var u=JSON.parse(localStorage.getItem('ws_users')||'{}');u[e]={number:n,pass:p};localStorage.setItem('ws_users',JSON.stringify(u));localStorage.setItem('ws_logged_in',e);}catch(err){}curEmail=e;curNumber=n;setTimeout(function(){showMainApp(n,e);},300);}
-function doLogin(){var e=document.getElementById('userEmail').value.trim().toLowerCase();var n=document.getElementById('userNumber').value.trim();var p=document.getElementById('userPass').value;var m=document.getElementById('authMsg');if(!e||!p){m.innerText="⚠️ Type Email and Password";return;}var u={};try{u=JSON.parse(localStorage.getItem('ws_users')||'{}');}catch(err){}if(!u[e]){m.innerText="No account. Tap GREEN CREATE first.";return;}if(u[e].pass!==p){m.innerText="Wrong password";return;}if(n&&u[e].number&&u[e].number!==n){m.innerText="Number does not match";return;}curEmail=e;curNumber=u[e].number;setTimeout(function(){showMainApp(u[e].number,e);},300);}
-function doLogout(){if(confirm('Logout?')){try{localStorage.removeItem('ws_logged_in');}catch(err){}document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';}}
-function showMainApp(n,e){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('welcomeUser').innerText='👋 Welcome, '+n;updateProfile();showTab('live');loadScores();}
-function updateProfile(){document.getElementById('profEmail').innerText=curEmail||'-';document.getElementById('profNumber').innerText=curNumber||'-';var f="";try{f=localStorage.getItem('favTeam')||"";}catch(err){}document.getElementById('profTeam').innerText=f||'Not picked';}
-function showTab(t){['live','fixtures','pred','table','search','quiz','profile','news','vip'].forEach(function(x){var el=document.getElementById('tab-'+x);if(el)el.style.display=x===t?'block':'none';var b=document.getElementById('b-'+x);if(b)b.className=x===t?'active':(x==='vip'?'vip-btn':'');});if(t==='table')loadTable();if(t==='fixtures')loadFixtures();if(t==='profile')updateProfile();}
-function saveFav(){var v=document.getElementById('favTeam').value;try{localStorage.setItem('favTeam',v);}catch(err){}document.getElementById('favShow').innerText='Your team: '+v;updateProfile();}
-function toggleAlert(){alertOn=!alertOn;var b=document.getElementById('alertBtn');b.innerText=alertOn?'ON ✅':'OFF';b.style.background=alertOn?'#16a34a':'#dc2626';}
-async function loadScores(){var c=document.getElementById('league').value;var d=document.getElementById('scores');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/scoreboard');var j=await r.json();if(!j.events||j.events.length===0){d.innerHTML="<div style='background:white;color:black;padding:14px;border-radius:12px;text-align:center;'><b>No live games now.</b><br>Last results:<br>Arsenal 2-1 Chelsea - FT<br>Man City 3-0 Brentford - FT<br>Real Madrid 2-0 Getafe - FT</div>";return;}d.innerHTML=j.events.map(function(ev){var comp=ev.competitions[0];var h=comp.competitors.find(function(x){return x.homeAway==='home';});var a=comp.competitors.find(function(x){return x.homeAway==='away';});var hs=h.score!=null?h.score:'0';var as=a.score!=null?a.score:'0';var st=comp.status.displayClock||comp.status.type.detail||'VS';return '<div class="match"><div class="match-top"><div class="team"><img src="'+(h.team.logo||'')+'" onerror="this.style.display=\'none\'">'+h.team.displayName+'</div><div style="text-align:center;"><div class="score">'+hs+' - '+as+'</div><div>'+st+'</div></div><div class="team"><img src="'+(a.team.logo||'')+'" onerror="this.style.display=\'none\'">'+a.team.displayName+'</div></div></div>';}).join('');}catch(err){d.innerHTML="<div style='background:white;color:black;padding:14px;border-radius:12px;text-align:center;'><b>Last results:</b><br>Arsenal 2-1 Chelsea - FT<br>Man City 3-0 Brentford - FT</div>";}}
-async function loadFixtures(){var c=document.getElementById('fixLeague').value;var d=document.getElementById('fixturesDiv');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/schedule');var j=await r.json();var evs=j.events||[];if(evs.length===0){d.innerHTML="No fixtures";return;}d.innerHTML=evs.slice(0,10).map(function(ev){var comp=ev.competitions[0];var h=comp.competitors.find(function(x){return x.homeAway==='home';});var a=comp.competitors.find(function(x){return x.homeAway==='away';});var dt=new Date(ev.date).toLocaleString();return '<div class="match"><div style="text-align:center;font-size:12px;">'+dt+'</div><div class="match-top"><div class="team">'+h.team.displayName+'</div><div class="score" style="background:#2563eb;">VS</div><div class="team">'+a.team.displayName+'</div></div></div>';}).join('');}catch(err){d.innerHTML="Demo: Arsenal vs Man City - Sun 19:00";}}
-async function loadTable(){var c=document.getElementById('tableLeague').value;var d=document.getElementById('tableDiv');d.innerHTML="Loading...";try{var r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+c+'/standings');var j=await r.json();var en=j.children&&j.children[0]?j.children[0].standings.entries:null;if(!en){d.innerHTML="Table not available";return;}d.innerHTML=en.map(function(e,i){var s={};e.stats.forEach(function(x){s[x.name]=x.displayValue;});return '<div class="table-row"><b>'+(i+1)+'</b><span>'+e.team.displayName+'</span><span>Pts: <b>'+(s.points||'-')+'</b></span></div>';}).join('');}catch(err){d.innerHTML="Could not load table.";}}
-function doSearch(){var q=document.getElementById('searchInput').value.trim().toLowerCase();var d=document.getElementById('searchDiv');if(!q){d.innerHTML="Type a team";return;}var db=[{name:"Arsenal",next:"Arsenal vs Man City - Sun 19:00",last:"Arsenal 2-1 Chelsea"},{name:"Man City",next:"Man City vs Brentford",last:"Man City 3-0 Brentford"},{name:"Gor Mahia",next:"Gor Mahia vs Tusker",last:"Gor Mahia 1-0 Tusker"},{name:"Real Madrid",next:"Real Madrid vs Getafe",last:"Real Madrid 2-0 Getafe"}];var f=db.filter(function(t){return t.name.toLowerCase().indexOf(q)!==-1;});if(f.length===0){d.innerHTML="No team for "+q;return;}d.innerHTML=f.map(function(t){return '<div style="background:white;color:black;padding:14px;border-radius:12px;"><h3>'+t.name+'</h3><p><b>Next:</b> '+t.next+'</p><p><b>Last:</b> '+t.last+'</p></div>';}).join('');}
-function voteQuiz(id,ch){['q1','q2','q3'].forEach(function(q){document.getElementById(q).classList.remove('selected');});document.getElementById(id).classList.add('selected');totalVotes++;document.getElementById('voteCount').innerText=totalVotes;var r=document.getElementById('quizResult');r.style.display='block';r.innerText="✅ You voted: "+ch;}
+function loadPreds(){
+var today = new Date();
+var day = today.getDay();
+var names = ["Sunday",
+"Monday","Tuesday",
+"Wednesday","Thursday",
+"Friday","Saturday"];
+var list = allPreds[day];
+var d = document
+.getElementById('predDate');
+d.innerText = "📅 Today: "
++ names[day]
++ " - " + today.toDateString();
+var pl = document
+.getElementById('predList');
+pl.innerHTML = list.map(function(x){
+return '<div class="card">'
++ '<div style="font-size:30px;'
++ 'text-align:center;">'
++ x.c + '</div><b>'
++ x.m + '</b><div class="pred-pick">'
++ x.p + '</div></div>';
+}).join('');
+}
+function doCreate(){
+var e = document
+.getElementById('userEmail').value;
+e = e.trim().toLowerCase();
+var n = document
+.getElementById('userNumber').value;
+n = n.trim();
+var p = document
+.getElementById('userPass').value;
+var m = document
+.getElementById('authMsg');
+if(!e || e.indexOf('@')===-1){
+m.innerText = "⚠️ Valid Email";
+return;}
+if(!n || n.length < 9){
+m.innerText = "⚠️ Valid Number";
+return;}
+if(!p || p.length < 4){
+m.innerText = "⚠️ Password 4+";
+return;}
+m.style.color = "green";
+m.innerText = "✅ Creating...";
+try{
+var u = JSON.parse(
+localStorage.getItem('ws_users')
+|| '{}');
+u[e] = {number:n, pass:p};
+localStorage.setItem('ws_users',
+JSON.stringify(u));
+localStorage.setItem(
+'ws_logged_in', e);
+}catch(err){}
+curEmail = e;
+curNumber = n;
+setTimeout(function(){
+showMainApp(n, e);
+},300);
+}
+function doLogin(){
+var e = document
+.getElementById('userEmail').value;
+e = e.trim().toLowerCase();
+var n = document
+.getElementById('userNumber').value;
+n = n.trim();
+var p = document
+.getElementById('userPass').value;
+var m = document
+.getElementById('authMsg');
+if(!e || !p){
+m.innerText = "⚠️ Email + Password";
+return;}
+var u = {};
+try{
+u = JSON.parse(
+localStorage.getItem('ws_users')
+|| '{}');
+}catch(err){}
+if(!u[e]){
+m.innerText = "No account. Tap CREATE";
+return;}
+if(u[e].pass !== p){
+m.innerText = "Wrong password";
+return;}
+curEmail = e;
+curNumber = u[e].number;
+setTimeout(function(){
+showMainApp(u[e].number, e);
+},300);
+}
+function doLogout(){
+if(confirm('Logout?')){
+try{
+localStorage.removeItem(
+'ws_logged_in');
+}catch(err){}
+document.getElementById('mainApp')
+.style.display = 'none';
+document.getElementById('loginScreen')
+.style.display = 'flex';
+}}
+function showMainApp(n, e){
+document.getElementById('loginScreen')
+.style.display = 'none';
+document.getElementById('mainApp')
+.style.display = 'block';
+document.getElementById('welcomeUser')
+.innerText = '👋 Welcome, ' + n;
+updateProfile();
+showTab('live');
+loadScores();
+loadPreds();
+}
+function updateProfile(){
+document.getElementById('profEmail')
+.innerText = curEmail || '-';
+document.getElementById('profNumber')
+.innerText = curNumber || '-';
+var f = "";
+try{
+f = localStorage.getItem('favTeam')
+|| "";
+}catch(err){}
+document.getElementById('profTeam')
+.innerText = f || 'Not picked';
+}
+function showTab(t){
+var tabs = ['live','fixtures',
+'pred','table','search',
+'quiz','profile','news','vip'];
+tabs.forEach(function(x){
+var el = document
+.getElementById('tab-' + x);
+if(el) el.style.display =
+x === t ? 'block' : 'none';
+var b = document
+.getElementById('b-' + x);
+if(b) b.className =
+x === t ? 'active' :
+(x === 'vip' ? 'vip-btn' : '');
+});
+if(t === 'table') loadTable();
+if(t === 'fixtures') loadFixtures();
+if(t === 'profile') updateProfile();
+if(t === 'pred') loadPreds();
+}
+function saveFav(){
+var v = document
+.getElementById('favTeam').value;
+try{
+localStorage.setItem('favTeam', v);
+}catch(err){}
+document.getElementById('favShow')
+.innerText = 'Your team: ' + v;
+updateProfile();
+}
+function toggleAlert(){
+alertOn = !alertOn;
+var b = document
+.getElementById('alertBtn');
+b.innerText = alertOn ?
+'ON ✅' : 'OFF';
+b.style.background = alertOn ?
+'#16a34a' : '#dc2626';
+}
+async function loadScores(){
+var c = document
+.getElementById('league').value;
+var d = document
+.getElementById('scores');
+d.innerHTML = "Loading...";
+try{
+var url = 'https://site.api.espn.com'
++ '/apis/site/v2/sports/soccer/'
++ c + '/scoreboard';
+var r = await fetch(url);
+var j = await r.json();
+if(!j.events || j.events.length===0){
+d.innerHTML = "<div style='background:white;"
++ "color:black;padding:14px;"
++ "border-radius:12px;"
++ "text-align:center;'>"
++ "<b>No live games now.</b><br>"
++ "Last results:<br>"
++ "Arsenal 2-1 Chelsea - FT<br>"
++ "Man City 3-0 Brentford - FT<br>"
++ "Real Madrid 2-0 Getafe - FT</div>";
+return;}
+d.innerHTML = j.events.map(function(ev){
+var comp = ev.competitions[0];
+var h = comp.competitors.find(
+function(x){
+return x.homeAway === 'home';
+});
+var a = comp.competitors.find(
+function(x){
+return x.homeAway === 'away';
+});
+var hs = h.score != null ?
+h.score : '0';
+var as = a.score != null ?
+a.score : '0';
+var st = comp.status.displayClock
+|| comp.status.type.detail
+|| 'VS';
+return '<div class="match">'
++ '<div class="match-top">'
++ '<div class="team">⚽<br>'
++ h.team.displayName + '</div>'
++ '<div style="text-align:center;">'
++ '<div class="score">'
++ hs + ' - ' + as
++ '</div><div>' + st + '</div></div>'
++ '<div class="team">⚽<br>'
++ a.team.displayName + '</div>'
++ '</div></div>';
+}).join('');
+}catch(err){
+d.innerHTML = "<div style='background:white;"
++ "color:black;padding:14px;"
++ "border-radius:12px;"
++ "text-align:center;'>"
++ "<b>Last results:</b><br>"
++ "Arsenal 2-1 Chelsea - FT<br>"
++ "Man City 3-0 Brentford - FT</div>";
+}}
+async function loadFixtures(){
+var c = document
+.getElementById('fixLeague').value;
+var d = document
+.getElementById('fixturesDiv');
+d.innerHTML = "Loading...";
+try{
+var url = 'https://site.api.espn.com'
++ '/apis/site/v2/sports/soccer/'
++ c + '/schedule';
+var r = await fetch(url);
+var j = await r.json();
+var evs = j.events || [];
+if(evs.length === 0){
+d.innerHTML = "No fixtures";
+return;}
+d.innerHTML = evs.slice(0,10)
+.map(function(ev){
+var comp = ev.competitions[0];
+var h = comp.competitors.find(
+function(x){
+return x.homeAway === 'home';
+});
+var a = comp.competitors.find(
+function(x){
+return x.homeAway === 'away';
+});
+var dt = new Date(ev.date)
+.toLocaleString();
+return '<div class="match">'
++ '<div style="text-align:center;'
++ 'font-size:12px;">' + dt + '</div>'
++ '<div class="match-top">'
++ '<div class="team">'
++ h.team.displayName + '</div>'
++ '<div class="score"'
++ ' style="background:#2563eb;">'
++ 'VS</div>'
++ '<div class="team">'
++ a.team.displayName + '</div>'
++ '</div></div>';
+}).join('');
+}catch(err){
+d.innerHTML = "Demo: Arsenal vs Man City";
+}}
+async function loadTable(){
+var c = document
+.getElementById('tableLeague').value;
+var d = document
+.getElementById('tableDiv');
+d.innerHTML = "Loading...";
+try{
+var url = 'https://site.api.espn.com'
++ '/apis/site/v2/sports/soccer/'
++ c + '/standings';
+var r = await fetch(url);
+var j = await r.json();
+var en = j.children
+&& j.children[0] ?
+j.children[0].standings.entries
+: null;
+if(!en){
+d.innerHTML = "Table not available";
+return;}
+d.innerHTML = en.map(function(e,i){
+var s = {};
+e.stats.forEach(function(x){
+s[x.name] = x.displayValue;
+});
+return '<div style="display:flex;'
++ 'justify-content:space-between;'
++ 'background:white;color:black;'
++ 'padding:10px;border-radius:8px;'
++ 'margin:4px 0;">'
++ '<b>' + (i+1) + '</b>'
++ '<span>' + e.team.displayName
++ '</span><span>Pts: <b>'
++ (s.points || '-') + '</b></span></div>';
+}).join('');
+}catch(err){
+d.innerHTML = "Could not load table.";
+}}
+function doSearch(){
+var q = document
+.getElementById('searchInput').value;
+q = q.trim().toLowerCase();
+var d = document
+.getElementById('searchDiv');
+if(!q){
+d.innerHTML = "Type a team";
+return;}
+var db = [
+{name:"Arsenal",
+next:"Arsenal vs Man City",
+last:"Arsenal 2-1 Chelsea"},
+{name:"Man City",
+next:"Man City vs Brentford",
+last:"Man City 3-0 Brentford"},
+{name:"Gor Mahia",
+next:"Gor Mahia vs Tusker",
+last:"Gor Mahia 1-0 Tusker"},
+{name:"Real Madrid",
+next:"Real Madrid vs Ge
+tafe",
+last:"Real Madrid 2-0 Getafe"}
+];
+var f = db.filter(function(t){
+return t.name.toLowerCase()
+.indexOf(q) !== -1;
+});
+if(f.length === 0){
+d.innerHTML =
+"No team for " + q;
+return;
+}
+d.innerHTML = f.map(function(t){
+return '<div style="background:white;'
++ 'color:black;padding:14px;'
++ 'border-radius:12px;"><h3>'
++ t.name + '</h3>'
++ '<p><b>Next:</b> '
++ t.next + '</p>'
++ '<p><b>Last:</b> '
++ t.last + '</p></div>';
+}).join('');
+}
+function voteQuiz(id, ch){
+['q1','q2','q3']
+.forEach(function(q){
+document.getElementById(q)
+.classList.remove('selected');
+});
+document.getElementById(id)
+.classList.add('selected');
+totalVotes++;
+document.getElementById('voteCount')
+.innerText = totalVotes;
+var r = document
+.getElementById('quizResult');
+r.style.display = 'block';
+r.innerText =
+"✅ You voted: " + ch;
+}
 </script>
 </body>
 </html>
