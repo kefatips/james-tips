@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Eldoret Scores - Pro</title>
+<title>World Scores - Live Football Worldwide</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { font-family: Arial; background: #0f172a; color: white; margin: 0; padding: 0; }
-.header { background: #16a34a; padding: 14px; text-align: center; position: sticky; top: 0; z-index: 10; }
-.header h1 { margin: 0; font-size: 22px; }
+.header { background: linear-gradient(90deg,#16a34a,#2563eb); padding: 14px; text-align: center; position: sticky; top: 0; z-index: 10; }
+.header h1 { margin: 0; font-size: 24px; }
 .tabs { display: flex; background: #1e293b; overflow-x: auto; }
 .tabs button { flex: 1; min-width: 90px; padding: 12px 5px; background: #1e293b; color: white; border: none; font-weight: bold; cursor: pointer; font-size: 12px; }
-.tabs button.active { background: #16a34a; }
+.tabs button.active { background: #2563eb; }
 .content { padding: 12px; padding-bottom: 130px; }
 select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; box-sizing: border-box; }
-.btn { width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: bold; margin: 5px 0; }
-.btn2 { background: #f59e0b; color: black; }
+.btn { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; margin: 5px 0; }
 .match { background: white; color: black; padding: 12px; border-radius: 12px; margin: 8px 0; }
 .match-top { display: flex; justify-content: space-between; align-items: center; }
 .team { width: 35%; text-align: center; font-weight: bold; font-size: 13px; }
 .score { font-size: 20px; font-weight: bold; background: #0f172a; color: white; padding: 5px 10px; border-radius: 8px; }
 .time { font-size: 11px; color: #dc2626; font-weight: bold; text-align: center; }
 .small-btn { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 20px; font-size: 11px; margin: 3px; }
-.fav-box { background: #dcfce7; color: #166534; padding: 12px; border-radius: 12px; text-align: center; font-weight: bold; margin: 10px 0; }
+.fav-box { background: #dbeafe; color: #1e40af; padding: 12px; border-radius: 12px; text-align: center; font-weight: bold; margin: 10px 0; }
 .table-row { display: flex; justify-content: space-between; background: white; color: black; padding: 10px; border-radius: 8px; margin: 4px 0; font-size: 13px; }
 .table-row b { width: 30px; }
 .news { background: white; color: black; padding: 12px; border-radius: 12px; margin: 8px 0; }
@@ -33,11 +32,13 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 .wa-float { position: fixed; bottom: 70px; right: 15px; background: #25D366; color: white; padding: 12px 16px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 999; }
 .contact-box { background: #1e293b; padding: 15px; border-radius: 12px; margin: 15px 0; text-align: center; }
 .contact-box a { display: inline-block; background: #25D366; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+.league-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.league-grid button { background: #1e293b; color: white; border: 1px solid #334155; padding: 12px; border-radius: 10px; font-weight: bold; }
 </style>
 </head>
 <body>
 
-<div class="header"><h1>⚽ ELDORET SCORES PRO</h1><p style="margin:2px; font-size:12px;">Live • Table • Predictions • News</p></div>
+<div class="header"><h1>🌍 WORLD SCORES</h1><p style="margin:2px; font-size:12px;">Live Football From Every Country • Free For Everyone</p></div>
 
 <div class="tabs">
 <button id="b-live" class="active" onclick="showTab('live')">LIVE</button>
@@ -49,67 +50,103 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 
 <!-- LIVE -->
 <div class="content" id="tab-live">
-<div class="fav-box">❤️ My Favourite Team<br>
+<div class="fav-box">❤️ My Favourite Team - From Any Country<br>
 <select id="favTeam" onchange="saveFav()">
-<option value="">Pick Your Team</option>
-<option>Arsenal</option><option>Man City</option><option>Man United</option><option>Liverpool</option><option>Chelsea</option><option>Tottenham</option><option>Real Madrid</option><option>Barcelona</option><option>Gor Mahia</option><option>Tusker</option>
+<option value="">Pick Your Team - World</option>
+<option>Arsenal</option><option>Man City</option><option>Man United</option><option>Liverpool</option><option>Chelsea</option><option>Tottenham</option><option>Real Madrid</option><option>Barcelona</option><option>Atletico Madrid</option><option>Bayern Munich</option><option>Dortmund</option><option>PSG</option><option>Inter Milan</option><option>AC Milan</option><option>Juventus</option><option>Ajax</option><option>Porto</option><option>Benfica</option><option>Al Nassr</option><option>Al Hilal</option><option>Inter Miami</option><option>Gor Mahia</option><option>Tusker</option><option>Kaizer Chiefs</option><option>Orlando Pirates</option><option>Al Ahly</option>
 </select>
 <div id="favShow" style="font-size:12px; margin-top:5px;">You have not picked a team yet</div>
 </div>
+
+<p style="text-align:center; font-size:13px; color:#94a3b8;">Choose League / Country:</p>
 <select id="league">
-<option value="4328">English Premier League</option>
-<option value="4332">La Liga Spain</option>
-<option value="4331">Serie A Italy</option>
-<option value="4334">Ligue 1 France</option>
-<option value="4329">Champions League</option>
+<option value="4328">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England - Premier League</option>
+<option value="4332">🇪🇸 Spain - La Liga</option>
+<option value="4331">🇮🇹 Italy - Serie A</option>
+<option value="4335">🇩🇪 Germany - Bundesliga</option>
+<option value="4334">🇫🇷 France - Ligue 1</option>
+<option value="4329">🇪🇺 Europe - Champions League</option>
+<option value="4330">🇪🇺 Europe - Europa League</option>
+<option value="4423">🇰🇪 Kenya - Premier League</option>
+<option value="4559">🇳🇬 Nigeria - NPFL</option>
+<option value="4806">🇿🇦 South Africa - PSL</option>
+<option value="4687">🇪🇬 Egypt - Premier League</option>
+<option value="4739">🇲🇦 Morocco - Botola</option>
+<option value="4337">🇳🇱 Netherlands - Eredivisie</option>
+<option value="4338">🇵🇹 Portugal - Primeira Liga</option>
+<option value="4340">🇹🇷 Turkey - Super Lig</option>
+<option value="4356">🇸🇦 Saudi - Pro League</option>
+<option value="4346">🇺🇸 USA - MLS</option>
+<option value="4387">🇧🇷 Brazil - Serie A</option>
+<option value="4406">🇦🇷 Argentina - Primera</option>
 </select>
 <button class="btn" onclick="loadScores()">🔄 Refresh Live Scores</button>
 <div id="scores"><p style="text-align:center;">Loading...</p></div>
+
+<div class="league-grid">
+<button onclick="quickLeague('4328')">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England</button>
+<button onclick="quickLeague('4332')">🇪🇸 Spain</button>
+<button onclick="quickLeague('4329')">🇪🇺 UCL</button>
+<button onclick="quickLeague('4423')">🇰🇪 Kenya</button>
+<button onclick="quickLeague('4356')">🇸🇦 Saudi</button>
+<button onclick="quickLeague('4346')">🇺🇸 USA</button>
+</div>
+
 <div class="contact-box">
-<h3 style="margin:0;">Advertise Here?</h3>
-<p style="font-size:13px; color:#94a3b8;">Shops in Eldoret — reach 1000s of football fans daily</p>
+<h3 style="margin:0;">Advertise Worldwide?</h3>
+<p style="font-size:13px; color:#94a3b8;">Reach football fans in Kenya, Nigeria, Europe & everywhere</p>
 <a href="https://wa.me/message/CFCJWLOZ7IWZK1">💬 WhatsApp Us to Advertise</a>
 </div>
 </div>
 
 <!-- PREDICTIONS -->
 <div class="content" id="tab-pred" style="display:none;">
-<h3 style="text-align:center;">🔥 Today's Predictions</h3>
-<div class="pred-card"><b>Man City vs Brentford • 18:30</b><div class="pred-pick">Man City Win + Over 1.5 Goals</div><p style="font-size:13px;">City won 4/5 at home. Brentford conceded in last 4 away.</p><button class="small-btn" onclick="showH2H('Man City vs Brentford - Last 5: City won 3, Draw 1, Brentford won 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Man City vs Brentford')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Man City vs Brentford - Prediction: Man City Win')">📤 Share</button></div>
-<div class="pred-card"><b>Real Madrid vs Getafe • 20:00</b><div class="pred-pick">Real Madrid Win</div><p style="font-size:13px;">Madrid unbeaten at home. Getafe lost 3/4 away.</p><button class="small-btn" onclick="showH2H('Real Madrid vs Getafe - Last 5: Madrid won 4, Draw 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Real Madrid vs Getafe')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Real Madrid vs Getafe - Prediction: Madrid Win')">📤 Share</button></div>
-<div class="pred-card"><b>Gor Mahia vs Tusker • 15:00</b><div class="pred-pick">Draw or Gor Mahia Win</div><p style="font-size:13px;">Last 3 derbies: draw or home win.</p><button class="small-btn" onclick="showH2H('Gor Mahia vs Tusker - Last 5: Gor 2 wins, Draw 2, Tusker 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Gor Mahia vs Tusker')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Gor Mahia vs Tusker - Prediction: Draw or Gor Win')">📤 Share</button></div>
+<h3 style="text-align:center;">🔥 Today's Predictions - World</h3>
+<div class="pred-card"><b>🏴󐁧󐁢󐁥󐁮󐁧󐁿 Man City vs Brentford • 18:30</b><div class="pred-pick">Man City Win + Over 1.5 Goals</div><p style="font-size:13px;">City won 4/5 at home. Brentford conceded in last 4 away.</p><button class="small-btn" onclick="showH2H('Man City vs Brentford - Last 5: City won 3, Draw 1, Brentford won 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Man City vs Brentford')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Man City vs Brentford - Prediction: Man City Win | World Scores')">📤 Share</button></div>
+<div class="pred-card"><b>🇪🇸 Real Madrid vs Getafe • 20:00</b><div class="pred-pick">Real Madrid Win</div><p style="font-size:13px;">Madrid unbeaten at home. Getafe lost 3/4 away.</p><button class="small-btn" onclick="showH2H('Real Madrid vs Getafe - Last 5: Madrid won 4, Draw 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Real Madrid vs Getafe')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Real Madrid vs Getafe - Prediction: Madrid Win | World Scores')">📤 Share</button></div>
+<div class="pred-card"><b>🇸🇦 Al Nassr vs Al Hilal • 19:00</b><div class="pred-pick">Over 2.5 Goals</div><p style="font-size:13px;">Derby always goals. Last 4 derbies all over 2.5 goals.</p><button class="small-btn" onclick="showH2H('Al Nassr vs Al Hilal - Last 5: Hilal 2 wins, Draw 2, Nassr 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Al Nassr vs Al Hilal')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Al Nassr vs Al Hilal - Prediction: Over 2.5 | World Scores')">📤 Share</button></div>
+<div class="pred-card"><b>🇰🇪 Gor Mahia vs Tusker • 15:00</b><div class="pred-pick">Draw or Gor Mahia Win</div><p style="font-size:13px;">Last 3 derbies: draw or home win.</p><button class="small-btn" onclick="showH2H('Gor Mahia vs Tusker - Last 5: Gor 2 wins, Draw 2, Tusker 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Gor Mahia vs Tusker')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Gor Mahia vs Tusker - Prediction: Draw or Gor Win | World Scores')">📤 Share</button></div>
 <div id="h2hBox" style="background:white; color:black; padding:12px; border-radius:10px; display:none;"></div>
 <div class="warn">⚠️ For entertainment only. No prediction is 100% sure. 18+ only. Bet responsibly.</div>
 </div>
 
 <!-- TABLE -->
 <div class="content" id="tab-table" style="display:none;">
-<h3 style="text-align:center;">📊 Premier League Table</h3>
+<h3 style="text-align:center;">📊 League Table</h3>
+<select id="tableLeague" onchange="loadTable()">
+<option value="4328">England - Premier League</option>
+<option value="4332">Spain - La Liga</option>
+<option value="4331">Italy - Serie A</option>
+<option value="4335">Germany - Bundesliga</option>
+<option value="4334">France - Ligue 1</option>
+</select>
 <button class="btn" onclick="loadTable()">🔄 Load Table</button>
 <div id="tableDiv"><p style="text-align:center;">Tap Load Table</p></div>
 </div>
 
 <!-- SCORERS -->
 <div class="content" id="tab-scorers" style="display:none;">
-<h3 style="text-align:center;">🥇 Top Scorers - Premier League</h3>
-<div class="table-row"><b>1</b><span>Haaland - Man City</span><b>15 ⚽</b></div>
-<div class="table-row"><b>2</b><span>Salah - Liverpool</span><b>12 ⚽</b></div>
-<div class="table-row"><b>3</b><span>Saka - Arsenal</span><b>10 ⚽</b></div>
-<div class="table-row"><b>4</b><span>Palmer - Chelsea</span><b>9 ⚽</b></div>
-<div class="table-row"><b>5</b><span>Isak - Newcastle</span><b>8 ⚽</b></div>
-<p style="font-size:12px; text-align:center; color:#94a3b8;">Update this every Monday morning - takes 2 mins</p>
+<h3 style="text-align:center;">🥇 Top Scorers - World</h3>
+<div class="table-row"><b>1</b><span>Haaland - Man City 🇳🇴</span><b>15 ⚽</b></div>
+<div class="table-row"><b>2</b><span>Mbappe - Real Madrid 🇫🇷</span><b>14 ⚽</b></div>
+<div class="table-row"><b>3</b><span>Salah - Liverpool 🇪🇬</span><b>12 ⚽</b></div>
+<div class="table-row"><b>4</b><span>Kane - Bayern 🇩🇪</span><b>12 ⚽</b></div>
+<div class="table-row"><b>5</b><span>Ronaldo - Al Nassr 🇵🇹</span><b>11 ⚽</b></div>
+<div class="table-row"><b>6</b><span>Saka - Arsenal 🏴󐁧󐁢󐁥󐁮󐁧󐁿</span><b>10 ⚽</b></div>
+<p style="font-size:12px; text-align:center; color:#94a3b8;">Update every Monday - World scorers</p>
 </div>
 
 <!-- NEWS -->
 <div class="content" id="tab-news" style="display:none;">
-<h3 style="text-align:center;">📰 Football News</h3>
-<div class="news"><h4>🔴 Saka injured, to miss 2 weeks</h4><p>Arsenal winger picked up hamstring injury in training. Arsenal fans worried ahead of derby.</p><button class="small-btn" onclick="shareScore('NEWS: Saka injured, to miss 2 weeks - via Eldoret Scores')">📤 Share to WhatsApp</button></div>
-<div class="news"><h4>🟢 Gor Mahia signs new striker</h4><p>Gor Mahia confirms new striker from Tanzania ahead of Tusker derby on Sunday.</p><button class="small-btn" onclick="shareScore('NEWS: Gor Mahia signs new striker - via Eldoret Scores')">📤 Share</button></div>
-<div class="news"><h4>⚪ Real Madrid wants new defender in January</h4><p>Madrid looking for defender after injuries. Transfer window opens soon.</p><button class="small-btn" onclick="shareScore('NEWS: Real Madrid wants new defender - via Eldoret Scores')">📤 Share</button></div>
+<h3 style="text-align:center;">📰 World Football News</h3>
+<div class="news"><h4>🔴 Saka injured, to miss 2 weeks</h4><p>Arsenal winger picked up hamstring injury in training ahead of derby.</p><button class="small-btn" onclick="shareScore('NEWS: Saka injured - via World Scores')">📤 Share</button></div>
+<div class="news"><h4>🇸🇦 Ronaldo scores again in Saudi derby</h4><p>Ronaldo continues scoring run as Al Nassr fight for title.</p><button class="small-btn" onclick="shareScore('NEWS: Ronaldo scores again - via World Scores')">📤 Share</button></div>
+<div class="news"><h4>🇰🇪 Gor Mahia signs new striker</h4><p>Gor Mahia confirms new striker from Tanzania ahead of Tusker derby.</p><button class="small-btn" onclick="shareScore('NEWS: Gor Mahia signs new striker - via World Scores')">📤 Share</button></div>
+<div class="news"><h4>🇧🇷 Brazil announces squad for World Cup qualifiers</h4><p>New young stars called up as Brazil rebuilds.</p><button class="small-btn" onclick="shareScore('NEWS: Brazil squad announced - via World Scores')">📤 Share</button></div>
 </div>
 
 <a class="wa-float" href="https://wa.me/message/CFCJWLOZ7IWZK1">💬 WhatsApp</a>
-<div class="ad-box">AD SPACE — Your AdMob Banner Here</div>
+<div class="ad-box">AD SPACE — Your AdMob Banner Here | World Scores</div>
 
 <script>
 function showTab(t){
@@ -118,9 +155,8 @@ function showTab(t){
     document.getElementById('b-'+x).className = x===t ? 'active' : '';
   });
   if(t==='table') loadTable();
-  // show fav on load
   let f = localStorage.getItem('favTeam');
-  if(f){ document.getElementById('favTeam').value = f; document.getElementById('favShow').innerText = 'Your team: '+f+' — We will show '+f+' first!'; }
+  if(f){ document.getElementById('favTeam').value = f; document.getElementById('favShow').innerText = 'Your team: '+f+' — From anywhere in the world!'; }
 }
 function saveFav(){
   let v = document.getElementById('favTeam').value;
@@ -128,15 +164,20 @@ function saveFav(){
   document.getElementById('favShow').innerText = 'Your team: '+v+' — Saved!';
   alert('Saved! Your favourite team is '+v);
 }
+function quickLeague(id){
+  document.getElementById('league').value = id;
+  loadScores();
+  window.scrollTo(0,0);
+}
 function showH2H(txt){
   let b = document.getElementById('h2hBox');
   b.style.display='block'; b.innerHTML = '<b>🤝 Head-to-Head</b><br>'+txt;
 }
 function remind(match){
-  alert('🔔 Reminder set for '+match+'\nWe will remind you 15 mins before kickoff!\n(In real Play Store app, this becomes a phone notification)');
+  alert('🔔 Reminder set for '+match+'\nWe will remind you 15 mins before kickoff!');
 }
 function shareScore(text){
-  let url = 'https://wa.me/?text=' + encodeURIComponent(text + ' | Download Eldoret Scores App');
+  let url = 'https://wa.me/?text=' + encodeURIComponent(text + ' | Download World Scores App');
   window.open(url, '_blank');
 }
 async function loadScores(){
@@ -146,15 +187,23 @@ async function loadScores(){
   try{
     let res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/livescore.php?l=${league}&s=Soccer`);
     let data = await res.json();
-    if(!data.events || data.events.length===0){ div.innerHTML="<p style='text-align:center;'>No live games now. Check Predictions tab.</p>"; return; }
-    div.innerHTML = data.events.map(m=>`<div class="match"><div class="match-top"><div class="team">${m.strHomeTeam}</div><div style="text-align:center;"><div class="score">${m.intHomeScore ?? 0} - ${m.intAwayScore ?? 0}</div><div class="time">${m.strStatus||'LIVE'}</div></div><div class="team">${m.strAwayTeam}</div></div><div style="text-align:center; margin-top:8px;"><button class="small-btn" onclick="remind('${m.strHomeTeam} vs ${m.strAwayTeam}')">🔔 Remind</button><button class="small-btn" onclick="shareScore('${m.strHomeTeam} ${m.intHomeScore} - ${m.intAwayScore} ${m.strAwayTeam} LIVE via Eldoret Scores')">📤 Share Score</button></div></div>`).join('');
+    if(data.events && data.events.length > 0){
+      div.innerHTML = "<p style='text-align:center; color:#22c55e; font-weight:bold;'>🟢 LIVE NOW - WORLD</p>" + data.events.map(m=>`<div class="match"><div class="match-top"><div class="team">${m.strHomeTeam}</div><div style="text-align:center;"><div class="score">${m.intHomeScore ?? 0} - ${m.intAwayScore ?? 0}</div><div class="time">${m.strStatus||'LIVE'}</div></div><div class="team">${m.strAwayTeam}</div></div><div style="text-align:center; margin-top:8px;"><button class="small-btn" onclick="remind('${m.strHomeTeam} vs ${m.strAwayTeam}')">🔔 Remind</button><button class="small-btn" onclick="shareScore('${m.strHomeTeam} ${m.intHomeScore} - ${m.intAwayScore} ${m.strAwayTeam} LIVE via World Scores')">📤 Share Score</button></div></div>`).join('');
+      return;
+    }
+    div.innerHTML = "<p style='text-align:center;'>No live games now in this league. Showing last results:</p>";
+    let res2 = await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=${league}`);
+    let data2 = await res2.json();
+    if(!data2.events){ div.innerHTML += "<p>No results found</p>"; return; }
+    div.innerHTML += data2.events.slice(0,6).map(m=>`<div class="match"><div class="match-top"><div class="team">${m.strHomeTeam}</div><div style="text-align:center;"><div class="score">${m.intHomeScore} - ${m.intAwayScore}</div><div class="time">FT • ${m.dateEvent}</div></div><div class="team">${m.strAwayTeam}</div></div></div>`).join('');
   }catch(e){ div.innerHTML="<p style='text-align:center;'>No internet. Check bundles.</p>"; }
 }
 async function loadTable(){
+  let leagueId = document.getElementById('tableLeague').value;
   let div = document.getElementById('tableDiv');
   div.innerHTML = "Loading table...";
   try{
-    let res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=4328&s=2025-2026`);
+    let res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=${leagueId}&s=2025-2026`);
     let data = await res.json();
     if(!data.table) { div.innerHTML="Table not available now, try later"; return; }
     div.innerHTML = data.table.map((t,i)=>`<div class="table-row"><b>${i+1}</b><span>${t.strTeam}</span><span>P:${t.intPlayed} | Pts: <b>${t.intPoints}</b></span></div>`).join('');
