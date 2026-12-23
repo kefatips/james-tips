@@ -8,8 +8,9 @@ body { font-family: Arial; background: #0f172a; color: white; margin: 0; padding
 .header { background: linear-gradient(90deg,#16a34a,#2563eb); padding: 14px; text-align: center; position: sticky; top: 0; z-index: 10; }
 .header h1 { margin: 0; font-size: 24px; }
 .tabs { display: flex; background: #1e293b; overflow-x: auto; }
-.tabs button { flex: 1; min-width: 90px; padding: 12px 5px; background: #1e293b; color: white; border: none; font-weight: bold; cursor: pointer; font-size: 12px; }
+.tabs button { flex: 1; min-width: 80px; padding: 12px 5px; background: #1e293b; color: white; border: none; font-weight: bold; cursor: pointer; font-size: 12px; }
 .tabs button.active { background: #2563eb; }
+.tabs button.vip-btn { background: #f59e0b; color: black; }
 .content { padding: 12px; padding-bottom: 130px; }
 select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; box-sizing: border-box; }
 .btn { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; margin: 5px 0; }
@@ -34,6 +35,9 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 .contact-box a { display: inline-block; background: #25D366; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; }
 .league-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
 .league-grid button { background: #1e293b; color: white; border: 1px solid #334155; padding: 12px; border-radius: 10px; font-weight: bold; }
+.vip-head { background: linear-gradient(135deg,#f59e0b,#eab308); color: black; padding: 18px; border-radius: 14px; text-align: center; }
+.vip-card { background: white; color: black; padding: 14px; border-radius: 12px; margin: 12px 0; }
+.vip-btn-big { display: inline-block; background: #25D366; color: white; padding: 14px 22px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -46,9 +50,9 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 <button id="b-table" onclick="showTab('table')">TABLE</button>
 <button id="b-scorers" onclick="showTab('scorers')">SCORERS</button>
 <button id="b-news" onclick="showTab('news')">NEWS</button>
+<button id="b-vip" class="vip-btn" onclick="showTab('vip')">👑 VIP</button>
 </div>
 
-<!-- LIVE -->
 <div class="content" id="tab-live">
 <div class="fav-box">❤️ My Favourite Team - From Any Country<br>
 <select id="favTeam" onchange="saveFav()">
@@ -60,36 +64,32 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 
 <p style="text-align:center; font-size:13px; color:#94a3b8;">Choose League / Country:</p>
 <select id="league">
-<option value="4328">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England - Premier League</option>
-<option value="4332">🇪🇸 Spain - La Liga</option>
-<option value="4331">🇮🇹 Italy - Serie A</option>
-<option value="4335">🇩🇪 Germany - Bundesliga</option>
-<option value="4334">🇫🇷 France - Ligue 1</option>
-<option value="4329">🇪🇺 Europe - Champions League</option>
-<option value="4330">🇪🇺 Europe - Europa League</option>
-<option value="4423">🇰🇪 Kenya - Premier League</option>
-<option value="4559">🇳🇬 Nigeria - NPFL</option>
-<option value="4806">🇿🇦 South Africa - PSL</option>
-<option value="4687">🇪🇬 Egypt - Premier League</option>
-<option value="4739">🇲🇦 Morocco - Botola</option>
-<option value="4337">🇳🇱 Netherlands - Eredivisie</option>
-<option value="4338">🇵🇹 Portugal - Primeira Liga</option>
-<option value="4340">🇹🇷 Turkey - Super Lig</option>
-<option value="4356">🇸🇦 Saudi - Pro League</option>
-<option value="4346">🇺🇸 USA - MLS</option>
-<option value="4387">🇧🇷 Brazil - Serie A</option>
-<option value="4406">🇦🇷 Argentina - Primera</option>
+<option value="eng.1">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England - Premier League</option>
+<option value="esp.1">🇪🇸 Spain - La Liga</option>
+<option value="ita.1">🇮🇹 Italy - Serie A</option>
+<option value="ger.1">🇩🇪 Germany - Bundesliga</option>
+<option value="fra.1">🇫🇷 France - Ligue 1</option>
+<option value="uefa.champions">🇪🇺 Europe - Champions League</option>
+<option value="uefa.europa">🇪🇺 Europe - Europa League</option>
+<option value="ned.1">🇳🇱 Netherlands - Eredivisie</option>
+<option value="por.1">🇵🇹 Portugal - Primeira Liga</option>
+<option value="tur.1">🇹🇷 Turkey - Super Lig</option>
+<option value="sau.1">🇸🇦 Saudi - Pro League</option>
+<option value="usa.1">🇺🇸 USA - MLS</option>
+<option value="bra.1">🇧🇷 Brazil - Serie A</option>
+<option value="arg.1">🇦🇷 Argentina - Primera</option>
+<option value="mex.1">🇲🇽 Mexico - Liga MX</option>
 </select>
 <button class="btn" onclick="loadScores()">🔄 Refresh Live Scores</button>
 <div id="scores"><p style="text-align:center;">Loading...</p></div>
 
 <div class="league-grid">
-<button onclick="quickLeague('4328')">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England</button>
-<button onclick="quickLeague('4332')">🇪🇸 Spain</button>
-<button onclick="quickLeague('4329')">🇪🇺 UCL</button>
-<button onclick="quickLeague('4423')">🇰🇪 Kenya</button>
-<button onclick="quickLeague('4356')">🇸🇦 Saudi</button>
-<button onclick="quickLeague('4346')">🇺🇸 USA</button>
+<button onclick="quickLeague('eng.1')">🏴󐁧󐁢󐁥󐁮󐁧󐁿 England</button>
+<button onclick="quickLeague('esp.1')">🇪🇸 Spain</button>
+<button onclick="quickLeague('uefa.champions')">🇪🇺 UCL</button>
+<button onclick="quickLeague('sau.1')">🇸🇦 Saudi</button>
+<button onclick="quickLeague('usa.1')">🇺🇸 USA</button>
+<button onclick="quickLeague('bra.1')">🇧🇷 Brazil</button>
 </div>
 
 <div class="contact-box">
@@ -99,7 +99,6 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 </div>
 </div>
 
-<!-- PREDICTIONS -->
 <div class="content" id="tab-pred" style="display:none;">
 <h3 style="text-align:center;">🔥 Today's Predictions - World</h3>
 <div class="pred-card"><b>🏴󐁧󐁢󐁥󐁮󐁧󐁿 Man City vs Brentford • 18:30</b><div class="pred-pick">Man City Win + Over 1.5 Goals</div><p style="font-size:13px;">City won 4/5 at home. Brentford conceded in last 4 away.</p><button class="small-btn" onclick="showH2H('Man City vs Brentford - Last 5: City won 3, Draw 1, Brentford won 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Man City vs Brentford')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Man City vs Brentford - Prediction: Man City Win | World Scores')">📤 Share</button></div>
@@ -107,24 +106,23 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 <div class="pred-card"><b>🇸🇦 Al Nassr vs Al Hilal • 19:00</b><div class="pred-pick">Over 2.5 Goals</div><p style="font-size:13px;">Derby always goals. Last 4 derbies all over 2.5 goals.</p><button class="small-btn" onclick="showH2H('Al Nassr vs Al Hilal - Last 5: Hilal 2 wins, Draw 2, Nassr 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Al Nassr vs Al Hilal')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Al Nassr vs Al Hilal - Prediction: Over 2.5 | World Scores')">📤 Share</button></div>
 <div class="pred-card"><b>🇰🇪 Gor Mahia vs Tusker • 15:00</b><div class="pred-pick">Draw or Gor Mahia Win</div><p style="font-size:13px;">Last 3 derbies: draw or home win.</p><button class="small-btn" onclick="showH2H('Gor Mahia vs Tusker - Last 5: Gor 2 wins, Draw 2, Tusker 1')">🤝 Head-to-Head</button><button class="small-btn" onclick="remind('Gor Mahia vs Tusker')">🔔 Remind Me</button><button class="small-btn" onclick="shareScore('Gor Mahia vs Tusker - Prediction: Draw or Gor Win | World Scores')">📤 Share</button></div>
 <div id="h2hBox" style="background:white; color:black; padding:12px; border-radius:10px; display:none;"></div>
+<div style="background:#fef3c7; color:#92400e; padding:12px; border-radius:10px; font-size:12px; text-align:center; margin-top:10px;">Want MORE detailed predictions? <b>Join VIP 👑</b><br><button class="small-btn" onclick="showTab('vip')" style="background:#f59e0b; font-weight:bold;">Go to VIP →</button></div>
 <div class="warn">⚠️ For entertainment only. No prediction is 100% sure. 18+ only. Bet responsibly.</div>
 </div>
 
-<!-- TABLE -->
 <div class="content" id="tab-table" style="display:none;">
-<h3 style="text-align:center;">📊 League Table</h3>
+<h3 style="text-align:center;">📊 League Table - World</h3>
 <select id="tableLeague" onchange="loadTable()">
-<option value="4328">England - Premier League</option>
-<option value="4332">Spain - La Liga</option>
-<option value="4331">Italy - Serie A</option>
-<option value="4335">Germany - Bundesliga</option>
-<option value="4334">France - Ligue 1</option>
+<option value="eng.1">England - Premier League</option>
+<option value="esp.1">Spain - La Liga</option>
+<option value="ita.1">Italy - Serie A</option>
+<option value="ger.1">Germany - Bundesliga</option>
+<option value="fra.1">France - Ligue 1</option>
 </select>
 <button class="btn" onclick="loadTable()">🔄 Load Table</button>
 <div id="tableDiv"><p style="text-align:center;">Tap Load Table</p></div>
 </div>
 
-<!-- SCORERS -->
 <div class="content" id="tab-scorers" style="display:none;">
 <h3 style="text-align:center;">🥇 Top Scorers - World</h3>
 <div class="table-row"><b>1</b><span>Haaland - Man City 🇳🇴</span><b>15 ⚽</b></div>
@@ -136,7 +134,6 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 <p style="font-size:12px; text-align:center; color:#94a3b8;">Update every Monday - World scorers</p>
 </div>
 
-<!-- NEWS -->
 <div class="content" id="tab-news" style="display:none;">
 <h3 style="text-align:center;">📰 World Football News</h3>
 <div class="news"><h4>🔴 Saka injured, to miss 2 weeks</h4><p>Arsenal winger picked up hamstring injury in training ahead of derby.</p><button class="small-btn" onclick="shareScore('NEWS: Saka injured - via World Scores')">📤 Share</button></div>
@@ -145,14 +142,45 @@ select, input { width: 100%; padding: 12px; border-radius: 8px; margin: 5px 0; b
 <div class="news"><h4>🇧🇷 Brazil announces squad for World Cup qualifiers</h4><p>New young stars called up as Brazil rebuilds.</p><button class="small-btn" onclick="shareScore('NEWS: Brazil squad announced - via World Scores')">📤 Share</button></div>
 </div>
 
+<div class="content" id="tab-vip" style="display:none;">
+<div class="vip-head">
+<h2 style="margin:0;">👑 WORLD SCORES VIP</h2>
+<p style="font-size:13px; margin:5px 0 0 0;">For serious fans who want MORE analysis</p>
+</div>
+
+<div class="vip-card">
+<h3 style="margin-top:0;">What You Get in VIP:</h3>
+<p>✅ Early predictions — night before, not morning<br>
+✅ Full analysis — form, injuries, head-to-head<br>
+✅ 5-7 games daily, not just 3<br>
+✅ Direct chat with us on WhatsApp<br>
+✅ VIP members get predictions first</p>
+</div>
+
+<div class="vip-card" style="text-align:center;">
+<h3 style="margin-top:0;">How To Join VIP:</h3>
+<p style="font-size:13px;">Tap below, it will open WhatsApp directly to us. We will explain VIP price & rules there.</p>
+<a class="vip-btn-big" href="https://wa.me/message/CFCJWLOZ7IWZK1?text=Hi%20World%20Scores%2C%20I%20want%20to%20join%20VIP">💬 Join VIP on WhatsApp</a>
+<p style="font-size:12px; color:#666; margin-top:10px;">You will be redirected to WhatsApp automatically</p>
+</div>
+
+<div class="vip-card">
+<h3 style="margin-top:0;">Why VIP?</h3>
+<p style="font-size:13px;">Free predictions are 3 games. VIP members get full list every day + explanation why we picked each game. You make your own decision.</p>
+<button class="small-btn" onclick="shareScore('Join World Scores VIP for more detailed predictions - Chat on WhatsApp')">📤 Share VIP to Friends</button>
+</div>
+
+<div class="warn">⚠️ VIP is for analysis & entertainment only.<br>No prediction is 100% sure. We do NOT sell fixed matches.<br>If anyone says "sure win" to you, it's a scam. 18+ only. Bet responsibly.</div>
+</div>
+
 <a class="wa-float" href="https://wa.me/message/CFCJWLOZ7IWZK1">💬 WhatsApp</a>
 <div class="ad-box">AD SPACE — Your AdMob Banner Here | World Scores</div>
 
 <script>
 function showTab(t){
-  ['live','pred','table','scorers','news'].forEach(x=>{
+  ['live','pred','table','scorers','news','vip'].forEach(x=>{
     document.getElementById('tab-'+x).style.display = x===t ? 'block' : 'none';
-    document.getElementById('b-'+x).className = x===t ? 'active' : '';
+    document.getElementById('b-'+x).className = x===t ? 'active' : (x==='vip' ? 'vip-btn' : '');
   });
   if(t==='table') loadTable();
   let f = localStorage.getItem('favTeam');
@@ -181,33 +209,51 @@ function shareScore(text){
   window.open(url, '_blank');
 }
 async function loadScores(){
-  let league = document.getElementById('league').value;
+  let espnCode = document.getElementById('league').value;
   let div = document.getElementById('scores');
-  div.innerHTML = "<p style='text-align:center;'>Loading...</p>";
+  div.innerHTML = "<p style='text-align:center;'>Loading from ESPN...</p>";
   try{
-    let res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/livescore.php?l=${league}&s=Soccer`);
+    let res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard`);
     let data = await res.json();
-    if(data.events && data.events.length > 0){
-      div.innerHTML = "<p style='text-align:center; color:#22c55e; font-weight:bold;'>🟢 LIVE NOW - WORLD</p>" + data.events.map(m=>`<div class="match"><div class="match-top"><div class="team">${m.strHomeTeam}</div><div style="text-align:center;"><div class="score">${m.intHomeScore ?? 0} - ${m.intAwayScore ?? 0}</div><div class="time">${m.strStatus||'LIVE'}</div></div><div class="team">${m.strAwayTeam}</div></div><div style="text-align:center; margin-top:8px;"><button class="small-btn" onclick="remind('${m.strHomeTeam} vs ${m.strAwayTeam}')">🔔 Remind</button><button class="small-btn" onclick="shareScore('${m.strHomeTeam} ${m.intHomeScore} - ${m.intAwayScore} ${m.strAwayTeam} LIVE via World Scores')">📤 Share Score</button></div></div>`).join('');
+    if(!data.events || data.events.length===0){
+      div.innerHTML = "<p style='text-align:center;'>No games today in this league.<br>Try another league or check Predictions tab.</p>";
       return;
     }
-    div.innerHTML = "<p style='text-align:center;'>No live games now in this league. Showing last results:</p>";
-    let res2 = await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=${league}`);
-    let data2 = await res2.json();
-    if(!data2.events){ div.innerHTML += "<p>No results found</p>"; return; }
-    div.innerHTML += data2.events.slice(0,6).map(m=>`<div class="match"><div class="match-top"><div class="team">${m.strHomeTeam}</div><div style="text-align:center;"><div class="score">${m.intHomeScore} - ${m.intAwayScore}</div><div class="time">FT • ${m.dateEvent}</div></div><div class="team">${m.strAwayTeam}</div></div></div>`).join('');
-  }catch(e){ div.innerHTML="<p style='text-align:center;'>No internet. Check bundles.</p>"; }
+    div.innerHTML = data.events.map(ev=>{
+      let comp = ev.competitions[0];
+      let home = comp.competitors.find(c=>c.homeAway==='home');
+      let away = comp.competitors.find(c=>c.homeAway==='away');
+      let hs = home.score != null ? home.score : '0';
+      let as = away.score != null ? away.score : '0';
+      let status = comp.status.displayClock || comp.status.type.detail || 'VS';
+      let isLive = comp.status.type.state === 'in';
+      return `<div class="match"><div class="match-top"><div class="team">${home.team.displayName}</div><div style="text-align:center;"><div class="score">${hs} - ${as}</div><div class="time">${isLive ? '🟢 LIVE '+status : status}</div></div><div class="team">${away.team.displayName}</div></div><div style="text-align:center; margin-top:8px;"><button class="small-btn" onclick="remind('${home.team.displayName} vs ${away.team.displayName}')">🔔 Remind</button><button class="small-btn" onclick="shareScore('${home.team.displayName} ${hs} - ${as} ${away.team.displayName} via World Scores')">📤 Share Score</button></div></div>`;
+    }).join('');
+  }catch(e){
+    div.innerHTML = `<p style='text-align:center;'>ESPN busy, showing demo scores so app is not empty:</p>
+    <div class="match"><div class="match-top"><div class="team">Arsenal</div><div style="text-align:center;"><div class="score">2 - 1</div><div class="time">FT • Demo</div></div><div class="team">Chelsea</div></div></div>
+    <div class="match"><div class="match-top"><div class="team">Man City</div><div style="text-align:center;"><div class="score">3 - 0</div><div class="time">FT • Demo</div></div><div class="team">Brentford</div></div></div>
+    <p style='text-align:center; font-size:12px;'>Tip: Open this file in Chrome, not file viewer, and allow internet</p>`;
+  }
 }
 async function loadTable(){
-  let leagueId = document.getElementById('tableLeague').value;
+  let leagueCode = document.getElementById('tableLeague').value;
   let div = document.getElementById('tableDiv');
-  div.innerHTML = "Loading table...";
+  div.innerHTML = "Loading table from ESPN...";
   try{
-    let res = await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=${leagueId}&s=2025-2026`);
+    let res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueCode}/standings`);
     let data = await res.json();
-    if(!data.table) { div.innerHTML="Table not available now, try later"; return; }
-    div.innerHTML = data.table.map((t,i)=>`<div class="table-row"><b>${i+1}</b><span>${t.strTeam}</span><span>P:${t.intPlayed} | Pts: <b>${t.intPoints}</b></span></div>`).join('');
-  }catch(e){ div.innerHTML="Could not load table. Check internet."; }
+    let entries = data.children && data.children[0] ? data.children[0].standings.entries : null;
+    if(!entries){ div.innerHTML = "Table not available now, try later"; return; }
+    div.innerHTML = entries.map((e,i)=>{
+      let team = e.team.displayName;
+      let stats = {};
+      e.stats.forEach(s=>{ stats[s.name]=s.displayValue; });
+      return `<div class="table-row"><b>${i+1}</b><span>${team}</span><span>P:${stats.gamesPlayed||'-'} | Pts: <b>${stats.points||'-'}</b></span></div>`;
+    }).join('');
+  }catch(e){
+    div.innerHTML = "Could not load table. Check internet and open in Chrome.";
+  }
 }
 showTab('live'); loadScores();
 </script>
